@@ -131,7 +131,21 @@ window.WEDDING = {
   /* PACKING LIST · the guests' packing list PDF (make it with tools/make_packing.py). "" hides it. */
   packing: "images/packing-list.pdf",
 
+  /* NEED HELP? · button during the wedding week (from daysBefore days before the first event until the end).
+     number: The Select's on-site WhatsApp (blank = the RSVP number) · emergency: local emergency number */
+  help: { number: "", emergency: "112", daysBefore: 7 },
+
+  /* SHARE YOUR PHOTOS · shared album link (Google Photos) + QR made with tools/make_photo_qr.py. Hidden while album is "". */
+  photos: { album: "", hashtag: "" },
+
+  /* THANK-YOU MODE · after the last event the invite becomes a thank-you note. message "" = the standard one. */
+  thanks: { message: "" },
+
+  /* HINDI · the EN | हिं switch. Standard words are built in; add this wedding's own sentences here:
+     "English sentence exactly as on the invite": "हिंदी" */
+  hi: {},
+
   weather: { place: "", lat: null, lon: null },
 
-  show: { weather: true, packing: true, welcome: true, reveal: true, families: true, countdown: true, events: true, wardrobe: true, venue: true, gallery: true, rsvp: true, contacts: true }
+  show: { weather: true, addAll: true, happening: true, help: true, photos: true, hindi: true, packing: true, welcome: true, reveal: true, families: true, countdown: true, events: true, wardrobe: true, venue: true, gallery: true, rsvp: true, contacts: true }
 };

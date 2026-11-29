@@ -1,0 +1,76 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//The Select//Wedding Invite//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Cheshtha & Shubham · Wedding
+BEGIN:VEVENT
+UID:cheshtha-shubham-1@invite.selectindia.co
+DTSTAMP:20261129T061013Z
+DTSTART:20270228T063000Z
+DTEND:20270228T100000Z
+SUMMARY:Mehndi Lunch · Cheshtha & Shubham
+LOCATION:Hyatt Regency Chandigarh\, Chandigarh
+DESCRIPTION:Mehndi Lunch · Cheshtha & Shubham's wedding\nDirections: http
+ s://www.google.com/maps/search/?api=1&query=Hyatt+Regency+Chandigarh\nInv
+ itation: https://invite.selectindia.co/cheshtha-shubham/
+URL:https://invite.selectindia.co/cheshtha-shubham/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Mehndi Lunch starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cheshtha-shubham-2@invite.selectindia.co
+DTSTAMP:20261129T061013Z
+DTSTART:20270228T133000Z
+DTEND:20270228T193000Z
+SUMMARY:Engagement & Sangeet · Cheshtha & Shubham
+LOCATION:The Palms Banquet Resort\, Chandigarh–Ambala Highway\, Zirakpur
+ \, Punjab 140603
+DESCRIPTION:Engagement & Sangeet · Cheshtha & Shubham's wedding\nDirectio
+ ns: https://www.google.com/maps/search/?api=1&query=The+Palms+Banquet+Res
+ ort+Zirakpur\nInvitation: https://invite.selectindia.co/cheshtha-shubham/
+URL:https://invite.selectindia.co/cheshtha-shubham/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Engagement & Sangeet starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cheshtha-shubham-3@invite.selectindia.co
+DTSTAMP:20261129T061013Z
+DTSTART:20270301T053000Z
+DTEND:20270301T091500Z
+SUMMARY:Haldi Brunch · Cheshtha & Shubham
+LOCATION:Hyatt Regency Chandigarh\, Chandigarh
+DESCRIPTION:Haldi Brunch · Cheshtha & Shubham's wedding\nDirections: http
+ s://www.google.com/maps/search/?api=1&query=Hyatt+Regency+Chandigarh\nInv
+ itation: https://invite.selectindia.co/cheshtha-shubham/
+URL:https://invite.selectindia.co/cheshtha-shubham/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Haldi Brunch starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cheshtha-shubham-4@invite.selectindia.co
+DTSTAMP:20261129T061013Z
+DTSTART:20270301T113000Z
+DTEND:20270301T193000Z
+SUMMARY:Wedding Ceremony · Cheshtha & Shubham
+LOCATION:La Palacio\, 1 Patiala Road\, Utrathiya\, Zirakpur\, Punjab
+DESCRIPTION:Wedding Ceremony · Cheshtha & Shubham's wedding\nDirections: 
+ https://www.google.com/maps/search/?api=1&query=Garden+Escape+La+Palacio+
+ Zirakpur\nInvitation: https://invite.selectindia.co/cheshtha-shubham/
+URL:https://invite.selectindia.co/cheshtha-shubham/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Wedding Ceremony starts in 2 hours
+END:VALARM
+END:VEVENT
+END:VCALENDAR
