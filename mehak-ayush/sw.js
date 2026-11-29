@@ -1,5 +1,5 @@
 /* The Select · keeps the invite available offline (venues, timings) once it has been opened. */
-const CACHE = 'invite-v' + '20261129164828';
+const CACHE = 'invite-v' + '20261129165534';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./']).catch(() => {}))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

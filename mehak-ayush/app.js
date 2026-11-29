@@ -136,6 +136,17 @@
     buildGarden();
     var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(buildGarden, 250); });
   }
+  /* cover: the couple's printed cover as the opening card (split down the middle into the two doors) */
+  if (art.cover) { document.documentElement.classList.add('gf--cover'); document.documentElement.style.setProperty('--cover', 'url("' + art.cover + '")'); if (art.coverRatio) document.documentElement.style.setProperty('--cover-ratio', art.coverRatio); }
+  /* sides: plants that gently wave on both sides of the page — { left: { leaves, base, origin }, right: { … } }
+     leaves = the moving part, base = an optional still part in front (e.g. a dome), origin = where the stem bends ("20% 62%") */
+  if (art.sides) ['left', 'right'].forEach(function (k) {
+    var sd = art.sides[k]; if (!sd || !sd.leaves) return;
+    var box = el('div', 'sway sway--' + k); box.setAttribute('aria-hidden', 'true');
+    var lv = el('img', 'sway__leaves'); lv.src = sd.leaves; lv.alt = ''; if (sd.origin) lv.style.transformOrigin = sd.origin; box.appendChild(lv);
+    if (sd.base) { var bs = el('img', 'sway__base'); bs.src = sd.base; bs.alt = ''; box.appendChild(bs); } else lv.classList.add('sway__leaves--solo');
+    document.body.insertBefore(box, document.body.firstChild);
+  });
   if (art.logo) { var hl = $('#heroLogo'); hl.src = art.logo; hl.alt = W.couple.first + ' & ' + W.couple.second; hl.hidden = false; }
   if (art.venue && art.venueMax) { $('#art').style.maxWidth = art.venueMax; $('#art').classList.add('art--fit'); }
   if (art.venue) { $('#artImg').src = art.venue; $('#artImg').alt = 'Watercolour of ' + (W.venue && W.venue.name || 'the venue'); }
@@ -392,8 +403,14 @@
     (day.events || []).forEach(function (ev) {
       var e = el('div', 'ev');
       if (ev.card && ev.card.image) { col.appendChild(posterCard(ev)); return; }
-      var artSrc = FX && art.events !== false ? FX.eventArt(ev) : '';
-      if (artSrc) { var ai = el('img', 'ev__art'); ai.src = artSrc; ai.alt = ''; e.appendChild(ai); }
+      var sc = ev.scene || {};
+      if (sc.cheers) {   // two glasses that clink, with a little splash
+        var ch = el('div', 'cheers'); ch.setAttribute('role', 'img'); ch.setAttribute('aria-label', 'Two glasses raised in a toast');
+        ['l', 'r', 'pop'].forEach(function (k) { var g = el('span', 'cheers__' + k); g.style.backgroundImage = 'url("' + sc.cheers + '")'; ch.appendChild(g); });
+        e.appendChild(ch);
+      }
+      var artSrc = FX && art.events !== false && !sc.cheers ? FX.eventArt(ev) : '';
+      if (sc.cheers) {} else if (artSrc) { var ai = el('img', 'ev__art'); ai.src = artSrc; ai.alt = ''; e.appendChild(ai); }
       else if (FX) { var ic = el('div', 'ev__icon'); ic.innerHTML = FX.eventIcon(ev); e.appendChild(ic); }
       e.appendChild(el('h3', '', ev.name));
       e.appendChild(el('p', 'ev__time', ev.time));
@@ -406,6 +423,19 @@
       if (ev.map) { var m = el('a', 'cal', '📍 Get directions'); m.href = ev.map; m.target = '_blank'; m.rel = 'noopener'; links.appendChild(m); }
       if (link) { var a = el('a', 'cal', '+ Add to calendar'); a.href = link; a.target = '_blank'; a.rel = 'noopener'; links.appendChild(a); }
       if (links.children.length) e.appendChild(links);
+      if (sc.bloom) {   // a strip of greenery that grows and blooms when it comes into view
+        var bl = el('div', 'bloom'), N = 9; bl.setAttribute('aria-hidden', 'true');
+        for (var i = 0; i < N; i++) {
+          var sl = el('span', 'bloom__s'); sl.style.backgroundImage = 'url("' + sc.bloom + '")';
+          sl.style.clipPath = 'inset(0 ' + (100 - (i + 1) * 100 / N - (i < N - 1 ? .6 : 0)) + '% 0 ' + (i * 100 / N) + '%)';
+          sl.style.transformOrigin = ((i + .5) * 100 / N) + '% 100%';
+          sl.style.animationDelay = (Math.abs(i - (N - 1) / 2) * .16 + (i % 2) * .07) + 's';
+          bl.appendChild(sl);
+        }
+        e.appendChild(bl);
+        if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { en.forEach(function (x) { x.target.classList.toggle('in', x.isIntersecting); }); }, { threshold: .25 }).observe(bl);
+        else bl.classList.add('in');
+      }
       col.appendChild(e);
     });
     $('#dayCols').appendChild(col);

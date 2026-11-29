@@ -525,3 +525,38 @@ html.lang-hi{--serif:"Tiro Devanagari Hindi","Cormorant Garamond",Georgia,serif}
 .ev--cardwrap>.ev__links{margin-top:6px}
 .art.art--fit{margin-left:auto;margin-right:auto}
 .art.art--fit img{width:100%;max-width:100%;margin-left:0}
+
+/* couple's printed cover as the opening card */
+html.gf--cover{--cover-w:min(100vw,calc(100vh * var(--cover-ratio,.706)))}
+@media (orientation:portrait){html.gf--cover{--cover-w:max(100vw,calc(100vh * var(--cover-ratio,.706)))}}
+html.gf--cover .gf-door--l .gf-face{background-image:var(--cover),var(--paper-tex);background-size:var(--cover-w) auto,512px 512px;background-repeat:no-repeat,repeat;background-position:right calc(16px - var(--cover-w) / 2) center,0 0}
+html.gf--cover .gf-door--r .gf-face{background-image:var(--cover),var(--paper-tex);background-size:var(--cover-w) auto,512px 512px;background-repeat:no-repeat,repeat;background-position:left calc(16px - var(--cover-w) / 2) center,0 0}
+/* waving side plants */
+.sway{position:fixed;bottom:0;z-index:0;pointer-events:none;width:clamp(120px,24vw,380px)}
+.sway--left{left:0}.sway--right{right:0}
+.sway img{display:block;width:100%;height:auto}
+.sway__leaves{position:absolute;left:0;top:0;transform-origin:50% 65%;animation:swayL 4.6s ease-in-out infinite alternate;will-change:transform}
+.sway__leaves--solo{position:relative}
+.sway--right .sway__leaves{animation:swayR 5.4s ease-in-out -1.3s infinite alternate}
+.sway__base{position:relative}
+@keyframes swayL{0%{transform:rotate(-2.2deg) skewX(.8deg)}50%{transform:rotate(.6deg) skewX(-.6deg)}100%{transform:rotate(2.6deg) skewX(.4deg)}}
+@keyframes swayR{0%{transform:rotate(2.2deg) skewX(-.8deg)}50%{transform:rotate(-.5deg) skewX(.6deg)}100%{transform:rotate(-2.6deg) skewX(-.4deg)}}
+@media (prefers-reduced-motion:reduce){.sway__leaves{animation:none}}
+@media (max-width:700px){.sway{width:27vw}}
+main#invite{position:relative;z-index:1}
+
+/* event scene: glasses that clink (cheers) and greenery that blooms (bloom) */
+.cheers{position:relative;width:min(150px,40vw);aspect-ratio:420/500;margin:0 auto 14px}
+.cheers span{position:absolute;inset:0;background:center/100% 100% no-repeat}
+.cheers__l{clip-path:inset(13% 50% 0 0);transform-origin:20% 100%;animation:clinkL 3.6s ease-in-out infinite}
+.cheers__r{clip-path:inset(13% 0 0 50%);transform-origin:80% 100%;animation:clinkR 3.6s ease-in-out infinite}
+.cheers__pop{clip-path:inset(0 0 87% 0);transform-origin:50% 14%;animation:clinkPop 3.6s ease-out infinite}
+@keyframes clinkL{0%,100%{transform:rotate(-11deg)}38%,62%{transform:rotate(0)}43%{transform:rotate(1.2deg)}}
+@keyframes clinkR{0%,100%{transform:rotate(11deg)}38%,62%{transform:rotate(0)}43%{transform:rotate(-1.2deg)}}
+@keyframes clinkPop{0%,38%{opacity:0;transform:scale(.4) translateY(14%)}46%{opacity:1;transform:scale(1.12)}62%{opacity:1;transform:scale(1)}78%,100%{opacity:0;transform:scale(1.05) translateY(-6%)}}
+.bloom{position:relative;width:calc(100% + 40px);max-width:560px;margin:16px auto 0;left:-20px;aspect-ratio:1200/340}
+@media (min-width:701px){.bloom{left:0;width:100%}}
+.bloom__s{position:absolute;inset:0;background:center/100% 100% no-repeat;transform:scaleY(0);opacity:0}
+.bloom.in .bloom__s{animation:bloomUp 1.4s cubic-bezier(.2,.9,.3,1.25) forwards}
+@keyframes bloomUp{0%{transform:scaleY(0) scaleX(.85);opacity:0}35%{opacity:1}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.cheers span{animation:none}.cheers__pop{opacity:1}.bloom__s{transform:none;opacity:1}.bloom.in .bloom__s{animation:none}}

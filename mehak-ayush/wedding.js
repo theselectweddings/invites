@@ -17,8 +17,10 @@ window.WEDDING = {
      art.florals: true shows the sage floral corners and side borders
      Each event gets a small drawn emblem chosen from its name (mandap, mehndi hand, haldi bowl, rings, dhol, cocktail, diya, dinner).
      To choose one yourself, add icon: "mandap" | "mehndi" | "haldi" | "rings" | "dhol" | "cocktail" | "diya" | "dinner" | "lotus" to the event.                                   */
-  theme: { background: "#F8F1E3", accent: "#A27B32", doorColor: "", pack: "palace", palette: "", wax: "", sealImage: "images/seal.png", iconColor: "theme", artColor: "theme" },   // background: the colour of the whole invite — "Ivory" | "Beige" | "Champagne" | "Blush" | "Pastel Pink" | "Peach" | "Lemon" | "Mint" | "Sage" | "Powder Blue" | "Lavender" | "Lilac" | "Dove Grey" | "Terracotta" | "Maroon" | "Wine" | "Plum" | "Emerald" | "Bottle Green" | "Teal" | "Royal Blue" | "Navy" | "Chocolate" | "Charcoal" | "Black" (text adapts automatically; "" = use the palette) · accent: optional colour code for headings, script names and buttons (e.g. "#821D30" wine); "" = matched to the background · doorColor: colour of the opening card, same names ("" = same as background, or handmade ivory) · pack: the design theme — "lotus" | "palace" | "beach" | "hillside" | "arabian" (sets the graphics, patterns, petals and a matching palette) · palette: leave "" to use the theme's own · sealImage: the gold seal with the couple's initials — always "images/seal.png", made with tools/make_seal.py (the seal design never changes, only the initials) · iconColor: event emblem colour — "ink", "theme", "gold", "sage", "rose" or a colour code
-  art: { venue: "images/hero-art.jpg", venueMax: "520px", logo: "images/logo.png", florals: false, decor: "", events: true, doorPrint: "plain" },   // doorPrint: leave "" for the theme's own print, or "lotus" | "plain" | "sage" | "palace" | "beach" | "hillside" | "arabian" · decor: leave "" for the theme's growing border, or "sage" (florals: false = none) · pattern: false hides the faint background pattern
+  theme: { background: "#F8F1E3", accent: "#A27B32", doorColor: "#F7F1E2", pack: "palace", palette: "", wax: "", sealImage: "images/seal.png", iconColor: "theme", artColor: "theme" },   // background: the colour of the whole invite — "Ivory" | "Beige" | "Champagne" | "Blush" | "Pastel Pink" | "Peach" | "Lemon" | "Mint" | "Sage" | "Powder Blue" | "Lavender" | "Lilac" | "Dove Grey" | "Terracotta" | "Maroon" | "Wine" | "Plum" | "Emerald" | "Bottle Green" | "Teal" | "Royal Blue" | "Navy" | "Chocolate" | "Charcoal" | "Black" (text adapts automatically; "" = use the palette) · accent: optional colour code for headings, script names and buttons (e.g. "#821D30" wine); "" = matched to the background · doorColor: colour of the opening card, same names ("" = same as background, or handmade ivory) · pack: the design theme — "lotus" | "palace" | "beach" | "hillside" | "arabian" (sets the graphics, patterns, petals and a matching palette) · palette: leave "" to use the theme's own · sealImage: the gold seal with the couple's initials — always "images/seal.png", made with tools/make_seal.py (the seal design never changes, only the initials) · iconColor: event emblem colour — "ink", "theme", "gold", "sage", "rose" or a colour code
+  art: { venue: "", logo: "images/logo.png", cover: "images/cover.jpg",
+    sides: { left: { leaves: "images/side-l-leaves.webp", base: "images/side-l-base.webp", origin: "22% 62%" },
+             right: { leaves: "images/side-r-leaves.webp", base: "images/side-r-base.webp", origin: "72% 62%" } }, florals: false, decor: "", events: true, doorPrint: "plain" },   // doorPrint: leave "" for the theme's own print, or "lotus" | "plain" | "sage" | "palace" | "beach" | "hillside" | "arabian" · decor: leave "" for the theme's growing border, or "sage" (florals: false = none) · pattern: false hides the faint background pattern
 
   /* true = shows the colour switcher (for The Select only). Set false before sharing with guests. */
   preview: false,
@@ -61,36 +63,27 @@ window.WEDDING = {
      venue / map / address: for an event at another venue, venue: "The Palm", map: "<Google Maps link>" (shows a 📍 Get directions button), address: "…" (used in the calendar invite)
      art: optional illustration — "mehndi" | "sangeet" | "haldi" | "pheras" | "anandkaraj" | "afterparty" | "none" (otherwise chosen from the event name)
      dress: optional dress code · start/end: for the "Add to calendar" link          */
-  /* card: each event drawn as its own illustrated card, artwork from Mehak & Ayush's printed invite */
+  /* scene on The Final Toast: the glasses from their printed invite clink, and the greenery blooms */
   days: [
     {
       date: "14th November, 2027",
       events: [
-        { name: "Meet & Greet Lunch", time: "12 Noon – 4 PM", venue: "", dress: "", note: "", moments: [],
-          start: "2027-11-14T12:00:00+05:30", end: "2027-11-14T16:00:00+05:30",
-          card: { image: "images/card-meet.jpg", top: "4%", width: "74%", ink: "#5A4630", accent: "#4F6B3A",
-            line: "You are warmly invited to a Meet-and-Greet welcome luncheon in honour of Mehak & Ayush. Join us for a delightful meal and joyful company before the wedding ceremony." } },
-        { name: "Cocktail & After Party", time: "6:30 PM onwards", venue: "", dress: "", note: "", moments: [],
-          start: "2027-11-14T18:30:00+05:30", end: "2027-11-15T01:00:00+05:30",
-          card: { image: "images/card-cocktail.jpg", top: "27%", width: "60%", ink: "#F3E6C4", accent: "#D9B56A", bg: "#04131A",
-            line: "Cocktail · 6:30 to 10:00 PM", foot: "After Party · 10:00 PM onwards" } }
+        { name: "Meet & Greet Lunch", time: "12 Noon – 4 PM", venue: "", dress: "", note: "A welcome luncheon: a delightful meal and joyful company before the wedding ceremony.", moments: [],
+          start: "2027-11-14T12:00:00+05:30", end: "2027-11-14T16:00:00+05:30" },
+        { name: "Cocktail & After Party", time: "6:30 PM onwards", venue: "", dress: "", note: "Cocktail 6:30 – 10 PM · After Party from 10 PM", moments: [],
+          start: "2027-11-14T18:30:00+05:30", end: "2027-11-15T01:00:00+05:30" }
       ]
     },
     {
       date: "15th November, 2027",
       events: [
-        { name: "Haldi", time: "10:00 AM", venue: "", dress: "", note: "", moments: [],
-          start: "2027-11-15T10:00:00+05:30", end: "2027-11-15T13:00:00+05:30",
-          card: { image: "images/card-haldi.jpg", top: "35%", width: "56%", ink: "#6A5630", accent: "#CFA21F", title: "A Touch of Turmeric",
-            kicker: "", line: "Join us in the celebration of love and art at our radiant Haldi Ceremony", foot: "A splash of yellow, a pinch of joy & endless smiles" } },
-        { name: "Sundowner Pheras", time: "4:00 PM", venue: "", dress: "", note: "", moments: [],
-          start: "2027-11-15T16:00:00+05:30", end: "2027-11-15T20:00:00+05:30",
-          card: { image: "images/card-pheras.jpg", top: "19%", width: "72%", ink: "#4A3B28", accent: "#3F5F35",
-            kicker: "As the sun dips, the vibes rise!", line: "Let's sip, swap and soak in the golden hour magic" } },
-        { name: "The Final Toast", time: "9:00 PM onwards", venue: "", dress: "", note: "", moments: [],
-          start: "2027-11-15T21:00:00+05:30", end: "2027-11-16T01:00:00+05:30",
-          card: { image: "images/card-toast.jpg", top: "38%", width: "74%", ink: "#F3E3D3", accent: "#EBD3A6", bg: "#5C0226",
-            line: "Please join us for a final toast in honour of Mehak & Ayush, as we conclude a wonderful evening of celebration." } }
+        { name: "Haldi", time: "10:00 AM", venue: "", dress: "", note: "A Touch of Turmeric: a splash of yellow, a pinch of joy & endless smiles.", moments: [],
+          start: "2027-11-15T10:00:00+05:30", end: "2027-11-15T13:00:00+05:30" },
+        { name: "Sundowner Pheras", time: "4:00 PM", venue: "", dress: "", note: "As the sun dips, the vibes rise! In the golden hour magic.", moments: [],
+          start: "2027-11-15T16:00:00+05:30", end: "2027-11-15T20:00:00+05:30" },
+        { name: "The Final Toast", time: "9:00 PM onwards", venue: "", dress: "", note: "A final toast in honour of Mehak & Ayush, as we conclude a wonderful evening of celebration.", moments: [],
+          scene: { cheers: "images/toast-glasses.png", bloom: "images/toast-greens.webp" },
+          start: "2027-11-15T21:00:00+05:30", end: "2027-11-16T01:00:00+05:30" }
       ]
     }
   ],

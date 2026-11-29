@@ -1,6 +1,7 @@
 """The Select gold wax seal with any two initials.
 Takes the master gold seal (tools/seal-master.png), clears the centre and embosses new initials
 in the same gold.  Usage: python3 tools/make_seal.py CS couple-slug/images/seal.png  (needs numpy, opencv-python, pillow)
+Couple's own monogram instead of typed initials: add --logo couple-slug/images/logo.png (a transparent PNG of the logo).
 The seal design never changes: only the initials do."""
 import sys, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
@@ -51,6 +52,16 @@ def letters_mask(text, size):
     d.text(((CX + 58) * 2, (CY + 104) * 2), b, font=f, fill=255, anchor='ms')
     return np.asarray(m.resize((W, H), Image.LANCZOS), np.float32) / 255
 
+def logo_mask(path, box=300):
+    H = W = 640
+    L = Image.open(path).convert('RGBA').getchannel('A')
+    L = L.crop(L.point(lambda v: 255 if v > 40 else 0).getbbox())
+    k = min(box / L.width, box * .78 / L.height); L = L.resize((max(1, int(L.width * k)), max(1, int(L.height * k))), Image.LANCZOS)
+    m = Image.new('L', (W, H), 0); m.paste(L, (CX - L.width // 2, CY - L.height // 2))
+    a = np.asarray(m, np.float32) / 255
+    a = np.maximum(a, cv2.dilate(a, np.ones((2, 2), np.uint8)) * .9)   # keep hairlines strong enough to emboss
+    return a
+
 def emboss(base, mask, disc):
     # height: rounded bevel from the distance to the letter edge
     bm = (mask > .5).astype(np.uint8)
@@ -74,9 +85,10 @@ def emboss(base, mask, disc):
 
 if __name__ == '__main__':
     text, outp = sys.argv[1].upper()[:2], sys.argv[2]
+    logo = sys.argv[sys.argv.index('--logo') + 1] if '--logo' in sys.argv else ''
     src = np.asarray(Image.open(SRC).convert('RGBA'))
     base, disc = clear_centre(src)
-    mask = letters_mask(text, 292)
+    mask = logo_mask(logo) if logo else letters_mask(text, 292)
     out = emboss(base, mask, disc)
     rgba = np.dstack([np.clip(out, 0, 255).astype(np.uint8), src[..., 3]])
     Image.fromarray(rgba, 'RGBA').save(outp)
