@@ -20,11 +20,11 @@ window.WEDDING = {
   theme: { background: "#F8F5EE", accent: "#9A7E3C", doorColor: "#FFFFFF", pack: "hillside", palette: "", wax: "", sealImage: "images/seal.webp", iconColor: "theme", artColor: "theme" },   // background: the colour of the whole invite — "Ivory" | "Beige" | "Champagne" | "Blush" | "Pastel Pink" | "Peach" | "Lemon" | "Mint" | "Sage" | "Powder Blue" | "Lavender" | "Lilac" | "Dove Grey" | "Terracotta" | "Maroon" | "Wine" | "Plum" | "Emerald" | "Bottle Green" | "Teal" | "Royal Blue" | "Navy" | "Chocolate" | "Charcoal" | "Black" (text adapts automatically; "" = use the palette) · accent: optional colour code for headings, script names and buttons (e.g. "#821D30" wine); "" = matched to the background · doorColor: colour of the opening card, same names ("" = same as background, or handmade ivory) · pack: the design theme — "lotus" | "palace" | "beach" | "hillside" | "arabian" (sets the graphics, patterns, petals and a matching palette) · palette: leave "" to use the theme's own · sealImage: the gold seal with the couple's initials — always "images/seal.png", made with tools/make_seal.py (the seal design never changes, only the initials) · iconColor: event emblem colour — "ink", "theme", "gold", "sage", "rose" or a colour code
   art: { venue: "", florals: false, decor: "", events: false, eventIcons: false, doorPrint: "plain",
     logo: "images/logo.webp", cover: "images/cover.jpg", footerBloom: "images/gold-leaves.webp",
-    patternImage: "images/paisley.png", patternOpacity: .085, sidesScale: .8, sidesScaleMobile: .72,
+    patternImage: "images/paisley.png", patternOpacity: .06, sidesScale: .8, sidesScaleMobile: .72,
     sides: { left: { leaves: "images/side-l-leaves.webp", base: "images/side-l-base.webp", origin: "30% 55%" },
              right: { leaves: "images/side-r-leaves.webp", base: "images/side-r-base.webp", origin: "62% 88%" } },
-    flyers: [{ src: "images/bird-coral.webp", dir: "ltr", width: "96px", top: "16%", every: 26, delay: 5 },
-             { src: "images/bird-ruby.webp", dir: "rtl", width: "88px", top: "42%", every: 26, delay: 18 }] },   // doorPrint: leave "" for the theme's own print, or "lotus" | "plain" | "sage" | "palace" | "beach" | "hillside" | "arabian" · decor: leave "" for the theme's growing border, or "sage" (florals: false = none) · pattern: false hides the faint background pattern
+    flyers: [{ parts: [{ src: "images/bird-coral-body.webp" }, { src: "images/bird-coral-wing1.webp", anim: "flap", origin: "48% 40%", swing: -70 }], dir: "ltr", width: "100px", top: "16%", every: 26, delay: 5 },
+             { parts: [{ src: "images/bird-ruby-body.webp" }, { src: "images/bird-ruby-wing1.webp", anim: "flap", origin: "50% 44%", swing: 70 }], dir: "rtl", width: "92px", top: "42%", every: 26, delay: 18 }] },   // doorPrint: leave "" for the theme's own print, or "lotus" | "plain" | "sage" | "palace" | "beach" | "hillside" | "arabian" · decor: leave "" for the theme's growing border, or "sage" (florals: false = none) · pattern: false hides the faint background pattern
 
   /* true = shows the colour switcher (for The Select only). Set false before sharing with guests. */
   preview: false,
@@ -71,7 +71,7 @@ window.WEDDING = {
   days: [
     {
       date: "19th February, 2027",
-      scene: { ratio: "2/1", width: "340px", layers: [{ src: "images/magnolia.webp", at: "left:6%;bottom:0;width:40%", anim: "bloom" }, { src: "images/bird-ruby.webp", at: "right:6%;top:10%;width:46%", anim: "hover" }] },
+      scene: { ratio: "2/1", width: "340px", layers: [{ src: "images/magnolia.webp", at: "left:6%;bottom:0;width:40%", anim: "bloom" }, { parts: [{ src: "images/bird-ruby-body.webp" }, { src: "images/bird-ruby-wing1.webp", anim: "flap", origin: "50% 44%", swing: 70 }], at: "right:6%;top:6%;width:46%", anim: "hover" }] },
       events: [
         { name: "Check-in", time: "3 PM onwards", venue: "", dress: "", note: "", moments: [], start: "2027-02-19T15:00:00+07:00", end: "2027-02-19T18:00:00+07:00" },
         { name: "American Ceremony", time: "6:30 PM onwards", venue: "", dress: "", note: "", moments: [], start: "2027-02-19T18:30:00+07:00", end: "2027-02-19T19:30:00+07:00" },
@@ -80,7 +80,7 @@ window.WEDDING = {
     },
     {
       date: "20th February, 2027",
-      scene: { ratio: "2/1", width: "340px", layers: [{ src: "images/bird-yellow.webp", at: "left:12%;bottom:0;width:30%", anim: "nod" }, { src: "images/bird-blue.webp", at: "right:6%;top:8%;width:44%", anim: "hover", delay: 0.7 }] },
+      scene: { ratio: "2/1", width: "340px", layers: [{ parts: [{ src: "images/bird-yellow-body.webp", anim: "breathe" }, { src: "images/bird-yellow-wing1.webp", anim: "head", origin: "72% 20%" }], at: "left:12%;bottom:0;width:30%" }, { parts: [{ src: "images/bird-blue-body.webp" }, { src: "images/bird-blue-wing2.webp", anim: "flap-slow", origin: "33% 43%", swing: -30 }, { src: "images/bird-blue-wing1.webp", anim: "flap-slow", origin: "44% 30%", swing: 55 }], at: "right:6%;top:4%;width:44%", anim: "hover", delay: 0.7 }] },
       events: [
         { name: "Watna & Haldi", time: "9 – 11 AM", venue: "", dress: "", note: "", moments: [], start: "2027-02-20T09:00:00+07:00", end: "2027-02-20T11:00:00+07:00" },
         { name: "Mehndi & Pool Party", time: "12 – 4 PM", venue: "", dress: "", note: "", moments: [], start: "2027-02-20T12:00:00+07:00", end: "2027-02-20T16:00:00+07:00" },
@@ -89,7 +89,7 @@ window.WEDDING = {
     },
     {
       date: "21st February, 2027",
-      scene: { ratio: "2/1", width: "340px", layers: [{ src: "images/branch.webp", at: "left:0;top:6%;width:78%", anim: "swing" }, { src: "images/bird-coral.webp", at: "right:4%;bottom:0;width:40%", anim: "hover", delay: 0.4 }] },
+      scene: { ratio: "2/1", width: "340px", layers: [{ src: "images/branch.webp", at: "left:0;top:6%;width:78%", anim: "swing" }, { parts: [{ src: "images/bird-coral-body.webp" }, { src: "images/bird-coral-wing1.webp", anim: "flap", origin: "48% 40%", swing: -70 }], at: "right:4%;bottom:0;width:40%", anim: "hover", delay: 0.4 }] },
       events: [
         { name: "Baraat", time: "10 AM onwards", venue: "", dress: "", note: "", moments: [], start: "2027-02-21T10:00:00+07:00", end: "2027-02-21T11:00:00+07:00" },
         { name: "Anand Karaj", time: "11 AM onwards", venue: "", dress: "", note: "", moments: [], start: "2027-02-21T11:00:00+07:00", end: "2027-02-21T12:30:00+07:00" },

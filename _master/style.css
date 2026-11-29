@@ -603,8 +603,8 @@ main#invite{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.dance__f{animation:none}}
 
 /* hovering bird (wings flutter) and a flower that breathes open */
-.an-hover{transform-origin:50% 50%;animation:anHover 2.4s ease-in-out infinite alternate,anFlutter .22s linear infinite alternate}
-@keyframes anHover{from{translate:0 0}to{translate:-3% -6%}}
+.an-hover{transform-origin:50% 50%;animation:anHover 2.2s ease-in-out infinite alternate}
+@keyframes anHover{from{translate:0 0;rotate:-1.5deg}to{translate:-3% -6%;rotate:1.5deg}}
 @keyframes anFlutter{from{rotate:-1.6deg;scale:1 1}to{rotate:1.2deg;scale:1.01 .985}}
 .an-bloom{transform-origin:50% 70%;animation:anBloom 4.5s ease-in-out infinite alternate}
 @keyframes anBloom{from{transform:scale(.95) rotate(-1.5deg)}to{transform:scale(1.04) rotate(1.5deg)}}
@@ -616,3 +616,18 @@ main#invite{position:relative;z-index:1}
 @keyframes flyLtr{0%{transform:translate(-20vw,6vh);opacity:1}10%{transform:translate(25vw,-4vh)}16%{transform:translate(40vw,0vh)}22%{transform:translate(44vw,-2vh)}34%{transform:translate(110vw,-10vh);opacity:1}35%,100%{transform:translate(120vw,-10vh);opacity:0}}
 @keyframes flyRtl{0%{transform:translate(110vw,4vh);opacity:1}10%{transform:translate(65vw,-3vh)}16%{transform:translate(52vw,1vh)}22%{transform:translate(48vw,-1vh)}34%{transform:translate(-20vw,-12vh);opacity:1}35%,100%{transform:translate(-30vw,-12vh);opacity:0}}
 @media (prefers-reduced-motion:reduce){.flyer{display:none}}
+
+/* layered figures: wings that beat, a head that turns, a body that breathes */
+.parts{position:absolute}
+.parts__p{display:block;width:100%;height:auto}
+.parts__p--abs{position:absolute;left:0;top:0}
+.flyer .parts{position:relative}
+.p-flap{animation:pFlap .1s ease-in-out infinite alternate;will-change:transform}
+@keyframes pFlap{from{transform:rotate(0) scaleY(1)}to{transform:rotate(var(--fa,50deg)) scaleY(.3);filter:blur(.6px)}}
+.p-flap-slow{animation:pFlapS .34s cubic-bezier(.45,0,.55,1) infinite alternate;will-change:transform}
+@keyframes pFlapS{from{transform:rotate(0) scaleY(1)}to{transform:rotate(var(--fa,40deg)) scaleY(.45)}}
+.p-head{animation:pHead 5.6s ease-in-out infinite}
+@keyframes pHead{0%,18%{transform:rotate(0)}21%,36%{transform:rotate(-10deg)}39%,45%{transform:rotate(5deg) translateY(-1%)}48%,68%{transform:rotate(0)}71%,80%{transform:rotate(-5deg)}83%,100%{transform:rotate(0)}}
+.p-breathe{transform-origin:50% 100%;animation:pBreathe 2.6s ease-in-out infinite alternate}
+@keyframes pBreathe{from{transform:scale(1,1)}to{transform:scale(1.01,1.018)}}
+@media (prefers-reduced-motion:reduce){.parts *{animation:none!important}}

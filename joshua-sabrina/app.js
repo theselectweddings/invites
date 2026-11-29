@@ -155,7 +155,8 @@
     var b = el('div', 'flyer flyer--' + (f.dir || 'ltr')); b.setAttribute('aria-hidden', 'true');
     b.style.top = f.top || (14 + i * 22) + '%'; b.style.width = f.width || '90px';
     b.style.animationDuration = (f.every || 24) + 's'; b.style.animationDelay = (f.delay != null ? f.delay : 3 + i * 9) + 's';
-    var im = el('img', 'flyer__b'); im.src = f.src; im.alt = ''; b.appendChild(im);
+    if (f.parts) b.appendChild(makeParts(f.parts, 'flyer__parts'));
+    else { var im = el('img', 'flyer__b'); im.src = f.src; im.alt = ''; b.appendChild(im); }
     document.body.appendChild(b);
   });
   if (art.footerBloom) { var ft = $('.foot'); ft.classList.add('foot--bloom'); ft.appendChild(makeBloom(art.footerBloom, 'bloom--foot')); }
@@ -456,6 +457,19 @@
   /* an event scene built from pieces of the couple's own artwork, each with a gentle movement:
      scene: { ratio: "2/1", width: "340px", lights: true, petals: true,
               layers: [{ src, at: "left:0;bottom:0;width:46%", anim: "bob" | "nod" | "sway" | "swing" | "breathe" | "glow", delay: 0.4, cls: "vignette" }] } */
+  /* a figure made of layered parts (body, wings, head…), each with its own movement:
+     parts: [{ src, anim: "flap" | "flap-slow" | "head" | "breathe", origin: "50% 42%", swing: 50 }] */
+  function makeParts(parts, cls) {
+    var box = el('div', 'parts' + (cls ? ' ' + cls : ''));
+    parts.forEach(function (pt, i) {
+      var im = el('img', 'parts__p' + (i ? ' parts__p--abs' : '') + (pt.anim ? ' p-' + pt.anim : '')); im.src = pt.src; im.alt = ''; im.loading = 'lazy';
+      if (pt.origin) im.style.transformOrigin = pt.origin;
+      if (pt.swing != null) im.style.setProperty('--fa', pt.swing + 'deg');
+      if (pt.delay) im.style.animationDelay = pt.delay + 's';
+      box.appendChild(im);
+    });
+    return box;
+  }
   function makeScene(sc) {
     var box = el('div', 'scene'); box.setAttribute('aria-hidden', 'true');
     if (sc.style) box.style.cssText = sc.style;
@@ -470,7 +484,8 @@
       box.insertAdjacentHTML('beforeend', svg + '</svg>');
     }
     (sc.layers || []).forEach(function (L) {
-      var im = el('img', 'scene__l' + (L.anim ? ' an-' + L.anim : '') + (L.cls ? ' ' + L.cls : '')); im.src = L.src; im.alt = ''; im.loading = 'lazy';
+      var im = L.parts ? makeParts(L.parts, 'scene__l' + (L.anim ? ' an-' + L.anim : '') + (L.cls ? ' ' + L.cls : '')) : el('img', 'scene__l' + (L.anim ? ' an-' + L.anim : '') + (L.cls ? ' ' + L.cls : ''));
+      if (!L.parts) { im.src = L.src; im.alt = ''; im.loading = 'lazy'; }
       im.setAttribute('style', (L.at || '') + (L.delay ? ';animation-delay:' + L.delay + 's' : '')); box.appendChild(im);
     });
     if (sc.petals) for (var k = 0; k < 9; k++) { var pt = el('span', 'scene__petal'); pt.style.left = (8 + k * 10.5) + '%'; pt.style.animationDelay = (k * .83 % 5).toFixed(2) + 's'; pt.style.animationDuration = (5.5 + (k % 3)) + 's'; box.appendChild(pt); }
