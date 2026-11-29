@@ -422,3 +422,13 @@ main>.hero,main>.foot{z-index:auto}
 @media (max-width:480px){.foot__pack .pack__q{display:block}.foot__pack .pack__link{margin:6px 0 0}}
 .wxm__big,.wxm__hl,.wxm__t,.wxm__tm,.wxm__for,.wxm__note{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",system-ui,sans-serif}
 .wxm__big{font-weight:200;font-size:60px}.wxm__hl{font-size:17px;font-weight:500}.wxm__t{font-size:17px;font-weight:500}.wxm__tm{font-size:14px}.wxm__for{font-size:12px;letter-spacing:.02em}.wxm__note{letter-spacing:.02em}
+/* packing list link: a little more prominent (outlined gold button) */
+.pack__q{font-size:20px}
+.pack__link{margin-top:12px;padding:15px 28px;gap:10px;font-size:14px;letter-spacing:.22em;color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;background:color-mix(in srgb,var(--paper) 65%,var(--hi,#fff));box-shadow:0 6px 18px color-mix(in srgb,var(--gold) 18%,transparent)}
+.pack__link svg{width:17px;height:17px;color:currentColor}
+.pack__link:hover{background:var(--gold);color:var(--btn-ink);border-color:var(--gold)}
+.foot__pack .pack__link{margin-left:10px;padding:11px 20px;font-size:12px}
+@media (max-width:480px){.pack__link{padding:14px 22px;font-size:13px;letter-spacing:.18em}.foot__pack .pack__link{margin:10px 0 0}}
+.pack__link{white-space:nowrap}
+@media (max-width:480px){.pack__link{padding:14px 20px;font-size:12px;letter-spacing:.14em}}
+@media (hover:none){.pack__link:hover{background:color-mix(in srgb,var(--paper) 65%,var(--hi,#fff));color:var(--gold)}}
