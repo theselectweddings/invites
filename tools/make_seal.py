@@ -56,7 +56,7 @@ def logo_mask(path, box=300):
     H = W = 640
     L = Image.open(path).convert('RGBA').getchannel('A')
     L = L.crop(L.point(lambda v: 255 if v > 40 else 0).getbbox())
-    k = min(box / L.width, box * .78 / L.height); L = L.resize((max(1, int(L.width * k)), max(1, int(L.height * k))), Image.LANCZOS)
+    k = min(box / L.width, box * (.96 if L.height > L.width else .78) / L.height); L = L.resize((max(1, int(L.width * k)), max(1, int(L.height * k))), Image.LANCZOS)
     m = Image.new('L', (W, H), 0); m.paste(L, (CX - L.width // 2, CY - L.height // 2))
     a = np.asarray(m, np.float32) / 255
     a = np.maximum(a, cv2.dilate(a, np.ones((2, 2), np.uint8)) * .9)   # keep hairlines strong enough to emboss

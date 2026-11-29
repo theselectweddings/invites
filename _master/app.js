@@ -140,12 +140,23 @@
   if (art.cover) { document.documentElement.classList.add('gf--cover'); document.documentElement.style.setProperty('--cover', 'url("' + art.cover + '")'); if (art.coverRatio) document.documentElement.style.setProperty('--cover-ratio', art.coverRatio); }
   /* sides: plants that gently wave on both sides of the page — { left: { leaves, base, origin }, right: { … } }
      leaves = the moving part, base = an optional still part in front (e.g. a dome), origin = where the stem bends ("20% 62%") */
+  if (art.sidesScale) document.documentElement.style.setProperty('--sway-k', art.sidesScale);
+  if (art.sidesScaleMobile) document.documentElement.style.setProperty('--sway-k-m', art.sidesScaleMobile);
   if (art.sides) ['left', 'right'].forEach(function (k) {
     var sd = art.sides[k]; if (!sd || !sd.leaves) return;
     var box = el('div', 'sway sway--' + k); box.setAttribute('aria-hidden', 'true');
     var lv = el('img', 'sway__leaves'); lv.src = sd.leaves; lv.alt = ''; if (sd.origin) lv.style.transformOrigin = sd.origin; box.appendChild(lv);
     if (sd.base) { var bs = el('img', 'sway__base'); bs.src = sd.base; bs.alt = ''; box.appendChild(bs); } else lv.classList.add('sway__leaves--solo');
     document.body.insertBefore(box, document.body.firstChild); document.documentElement.classList.add('has-sway');
+  });
+  /* flyers: birds from the couple's artwork that now and then fly across the screen
+     [{ src, width: "90px", dir: "ltr" | "rtl", every: 22, delay: 4, top: "18%" }] */
+  if (art.flyers && !reduce) art.flyers.forEach(function (f, i) {
+    var b = el('div', 'flyer flyer--' + (f.dir || 'ltr')); b.setAttribute('aria-hidden', 'true');
+    b.style.top = f.top || (14 + i * 22) + '%'; b.style.width = f.width || '90px';
+    b.style.animationDuration = (f.every || 24) + 's'; b.style.animationDelay = (f.delay != null ? f.delay : 3 + i * 9) + 's';
+    var im = el('img', 'flyer__b'); im.src = f.src; im.alt = ''; b.appendChild(im);
+    document.body.appendChild(b);
   });
   if (art.footerBloom) { var ft = $('.foot'); ft.classList.add('foot--bloom'); ft.appendChild(makeBloom(art.footerBloom, 'bloom--foot')); }
   if (art.logo) { var hl = $('#heroLogo'); hl.src = art.logo; hl.alt = W.couple.first + ' & ' + W.couple.second; hl.hidden = false; }
@@ -234,6 +245,7 @@
     }
     // faint background pattern and the ornament between rules
     var bt = TH && TH.hasTile(packName) && art.pattern !== false ? TH.tile(packName, PACK.patInk || '#888', .9) : '';
+    if (art.patternImage && art.pattern !== false) { bt = 'url("' + art.patternImage + '")'; if (art.patternOpacity) r.setProperty('--pat-op', art.patternOpacity); }
     r.setProperty('--bg-pat', bt || 'none');
     document.documentElement.classList.toggle('has-pat', !!bt);
     var orn = document.getElementById('orn');
@@ -467,6 +479,7 @@
   (W.days || []).forEach(function (day) {
     var col = el('div', 'day');
     col.appendChild(withOrdinals(el('p', 'day__date'), day.date));
+    if (day.scene) col.appendChild(makeScene(day.scene));
     (day.events || []).forEach(function (ev) {
       var e = el('div', 'ev');
       if (ev.card && ev.card.image) { col.appendChild(posterCard(ev)); return; }
@@ -479,7 +492,7 @@
       if (sc.layers) e.appendChild(makeScene(sc));
       var artSrc = FX && art.events !== false && !sc.cheers && !sc.layers ? FX.eventArt(ev) : '';
       if (sc.cheers || sc.layers) {} else if (artSrc) { var ai = el('img', 'ev__art'); ai.src = artSrc; ai.alt = ''; e.appendChild(ai); }
-      else if (FX) { var ic = el('div', 'ev__icon'); ic.innerHTML = FX.eventIcon(ev); e.appendChild(ic); }
+      else if (FX && art.eventIcons !== false) { var ic = el('div', 'ev__icon'); ic.innerHTML = FX.eventIcon(ev); e.appendChild(ic); }
       e.appendChild(el('h3', '', ev.name));
       e.appendChild(el('p', 'ev__time', ev.time));
       if (ev.venue && ev.venue !== W.venue.name) e.appendChild(el('p', 'ev__dress', ev.venue));

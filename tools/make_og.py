@@ -4,6 +4,7 @@ Makes COUPLE-SLUG/images/og.jpg (1200x630) and writes the preview tags into COUP
 Usage:
   python3 tools/make_og.py cheshtha-shubham "Cheshtha" "Shubham" "28 February & 1 March 2027" "Hyatt Regency Chandigarh"
 Optional: --paper "#F2E9DC"  (card colour, default handmade ivory)
+          --cover COUPLE-SLUG/images/cover.jpg  (the couple's own cover page: shown on the left, ribbon, seal and details on the right)
 Needs numpy, pillow. Run again whenever names, dates or the venue change."""
 import os, re, sys, argparse, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -36,25 +37,27 @@ def paper(col):
         d.line([(x, y), (x + np.cos(a) * L, y + np.sin(a) * L)], fill=c, width=1)
     return im
 
-def ribbon(im, y, h):
+def ribbon(im, y, h, x0=0):
     """ivory satin ribbon across the card"""
-    band = np.zeros((h, W, 3), np.float32)
+    BW = W - x0
+    band = np.zeros((h, BW, 3), np.float32)
     t = np.linspace(0, 1, h)[:, None]
     shade = .86 + .16 * np.sin(np.pi * t) ** .6 - .05 * np.exp(-((t - .18) / .06) ** 2) + .07 * np.exp(-((t - .38) / .1) ** 2)
     band[:] = np.array([246, 238, 224], np.float32) * shade[..., None] if shade.ndim == 2 else 0
     band = np.clip(band, 0, 255).astype(np.uint8)
     rb = Image.fromarray(band)
-    sh = Image.new('L', (W, h + 30), 0); ImageDraw.Draw(sh).rectangle([0, 12, W, h + 12], fill=110)
+    sh = Image.new('L', (BW, h + 30), 0); ImageDraw.Draw(sh).rectangle([0, 12, BW, h + 12], fill=110)
     sh = sh.filter(ImageFilter.GaussianBlur(9))
-    im.paste((60, 40, 25), (0, y - 6), sh)
-    im.paste(rb, (0, y))
+    im.paste((60, 40, 25), (x0, y - 6), sh)
+    im.paste(rb, (x0, y))
     d = ImageDraw.Draw(im, 'RGBA')
     for yy in (y + 4, y + h - 5):  # stitched edges
-        for x in range(0, W, 9): d.line([(x, yy), (x + 5, yy)], fill=(200, 180, 150, 120), width=1)
+        for x in range(x0, W, 9): d.line([(x, yy), (x + 5, yy)], fill=(200, 180, 150, 120), width=1)
 
-def build(slug, first, second, line1, line2, col):
+def build(slug, first, second, line1, line2, col, cover=''):
     folder = os.path.join(ROOT, slug)
     im = paper(col)
+    if cover: return build_cover(im, folder, first, second, line1, line2, col, cover)
     dark = sum(hexrgb(col)) / 3 < 115
     ink = (247, 238, 223) if dark else (92, 70, 40)
     gold = (138, 106, 44)
@@ -88,6 +91,41 @@ def build(slug, first, second, line1, line2, col):
     f1 = font('Cormorant.ttf', 38, 560); f2 = font('Cormorant.ttf', 30, 500)
     spaced(line1.upper(), f1, 452, ink, 4)
     spaced(line2.upper(), f2, 512, ink, 4)
+    out = os.path.join(folder, 'images', 'og.jpg')
+    im.convert('RGB').save(out, quality=86, optimize=True, progressive=True)
+    return out
+
+def build_cover(im, folder, first, second, line1, line2, col, cover):
+    """the couple's cover page on the left (fading into the paper), our ribbon, seal and details on the right"""
+    cv = Image.open(cover).convert('RGB'); cw = round(H * cv.width / cv.height); cv = cv.resize((cw, H), Image.LANCZOS)
+    m = Image.new('L', (cw, H), 255); md = ImageDraw.Draw(m)
+    for i in range(70): md.line([(cw - 70 + i, 0), (cw - 70 + i, H)], fill=int(255 * (1 - i / 70) ** 1.3))
+    im.paste(cv, (0, 0), m)
+    x0 = cw - 20; cx = (x0 + W) // 2
+    dark = sum(hexrgb(col)) / 3 < 115
+    ink = (247, 238, 223) if dark else (92, 70, 40); gold = (138, 106, 44)
+    d = ImageDraw.Draw(im)
+    def spaced(txt, f, y, fill, track=5):
+        widths = [d.textlength(ch, font=f) + track for ch in txt]; x = cx - (sum(widths) - track) / 2
+        for ch, w in zip(txt, widths): d.text((x, y), ch, font=f, fill=fill); x += w
+    spaced('YOU ARE INVITED TO', font('Cormorant.ttf', 26, 560), 92, ink, 5)
+    spaced('THE WEDDING OF', font('Cormorant.ttf', 26, 560), 128, ink, 5)
+    ry, rh = 252, 96
+    ribbon(im, ry, rh, x0)
+    d = ImageDraw.Draw(im)
+    seal = Image.open(os.path.join(folder, 'images', 'seal.png')).convert('RGBA')
+    S = 200; seal = seal.resize((S, S), Image.LANCZOS)
+    sh = Image.new('L', (S + 60, S + 60), 0); sh.paste(seal.split()[3].point(lambda a: a * .55), (30, 38)); sh = sh.filter(ImageFilter.GaussianBlur(10))
+    cy = ry + rh // 2
+    im.paste((40, 25, 10), (cx - S // 2 - 30, cy - S // 2 - 30), sh); im.paste(seal, (cx - S // 2, cy - S // 2), seal)
+    gap = S // 2 - 10; room = (W - x0) / 2 - gap - 30
+    for txt, side in ((first, -1), (second, 1)):
+        f = font('PinyonScript-Regular.ttf', 56)
+        while d.textlength(txt, font=f) > room and f.size > 30: f = font('PinyonScript-Regular.ttf', f.size - 2)
+        w = d.textlength(txt, font=f); x = cx - gap - 16 - w if side < 0 else cx + gap + 16
+        d.text((x, cy + 5), txt, font=f, fill=gold, anchor='lm')
+    spaced(line1.upper(), font('Cormorant.ttf', 32, 560), 438, ink, 3)
+    spaced(line2.upper(), font('Cormorant.ttf', 26, 500), 492, ink, 3)
     out = os.path.join(folder, 'images', 'og.jpg')
     im.convert('RGB').save(out, quality=86, optimize=True, progressive=True)
     return out
@@ -129,8 +167,8 @@ def inject(slug, first, second, line1, line2):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('slug'); ap.add_argument('first'); ap.add_argument('second'); ap.add_argument('line1'); ap.add_argument('line2')
-    ap.add_argument('--paper', default='#F2E9DC')
+    ap.add_argument('--paper', default='#F2E9DC'); ap.add_argument('--cover', default='')
     a = ap.parse_args()
-    print('image:', build(a.slug, a.first, a.second, a.line1, a.line2, a.paper))
+    print('image:', build(a.slug, a.first, a.second, a.line1, a.line2, a.paper, a.cover))
     inject(a.slug, a.first, a.second, a.line1, a.line2)
     print('tags written to', a.slug + '/index.html')
