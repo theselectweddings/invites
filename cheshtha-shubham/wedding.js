@@ -150,8 +150,10 @@ window.WEDDING = {
 
   music: "default",   // "default" = Na Tum Jano Na Hum · or your own MP3, e.g. "images/our-song.mp3" · or "none" for no music
 
+  weather: { place: "Chandigarh & Zirakpur", lat: 30.7333, lon: 76.7794 },
+
   show: {
-    welcome: true, reveal: true, families: true, countdown: true,
+    weather: true, welcome: true, reveal: true, families: true, countdown: true,
     events: true, wardrobe: true, venue: true, gallery: true, rsvp: true, contacts: true
   }
 };

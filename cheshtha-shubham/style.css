@@ -385,3 +385,18 @@ main>.hero,main>.foot{z-index:auto}
 .gf-ribbon--r .gf-name{left:calc(var(--seal-half) + 16px)}
 /* hint text readable on dark opening cards */
 .door-dark .gf-hint{color:rgba(255,245,228,.78)}
+
+/* weather and what to wear */
+.wx__cap{margin:0 0 4px}
+.wx__list{max-width:600px;margin:8px auto 0;text-align:left}
+.wx__row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.wx__row:last-child{border-bottom:0}
+.wx__ic{display:flex;justify-content:center;color:var(--gold)}
+.wx__ic--night{color:var(--muted)}
+.wx__ic--rain,.wx__ic--storm{color:var(--ink)}
+.wx__ev{margin:0;font:500 17px/1.35 var(--serif);color:var(--ink)}
+.wx__ev span{font-weight:400;color:var(--muted);font-size:15px}.wx__ev span i{font-style:normal}
+.wx__tip{margin:2px 0 0;font:italic 400 15px/1.4 var(--serif);color:var(--muted)}
+.wx__t{margin:0;font:500 26px/1 var(--serif);color:var(--ink)}
+.wx__note{margin:14px 0 0;font:400 13px/1.5 var(--serif);letter-spacing:.04em;color:var(--muted)}
+@media (max-width:480px){.wx__ev{font-size:16px}.wx__ev span{display:block;font-size:14px}.wx__ev span i{display:none}.wx__t{font-size:22px}}

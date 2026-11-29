@@ -125,5 +125,10 @@ window.WEDDING = {
   contacts: [],   // e.g. [{ name: "Shikha Sharma", role: "Event adviser · The Select", whatsapp: "91XXXXXXXXXX" }]
   music: "default",   // "default" = Na Tum Jano Na Hum · or your own MP3, e.g. "images/our-song.mp3" · or "none" for no music
 
-  show: { welcome: true, reveal: true, families: true, countdown: true, events: true, wardrobe: true, venue: true, gallery: true, rsvp: true, contacts: true }
+  /* WEATHER · "weather and what to wear" above the wardrobe planner.
+     Typical weather for the dates until 10 days before, then the live forecast (automatic, free: Open-Meteo).
+     place: shown under the list · lat / lon: the venue city (an event at another town can have its own lat / lon). */
+  weather: { place: "", lat: null, lon: null },
+
+  show: { weather: true, welcome: true, reveal: true, families: true, countdown: true, events: true, wardrobe: true, venue: true, gallery: true, rsvp: true, contacts: true }
 };
