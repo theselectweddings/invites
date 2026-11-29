@@ -4,6 +4,9 @@
    3. "Need help?" button during the wedding week – WhatsApp help desk, nearest hospital and pharmacy, emergency number
    4. "Share your photos" – shared album link + QR (images/photos-qr.png, tools/make_photo_qr.py); hidden until photos.album is set
    5. Thank-you mode – after the wedding the invite becomes a thank-you note from the couple
+   8. Today – on each wedding day, the next moment with a countdown, the place and directions
+   9. Blessings wall – guests' notes in handwriting (blessings.json); a keepsake in thank-you mode
+  10. Gentle reveals – sections unfold softly as guests scroll
    You should not need to edit this file. */
 (function () {
   'use strict';
@@ -230,5 +233,124 @@
     function maybe() { if (shown || document.body.classList.contains('locked')) return; if (window.scrollY > window.innerHeight * 1.2) { shown = true; setTimeout(showBox, 1200); window.removeEventListener('scroll', maybe); } }
     window.addEventListener('scroll', maybe, { passive: true });
     if (forced) setTimeout(function () { var t = setInterval(function () { if (!document.body.classList.contains('locked')) { clearInterval(t); shown = true; showBox(); } }, 300); }, 500);
+  })();
+
+  /* ---------- 8. today: the next moment, with a countdown, the place and directions ---------- */
+  (function () {
+    if (after || !evs.length || show.today === false) return;
+    var off = (first.e.start.match(/([+-]\d\d:\d\d)$/) || [, '+00:00'])[1];
+    var offMin = (off[0] === '-' ? -1 : 1) * (parseInt(off.slice(1, 3), 10) * 60 + parseInt(off.slice(4, 6), 10));
+    var q = location.search.match(/[?&]at=([^&]+)/);
+    function nowT() { return q && W.preview ? new Date(decodeURIComponent(q[1])) : new Date(); }
+    function localDate(t) { return new Date(t.getTime() + offMin * 6e4).toISOString().slice(0, 10); }
+    function at(dateStr, txt) {   // "10:00 AM" on a venue date -> Date
+      var m = (txt || '').match(/(\d{1,2})(?::(\d\d))?\s*(AM|PM|Noon)?/i); if (!m) return null;
+      var h = parseInt(m[1], 10) % 12, mi = parseInt(m[2] || '0', 10), ap = (m[3] || '').toUpperCase();
+      if (ap === 'PM') h += 12; if (ap === 'NOON') h = 12;
+      return new Date(dateStr + 'T' + ('0' + h).slice(-2) + ':' + ('0' + mi).slice(-2) + ':00' + off);
+    }
+    var sec = el('section', 'sec today'); sec.id = 'today'; sec.hidden = true;
+    var hero = document.getElementById('top');
+    if (hero && hero.parentNode) hero.parentNode.insertBefore(sec, hero.nextSibling);
+    function span(ms) {
+      var m = Math.max(1, Math.round(ms / 6e4)), h = Math.floor(m / 60); m = m % 60;
+      return (h ? h + (h === 1 ? ' hour' : ' hours') + (m ? ' ' : '') : '') + (m ? m + (m === 1 ? ' minute' : ' minutes') : '');
+    }
+    function draw() {
+      var t = nowT(), today = localDate(t);
+      var todays = evs.filter(function (x) { return x.e.start.slice(0, 10) === today; });
+      if (!todays.length) { sec.hidden = true; return; }
+      var items = [];
+      todays.forEach(function (x) {
+        var ms = x.e.moments || [];
+        if (ms.length) ms.forEach(function (m) { var tt = at(today, m[0]); if (tt) items.push({ t: tt, name: m[1], ev: x }); });
+        else items.push({ t: x.t, name: x.e.name, ev: x });
+      });
+      items.sort(function (a, b) { return a.t - b.t; });
+      var next = items.filter(function (i) { return i.t > t; })[0];
+      var cur = todays.filter(function (x) { return x.t <= t && t < x.end; }).pop();
+      var head, sub, ev;
+      if (next && (!cur || next.t - t < 90 * 6e4)) { ev = next.ev; head = next.name + ' begins in ' + span(next.t - t); sub = 'at ' + hourTxt(new Date(next.t.getTime() + offMin * 6e4).toISOString()); }
+      else if (cur) { ev = cur; head = cur.e.name + ' is happening now'; sub = 'until ' + hourTxt(new Date(cur.end.getTime() + offMin * 6e4).toISOString()); }
+      else { var tm = evs.filter(function (x) { return x.t > t; })[0]; ev = null; head = 'That\u2019s a wrap for today'; sub = tm ? 'See you ' + (tm.e.start.slice(0, 10) === today ? 'later' : 'tomorrow') + ' for ' + tm.e.name + ' at ' + hourTxt(tm.e.start) : 'Thank you for celebrating with us'; }
+      var place = ev ? (ev.e.venue || venueName) : '', map = ev ? (ev.e.map || (W.venue || {}).mapLink) : '';
+      sec.innerHTML = '<p class="today__k">Today \u00b7 ' + dayTxt(today + 'T12:00:00') + '</p><h2 class="today__h"></h2><p class="today__s"></p>' +
+        (place ? '<p class="today__p"></p>' : '') + (map ? '<a class="pack__link today__dir" target="_blank" rel="noopener">\ud83d\udccd Get directions</a>' : '') + '<ol class="tl today__tl"></ol>';
+      sec.querySelector('.today__h').textContent = head; sec.querySelector('.today__s').textContent = sub;
+      if (place) sec.querySelector('.today__p').textContent = place;
+      if (map) sec.querySelector('.today__dir').href = map;
+      var tl = sec.querySelector('.today__tl');
+      items.forEach(function (i) { var li = el('li', i.t <= t ? 'past' : (next && i === next ? 'next' : '')); li.appendChild(el('b', 'tl__t', hourTxt(new Date(i.t.getTime() + offMin * 6e4).toISOString()))); li.appendChild(el('span', 'tl__w', i.name)); tl.appendChild(li); });
+      sec.hidden = false;
+    }
+    draw(); setInterval(draw, 30000);
+    var seal = document.getElementById('seal');
+    if (seal) seal.addEventListener('click', function () { if (!sec.hidden) setTimeout(function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 3200); });
+  })();
+
+  /* ---------- 9. blessings wall ---------- */
+  (function () {
+    var B = W.blessings || {};
+    if (show.blessings === false) return;
+    var sec = el('section', 'sec blessings'); sec.id = 'blessings';
+    sec.innerHTML = '<h2 class="head"><span></span></h2><p class="welcome blessings__lede"></p><div class="blessings__wall"></div>' +
+      '<form class="blessings__form" autocomplete="on"><input class="blessings__name" name="name" maxlength="40" placeholder="Your name" required>' +
+      '<textarea class="blessings__msg" name="msg" maxlength="240" rows="3" placeholder="Your blessing for the couple" required></textarea>' +
+      '<button class="pack__link blessings__send" type="submit">Send your blessing</button><p class="blessings__note" hidden></p></form>';
+    sec.querySelector('.head span').textContent = after ? 'Your blessings' : (B.title || 'Blessings');
+    sec.querySelector('.blessings__lede').textContent = after ? 'Every note you left for us, kept here with love.' : (B.intro || 'Leave a few words for ' + W.couple.first + ' & ' + W.couple.second + '. Your note will join the others on this wall.');
+    var anchor = after ? document.getElementById('thanks') : document.getElementById('rsvp');
+    if (!anchor || !anchor.parentNode) return;
+    if (after) anchor.parentNode.insertBefore(sec, anchor.nextSibling); else anchor.parentNode.insertBefore(sec, anchor);
+    var nav = document.getElementById('nav');
+    if (nav) { var a = el('a', '', 'Blessings'); a.href = '#blessings'; var r = nav.querySelector('a[href="#rsvp"]'); nav.insertBefore(a, r || null); }
+    var wall = sec.querySelector('.blessings__wall'), form = sec.querySelector('form');
+    if (after) form.hidden = true;
+    function note(b, i, mine) {
+      var n = el('figure', 'bnote' + (mine ? ' bnote--mine' : ''));
+      n.style.setProperty('--r', (((i * 37) % 7) - 3) * .7 + 'deg');
+      n.appendChild(el('blockquote', 'bnote__t', b.text));
+      n.appendChild(el('figcaption', 'bnote__n', '\u2014 ' + b.name));
+      return n;
+    }
+    fetch('blessings.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
+      (list || []).slice(-40).reverse().forEach(function (b, i) { if (b && b.text) wall.appendChild(note(b, i)); });
+      if (!wall.children.length) wall.appendChild(el('p', 'blessings__empty', after ? 'No notes yet.' : 'Be the first to leave a blessing.'));
+    }).catch(function () {});
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = form.name.value.trim(), msg = form.msg.value.trim(); if (!name || !msg) return;
+      var em = wall.querySelector('.blessings__empty'); if (em) em.remove();
+      wall.insertBefore(note({ name: name, text: msg }, 0, true), wall.firstChild);
+      var info = form.querySelector('.blessings__note'); info.hidden = false;
+      if (B.endpoint) {
+        fetch(B.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ name: name, text: msg, couple: W.couple.first + ' & ' + W.couple.second }) }).catch(function () {});
+        info.textContent = 'Thank you! Your blessing has been sent.';
+      } else {
+        var num = B.number || (W.help || {}).number || (W.rsvp || {}).number;
+        if (num) window.open('https://wa.me/' + num + '?text=' + encodeURIComponent('A blessing for ' + W.couple.first + ' & ' + W.couple.second + ' from ' + name + ':\n\n' + msg), '_blank');
+        info.textContent = 'Thank you! Your blessing is on its way and will appear on the wall shortly.';
+      }
+      form.reset();
+    });
+  })();
+
+  /* ---------- 10. gentle reveals: each part unfolds softly as it scrolls into view ---------- */
+  (function () {
+    if (!('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || W.reveal === false) return;
+    var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('rv-in'); io.unobserve(x.target); } }); }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+    function mark(n, i) { if (!n || n.classList.contains('rv')) return; n.classList.add('rv'); n.style.transitionDelay = Math.min(i || 0, 6) * 90 + 'ms'; io.observe(n); }
+    setTimeout(function () {
+      [].slice.call(document.querySelectorAll('main > .sec')).forEach(function (sec) {
+        if (sec.hidden) return;
+        [].slice.call(sec.children).forEach(function (c, i) {
+          if (c.matches('.cols')) [].slice.call(c.querySelectorAll('.day > *')).forEach(function (d, k) { mark(d, k % 4); });
+          else if (c.matches('.ward')) [].slice.call(c.querySelectorAll('.wpal, .wfeature')).forEach(function (d, k) { mark(d, k % 3); });
+          else if (c.matches('.blessings__wall')) [].slice.call(c.children).forEach(function (d, k) { mark(d, k % 4); });
+          else mark(c, i);
+        });
+      });
+      [].slice.call(document.querySelectorAll('.foot > :not(.fl):not(.bloom)')).forEach(function (c, i) { mark(c, i); });
+    }, 300);
   })();
 })();
