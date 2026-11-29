@@ -1,0 +1,101 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//The Select//Wedding Invite//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mehak & Ayush · Wedding
+BEGIN:VEVENT
+UID:mehak-ayush-1@invite.selectindia.co
+DTSTAMP:20261129T111827Z
+DTSTART:20271114T063000Z
+DTEND:20271114T103000Z
+SUMMARY:Meet & Greet Lunch · Mehak & Ayush
+LOCATION:JW Marriott Mussoorie Walnut Grove Resort & Spa\, Mussoorie\, Utt
+ arakhand
+DESCRIPTION:Meet & Greet Lunch · Mehak & Ayush's wedding\nDirections: htt
+ ps://www.google.com/maps/search/?api=1&query=JW+Marriott+Mussoorie+Walnut
+ +Grove+Resort+%26+Spa\nInvitation: https://invite.selectindia.co/mehak-ay
+ ush/
+URL:https://invite.selectindia.co/mehak-ayush/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Meet & Greet Lunch starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mehak-ayush-2@invite.selectindia.co
+DTSTAMP:20261129T111827Z
+DTSTART:20271114T130000Z
+DTEND:20271114T193000Z
+SUMMARY:Cocktail & After Party · Mehak & Ayush
+LOCATION:JW Marriott Mussoorie Walnut Grove Resort & Spa\, Mussoorie\, Utt
+ arakhand
+DESCRIPTION:Cocktail & After Party · Mehak & Ayush's wedding\nDirections:
+  https://www.google.com/maps/search/?api=1&query=JW+Marriott+Mussoorie+Wa
+ lnut+Grove+Resort+%26+Spa\nInvitation: https://invite.selectindia.co/meha
+ k-ayush/
+URL:https://invite.selectindia.co/mehak-ayush/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Cocktail & After Party starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mehak-ayush-3@invite.selectindia.co
+DTSTAMP:20261129T111827Z
+DTSTART:20271115T043000Z
+DTEND:20271115T073000Z
+SUMMARY:Haldi · Mehak & Ayush
+LOCATION:JW Marriott Mussoorie Walnut Grove Resort & Spa\, Mussoorie\, Utt
+ arakhand
+DESCRIPTION:Haldi · Mehak & Ayush's wedding\nDirections: https://www.goog
+ le.com/maps/search/?api=1&query=JW+Marriott+Mussoorie+Walnut+Grove+Resort
+ +%26+Spa\nInvitation: https://invite.selectindia.co/mehak-ayush/
+URL:https://invite.selectindia.co/mehak-ayush/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Haldi starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mehak-ayush-4@invite.selectindia.co
+DTSTAMP:20261129T111827Z
+DTSTART:20271115T103000Z
+DTEND:20271115T143000Z
+SUMMARY:Sundowner Pheras · Mehak & Ayush
+LOCATION:JW Marriott Mussoorie Walnut Grove Resort & Spa\, Mussoorie\, Utt
+ arakhand
+DESCRIPTION:Sundowner Pheras · Mehak & Ayush's wedding\nDirections: https
+ ://www.google.com/maps/search/?api=1&query=JW+Marriott+Mussoorie+Walnut+G
+ rove+Resort+%26+Spa\nInvitation: https://invite.selectindia.co/mehak-ayus
+ h/
+URL:https://invite.selectindia.co/mehak-ayush/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Sundowner Pheras starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mehak-ayush-5@invite.selectindia.co
+DTSTAMP:20261129T111827Z
+DTSTART:20271115T153000Z
+DTEND:20271115T193000Z
+SUMMARY:The Final Toast · Mehak & Ayush
+LOCATION:JW Marriott Mussoorie Walnut Grove Resort & Spa\, Mussoorie\, Utt
+ arakhand
+DESCRIPTION:The Final Toast · Mehak & Ayush's wedding\nDirections: https:
+ //www.google.com/maps/search/?api=1&query=JW+Marriott+Mussoorie+Walnut+Gr
+ ove+Resort+%26+Spa\nInvitation: https://invite.selectindia.co/mehak-ayush
+ /
+URL:https://invite.selectindia.co/mehak-ayush/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:The Final Toast starts in 2 hours
+END:VALARM
+END:VEVENT
+END:VCALENDAR

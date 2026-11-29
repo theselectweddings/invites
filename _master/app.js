@@ -136,6 +136,8 @@
     buildGarden();
     var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(buildGarden, 250); });
   }
+  if (art.logo) { var hl = $('#heroLogo'); hl.src = art.logo; hl.alt = W.couple.first + ' & ' + W.couple.second; hl.hidden = false; }
+  if (art.venue && art.venueMax) { $('#art').style.maxWidth = art.venueMax; $('#art').classList.add('art--fit'); }
   if (art.venue) { $('#artImg').src = art.venue; $('#artImg').alt = 'Watercolour of ' + (W.venue && W.venue.name || 'the venue'); }
   else $('#art').hidden = true;
   $$('[data-floral]').forEach(function (img) {
@@ -348,11 +350,48 @@
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(ev.name + ' · ' + W.couple.first + ' & ' + W.couple.second) +
       '&dates=' + a + '/' + b + '&location=' + encodeURIComponent(ev.address || ((ev.venue || W.venue.name) + ', ' + W.venue.city));
   }
+  /* An event drawn as its own illustrated card (artwork from the couple's printed invite):
+     card: { image, top: "30%" (where the text starts), width: "70%", ink, accent, title: "script title (default: the event name)", kicker: "line above the title", line: "line under the date", foot: "closing line" } */
+  function posterCard(ev) {
+    var c = ev.card, e = el('div', 'ev--card');
+    e.style.backgroundImage = 'url("' + c.image + '")';
+    if (c.ink) e.style.setProperty('--card-ink', c.ink);
+    if (c.accent) e.style.setProperty('--card-accent', c.accent);
+    if (c.bg) e.style.backgroundColor = c.bg;
+    var inn = el('div', 'ev__in'); inn.style.top = c.top || '30%'; if (c.width) inn.style.width = c.width;
+    if (c.kicker) inn.appendChild(el('p', 'ev__kick', c.kicker));
+    inn.appendChild(el('h3', 'ev__script', c.title || ev.name));
+    var d = ev.start ? new Date(ev.start.slice(0, 19)) : null;
+    if (d && !isNaN(d)) {
+      var bar = el('div', 'ev__datebar');
+      bar.appendChild(el('span', 'ev__wd', d.toLocaleDateString('en-GB', { weekday: 'long' })));
+      var mid = el('span', 'ev__dmid');
+      mid.appendChild(el('small', '', d.toLocaleDateString('en-GB', { month: 'short' }).toUpperCase()));
+      mid.appendChild(el('b', '', String(d.getDate())));
+      mid.appendChild(el('small', '', String(d.getFullYear())));
+      bar.appendChild(mid);
+      bar.appendChild(el('span', 'ev__tm', ev.time));
+      inn.appendChild(bar);
+    } else inn.appendChild(el('p', 'ev__time', ev.time));
+    if (c.line) inn.appendChild(el('p', 'ev__line', c.line));
+    if (c.foot) inn.appendChild(el('p', 'ev__line ev__foot', c.foot));
+    (ev.moments || []).forEach(function (m) { inn.appendChild(el('p', 'ev__mom', m[0] + ' · ' + m[1])); });
+    if (ev.venue && ev.venue !== W.venue.name) inn.appendChild(el('p', 'ev__ven', ev.venue));
+    if (ev.dress) inn.appendChild(el('p', 'ev__ven', 'Dress code · ' + ev.dress));
+    var links = el('div', 'ev__links'), link = gcal(ev);
+    if (ev.map) { var m = el('a', 'cal', '📍 Get directions'); m.href = ev.map; m.target = '_blank'; m.rel = 'noopener'; links.appendChild(m); }
+    if (link) { var a = el('a', 'cal', '+ Add to calendar'); a.href = link; a.target = '_blank'; a.rel = 'noopener'; links.appendChild(a); }
+    e.appendChild(inn);
+    var wrap = el('div', 'ev ev--cardwrap'); wrap.appendChild(e);
+    if (links.children.length) wrap.appendChild(links);
+    return wrap;
+  }
   (W.days || []).forEach(function (day) {
     var col = el('div', 'day');
     col.appendChild(withOrdinals(el('p', 'day__date'), day.date));
     (day.events || []).forEach(function (ev) {
       var e = el('div', 'ev');
+      if (ev.card && ev.card.image) { col.appendChild(posterCard(ev)); return; }
       var artSrc = FX && art.events !== false ? FX.eventArt(ev) : '';
       if (artSrc) { var ai = el('img', 'ev__art'); ai.src = artSrc; ai.alt = ''; e.appendChild(ai); }
       else if (FX) { var ic = el('div', 'ev__icon'); ic.innerHTML = FX.eventIcon(ev); e.appendChild(ic); }
