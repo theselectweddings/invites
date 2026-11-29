@@ -196,7 +196,7 @@ window.WEDDING = {
   weather: { place: "Chandigarh & Zirakpur", lat: 30.7333, lon: 76.7794 },
 
   show: {
-    weather: true, addAll: true, happening: true, help: true, concierge: true, photos: true, hindi: true, welcome: true, reveal: true, families: true, countdown: true,
+    weather: true, addAll: true, happening: true, help: true, concierge: true, photos: true, hindi: true, homescreen: true, welcome: true, reveal: true, families: true, countdown: true,
     events: true, wardrobe: true, venue: true, gallery: true, rsvp: true, contacts: true
   }
 };

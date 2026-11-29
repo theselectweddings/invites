@@ -181,4 +181,54 @@
     var nav = document.getElementById('nav');
     if (nav) { var a = el('a', '', 'Photos'); a.href = '#photos'; var r = nav.querySelector('a[href="#rsvp"]'); nav.insertBefore(a, r || null); }
   })();
+
+  /* ---------- 7. add to home screen (phones only) ---------- */
+  (function () {
+    if (show.homescreen === false) return;
+    var hasManifest = document.querySelector('link[rel="manifest"]');
+    if (!hasManifest) return;
+    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+    var ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var android = /Android/.test(ua), standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    var forced = /[?&]a2hs=(ios|android)/.exec(location.search); if (forced && W.preview) { ios = forced[1] === 'ios'; android = !ios; standalone = false; }
+    if (standalone || (!ios && !android)) return;
+    var KEY = 'sel-a2hs-' + location.pathname, until = 0;
+    try { until = +localStorage.getItem(KEY) || 0; } catch (e) {}
+    if (!forced && Date.now() < until) return;
+    var deferred = null;
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; });
+    var inApp = /FBAN|FBAV|Instagram|Line\/|; wv\)/.test(ua) || (ios && !/Safari/.test(ua));
+    var share = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M12 15V3m-4 4 4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+    var dots = '<b style="font-size:20px;line-height:0;vertical-align:-2px">⋮</b>';
+    function steps() {
+      if (ios && inApp) return '<li>Open this invite in <b>Safari</b> (tap ⋯ or the compass, then “Open in Safari”)</li><li>Tap ' + share + ' <b>Share</b>, then <b>Add to Home Screen</b></li>';
+      if (ios) return '<li>Tap ' + share + ' <b>Share</b> at the bottom of Safari</li><li>Scroll down and tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b></li>';
+      return '<li>Tap ' + dots + ' <b>menu</b> at the top right of Chrome</li><li>Tap <b>Add to Home screen</b> (or <b>Install app</b>)</li><li>Tap <b>Add</b></li>';
+    }
+    function showBox() {
+      if (document.body.classList.contains('locked')) return;
+      var box = el('div', 'helpbox a2hs'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Add to home screen');
+      var icon = (document.querySelector('link[rel="apple-touch-icon"]') || {}).href || '';
+      box.innerHTML = '<div class="helpbox__card"><button type="button" class="helpbox__x" aria-label="Close">' + ICON.x + '</button>' +
+        '<div class="a2hs__top">' + (icon ? '<img class="a2hs__icon" alt="" src="' + icon + '">' : '') +
+        '<div><p class="helpbox__h a2hs__h">Keep our invitation handy</p><p class="helpbox__s a2hs__s">Add it to your home screen: events, venues, weather and live updates, one tap away.</p></div></div>' +
+        '<div class="a2hs__do"></div><button type="button" class="a2hs__later">Not now</button></div>';
+      var doBox = $('.a2hs__do', box);
+      if (deferred) {
+        var b = el('button', 'pack__link a2hs__btn'); b.type = 'button'; b.textContent = 'Add to home screen';
+        b.addEventListener('click', function () { deferred.prompt(); deferred.userChoice.then(function () { close(30); }); });
+        doBox.appendChild(b);
+      } else doBox.innerHTML = '<ol class="a2hs__steps">' + steps() + '</ol>';
+      document.body.appendChild(box);
+      requestAnimationFrame(function () { box.classList.add('on'); });
+      if (window.SELECT_I18N) window.SELECT_I18N.apply(box);
+      function close(days) { try { localStorage.setItem(KEY, String(Date.now() + days * 864e5)); } catch (e) {} box.classList.remove('on'); setTimeout(function () { box.remove(); }, 220); }
+      box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('.helpbox__x') || e.target.closest('.a2hs__later')) close(14); });
+    }
+    // offer it once the guest has opened the card and looked around a little
+    var shown = false;
+    function maybe() { if (shown || document.body.classList.contains('locked')) return; if (window.scrollY > window.innerHeight * 1.2) { shown = true; setTimeout(showBox, 1200); window.removeEventListener('scroll', maybe); } }
+    window.addEventListener('scroll', maybe, { passive: true });
+    if (forced) setTimeout(function () { var t = setInterval(function () { if (!document.body.classList.contains('locked')) { clearInterval(t); shown = true; showBox(); } }, 300); }, 500);
+  })();
 })();

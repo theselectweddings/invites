@@ -144,5 +144,5 @@ window.WEDDING = {
 
   weather: { place: "", lat: null, lon: null },
 
-  show: { weather: true, addAll: true, happening: true, help: true, concierge: true, photos: true, hindi: true, welcome: true, reveal: true, families: true, countdown: true, events: true, wardrobe: true, venue: true, gallery: true, rsvp: true, contacts: true }
+  show: { weather: true, addAll: true, happening: true, help: true, concierge: true, photos: true, hindi: true, homescreen: true, welcome: true, reveal: true, families: true, countdown: true, events: true, wardrobe: true, venue: true, gallery: true, rsvp: true, contacts: true }
 };
