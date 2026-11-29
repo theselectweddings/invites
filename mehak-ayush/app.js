@@ -398,6 +398,30 @@
     if (links.children.length) wrap.appendChild(links);
     return wrap;
   }
+  /* the wardrobe figures dance a little: each person is a soft-edged slice of the picture that sways on its own beat.
+     FIGURES = where one person ends and the next begins (fraction of the picture width). Set danceWardrobe: false to keep them still. */
+  var FIGURES = {
+    'wardrobe-mehndi.png': [.15, .262, .386, .514, .622, .735, .853],
+    'wardrobe-sangeet.png': [.148, .261, .38, .489, .593, .709, .828],
+    'wardrobe-haldi.png': [.142, .252, .364, .473, .578, .673, .762, .856]
+  };
+  function dancers(pic, src) {
+    var cuts = FIGURES[(src || '').split('/').pop()];
+    if (!cuts || reduce) return pic;
+    var box = el('div', 'dance'); box.setAttribute('role', 'img'); box.setAttribute('aria-label', pic.alt); pic.classList.add('dance__ghost'); box.appendChild(pic);
+    var edges = [0].concat(cuts, [1]), f = 1.6;   // feather, % of width
+    for (var i = 0; i < edges.length - 1; i++) {
+      var a = edges[i] * 100, b = edges[i + 1] * 100, im = el('img', 'dance__f'); im.src = pic.src; im.alt = '';
+      var m = 'linear-gradient(90deg,transparent ' + (i ? a - f : 0) + '%,#000 ' + (i ? a + f : 0) + '%,#000 ' + (i < edges.length - 2 ? b - f : 100) + '%,transparent ' + (i < edges.length - 2 ? b + f : 100) + '%)';
+      im.style.webkitMaskImage = m; im.style.maskImage = m;
+      im.style.transformOrigin = ((a + b) / 2) + '% 100%';
+      im.style.animationDelay = (-(i * .53) % 1.9).toFixed(2) + 's';
+      im.style.animationDuration = (1.7 + (i % 3) * .25) + 's';
+      if (i % 2) im.style.animationDirection = 'alternate-reverse';
+      box.appendChild(im);
+    }
+    return box;
+  }
   /* a strip of greenery that grows and blooms each time it comes into view */
   function makeBloom(src, cls) {
     var bl = el('div', 'bloom' + (cls ? ' ' + cls : '')), N = 9; bl.setAttribute('aria-hidden', 'true');
@@ -533,7 +557,7 @@
         var r = el('div', 'wpal' + (idx === featured && !artMode ? ' wpal--feat' : ''));
         r.appendChild(el('p', 'wcard__event', [wd.event, wd.when].filter(Boolean).join(' · ')));
         if (wd.theme) r.appendChild(el('h3', 'wcard__theme', wd.theme));
-        if (wd.image && (idx !== featured || artMode)) { var pic = el('img', 'wpal__img'); pic.src = wd.image; pic.alt = 'Outfit inspiration for ' + (wd.event || 'this event'); pic.loading = 'lazy'; r.appendChild(pic); }
+        if (wd.image && (idx !== featured || artMode)) { var pic = el('img', 'wpal__img'); pic.src = wd.image; pic.alt = 'Outfit inspiration for ' + (wd.event || 'this event'); pic.loading = 'lazy'; r.appendChild(W.danceWardrobe === false ? pic : dancers(pic, wd.image)); }
         var big = el('div', 'wpal__dots');
         pals[idx].forEach(function (c) { if (!c) return; var d = el('span'); d.style.background = FX.hexOf(c); d.title = c; big.appendChild(d); });
         r.appendChild(big);

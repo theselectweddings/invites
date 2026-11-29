@@ -593,3 +593,11 @@ main#invite{position:relative;z-index:1}
 .bloom__full{position:absolute;inset:0;background:center/100% 100% no-repeat;opacity:0;transition:opacity .4s}
 .bloom.done .bloom__full{opacity:1}
 .bloom.done .bloom__s{visibility:hidden}
+
+/* dancing wardrobe figures */
+.dance{position:relative;width:100%;max-width:720px;margin:14px auto 6px}
+.dance .wpal__img{margin:0;max-width:100%}
+.dance__ghost{visibility:hidden}
+.dance__f{position:absolute;left:0;top:0;width:100%;height:auto;animation:dance 1.9s ease-in-out infinite alternate;will-change:transform}
+@keyframes dance{0%{transform:translateY(0) rotate(-1.4deg)}35%{transform:translateY(-1.6%) rotate(0)}70%{transform:translateY(0) rotate(1.4deg)}100%{transform:translateY(-.8%) rotate(.4deg)}}
+@media (prefers-reduced-motion:reduce){.dance__f{animation:none}}

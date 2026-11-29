@@ -36,7 +36,7 @@ main,.opening{position:relative;z-index:1}
   background:linear-gradient(100deg,var(--gold) 0%,color-mix(in srgb,var(--gold) 70%,#fff) 45%,var(--gold) 60%,color-mix(in srgb,var(--gold) 85%,#000) 100%);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .names .amp{white-space:pre;font:italic 400 .62em/1 var(--serif);vertical-align:.12em}
-.blessing{font:500 15px/1.4 var(--serif);color:var(--gold);letter-spacing:.08em;margin:0 0 14px}
+.blessing{font:500 15px/1.5 var(--serif);font-family:var(--serif),'Noto Serif Gurmukhi','Noto Serif Devanagari',serif;color:var(--gold);letter-spacing:.08em;margin:0 0 14px;white-space:pre-line}
 .orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px auto;max-width:360px;color:var(--gold)}
 .orn span{flex:1;height:1px;background:var(--line)}
 .orn svg{width:26px;height:16px}
@@ -503,3 +503,101 @@ html.lang-hi{--serif:"Tiro Devanagari Hindi","Cormorant Garamond",Georgia,serif}
 .a2hs__steps{margin:6px 0 0;padding:12px 14px 12px 34px;border-radius:14px;background:color-mix(in srgb,var(--gold) 10%,transparent);text-align:left;font:400 16px/1.55 var(--serif);color:var(--ink)}
 .a2hs__steps li{margin:3px 0}.a2hs__steps svg{color:var(--gold)}
 .a2hs__later{display:block;margin:10px auto 2px;border:0;background:none;font:italic 400 15px/1 var(--serif);color:var(--muted);cursor:pointer;padding:6px}
+
+/* hero logo + illustrated event cards (from the couple's printed invite) */
+.hero__logo{display:block;width:min(210px,52vw);height:auto;margin:4px auto 14px}
+.ev--cardwrap{margin:0 0 30px}
+.ev.ev--cardwrap+.ev--cardwrap{padding-top:0}
+.ev.ev--cardwrap+.ev--cardwrap::before{display:none}
+.ev--card{position:relative;container-type:inline-size;width:100%;max-width:400px;margin:0 auto;aspect-ratio:432/612;background:center/cover no-repeat;border-radius:6px;box-shadow:0 10px 30px rgba(40,30,20,.16);--card-ink:#4A3B28;--card-accent:#A8823A;color:var(--card-ink);overflow:hidden}
+@media (max-width:700px){.ev--card{width:min(400px,calc(100vw - 28px));left:50%;transform:translateX(-50%);margin:0}}
+.ev--card .ev__in{position:absolute;left:50%;transform:translateX(-50%);width:70%;text-align:center}
+.ev__kick{font:italic 400 4.3cqw/1.35 var(--serif);margin:0 0 .5cqw}
+.ev--card .ev__script{font:400 9.6cqw/1.12 var(--script);letter-spacing:0;text-transform:none;color:var(--card-accent);margin:0 0 2.6cqw}
+.ev__datebar{display:flex;align-items:center;justify-content:center;gap:2cqw;margin:0 0 3cqw}
+.ev__wd,.ev__tm{flex:1;font:500 2.9cqw/1.3 var(--serif);letter-spacing:.1em;text-transform:uppercase;border-top:1px solid currentColor;border-bottom:1px solid currentColor;padding:.8cqw 0}
+.ev__wd{text-align:right}.ev__tm{text-align:left;letter-spacing:.04em}
+.ev__dmid{display:flex;flex-direction:column;align-items:center;line-height:1}
+.ev__dmid small{font:600 3.1cqw/1.1 var(--serif);letter-spacing:.12em}
+.ev__dmid b{font:500 9.5cqw/1 Georgia,"Times New Roman",serif;color:var(--card-accent)}
+.ev__line{font:italic 400 4.1cqw/1.42 var(--serif);margin:0 0 1.6cqw}
+.ev__mom,.ev__ven{font:500 3cqw/1.5 var(--serif);letter-spacing:.1em;text-transform:uppercase;margin:.5cqw 0 0}
+.ev--cardwrap>.ev__links{margin-top:6px}
+.art.art--fit{margin-left:auto;margin-right:auto}
+.art.art--fit img{width:100%;max-width:100%;margin-left:0}
+
+/* couple's printed cover as the opening card */
+html.gf--cover{--cover-w:min(100vw,calc(100vh * var(--cover-ratio,.706)))}
+@media (orientation:portrait){html.gf--cover{--cover-w:max(100vw,calc(100vh * var(--cover-ratio,.706)))}}
+html.gf--cover .gf-door--l .gf-face{background-image:var(--cover),var(--paper-tex);background-size:var(--cover-w) auto,512px 512px;background-repeat:no-repeat,repeat;background-position:right calc(16px - var(--cover-w) / 2) center,0 0}
+html.gf--cover .gf-door--r .gf-face{background-image:var(--cover),var(--paper-tex);background-size:var(--cover-w) auto,512px 512px;background-repeat:no-repeat,repeat;background-position:left calc(16px - var(--cover-w) / 2) center,0 0}
+/* waving side plants */
+:root{--sway-w:clamp(170px,31vw,540px)}
+.sway{position:fixed;bottom:0;z-index:0;pointer-events:none;width:var(--sway-w)}
+.sway--left{left:0}.sway--right{right:0}
+.sway img{display:block;width:100%;height:auto}
+.sway__leaves{position:absolute;left:0;top:0;transform-origin:50% 65%;animation:swayL 4.6s ease-in-out infinite alternate;will-change:transform}
+.sway__leaves--solo{position:relative}
+.sway--right .sway__leaves{animation:swayR 5.4s ease-in-out -1.3s infinite alternate}
+.sway__base{position:relative}
+@keyframes swayL{0%{transform:rotate(-2.2deg) skewX(.8deg)}50%{transform:rotate(.6deg) skewX(-.6deg)}100%{transform:rotate(2.6deg) skewX(.4deg)}}
+@keyframes swayR{0%{transform:rotate(2.2deg) skewX(-.8deg)}50%{transform:rotate(-.5deg) skewX(.6deg)}100%{transform:rotate(-2.6deg) skewX(-.4deg)}}
+@media (prefers-reduced-motion:reduce){.sway__leaves{animation:none}}
+:root{}@media (max-width:700px){:root{--sway-w:38vw}.sway{width:var(--sway-w)}.has-sway main p,.has-sway main h3,.has-sway main .caps{text-shadow:0 0 6px var(--paper),0 0 12px var(--paper)}}
+main#invite{position:relative;z-index:1}
+
+/* event scene: glasses that clink (cheers) and greenery that blooms (bloom) */
+.cheers{position:relative;width:min(150px,40vw);aspect-ratio:420/500;margin:0 auto 14px}
+.cheers span{position:absolute;inset:0;background:center/100% 100% no-repeat}
+.cheers__l{clip-path:inset(13% 50% 0 0);transform-origin:20% 100%;animation:clinkL 3.6s ease-in-out infinite}
+.cheers__r{clip-path:inset(13% 0 0 50%);transform-origin:80% 100%;animation:clinkR 3.6s ease-in-out infinite}
+.cheers__pop{clip-path:inset(0 0 87% 0);transform-origin:50% 14%;animation:clinkPop 3.6s ease-out infinite}
+@keyframes clinkL{0%,100%{transform:rotate(-11deg)}38%,62%{transform:rotate(0)}43%{transform:rotate(1.2deg)}}
+@keyframes clinkR{0%,100%{transform:rotate(11deg)}38%,62%{transform:rotate(0)}43%{transform:rotate(-1.2deg)}}
+@keyframes clinkPop{0%,38%{opacity:0;transform:scale(.4) translateY(14%)}46%{opacity:1;transform:scale(1.12)}62%{opacity:1;transform:scale(1)}78%,100%{opacity:0;transform:scale(1.05) translateY(-6%)}}
+.bloom{position:relative;width:calc(100% + 40px);max-width:560px;margin:16px auto 0;left:-20px;aspect-ratio:1200/340}
+@media (min-width:701px){.bloom{left:0;width:100%}}
+.bloom__s{position:absolute;inset:0;background:center/100% 100% no-repeat;transform:scaleY(0);opacity:0}
+.bloom.in .bloom__s{animation:bloomUp 1.4s cubic-bezier(.2,.9,.3,1.25) forwards}
+@keyframes bloomUp{0%{transform:scaleY(0) scaleX(.85);opacity:0}35%{opacity:1}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.cheers span{animation:none}.cheers__pop{opacity:1}.bloom__s{transform:none;opacity:1}.bloom.in .bloom__s{animation:none}}
+
+/* event scenes from the couple's artwork */
+.scene{position:relative;container-type:inline-size;width:min(340px,100%);aspect-ratio:2/1;margin:0 auto 14px;color:var(--gold)}
+.scene__l{position:absolute;height:auto;will-change:transform}
+.scene__lights{position:absolute;left:0;top:0;width:100%;height:24%;overflow:visible}
+.scene__bulb{fill:#FFF6D8;stroke:currentColor;stroke-width:.8;animation:twinkle 2.2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{fill:#FFF6D8;filter:none;opacity:.75}50%{fill:#FFE79A;opacity:1;filter:drop-shadow(0 0 4px #FFD966)}}
+.an-bob{transform-origin:50% 100%;animation:anBob 2.6s ease-in-out infinite alternate}
+@keyframes anBob{from{transform:translateY(0) rotate(-1.2deg)}to{transform:translateY(-3%) rotate(1.2deg)}}
+.an-nod{transform-origin:70% 100%;animation:anNod 3.2s ease-in-out infinite alternate}
+@keyframes anNod{from{transform:rotate(-1.8deg)}to{transform:rotate(1.6deg) translateY(-1.5%)}}
+.an-sway{transform-origin:50% 100%;animation:anSway 3.4s ease-in-out infinite alternate}
+@keyframes anSway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.an-swing{transform-origin:50% 0;animation:anSwing 2.8s ease-in-out infinite alternate}
+@keyframes anSwing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.an-breathe{animation:anBreathe 9s ease-in-out infinite alternate}
+@keyframes anBreathe{from{transform:scale(1)}to{transform:scale(1.07)}}
+.an-glow{animation:anGlow 3s ease-in-out infinite alternate}
+@keyframes anGlow{from{opacity:.8;transform:translateY(0)}to{opacity:1;transform:translateY(-2%)}}
+.vignette{-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 52%,#000 45%,transparent 98%);mask:radial-gradient(ellipse 50% 50% at 50% 52%,#000 45%,transparent 98%)}
+.scene__petal{position:absolute;top:-4%;width:9px;height:7px;border-radius:70% 0 70% 0;background:#E8A0A8;opacity:0;animation:petalFall 6s linear infinite}
+.scene__petal:nth-child(3n){background:#F3C4C4;width:7px;height:6px}.scene__petal:nth-child(4n){background:#D98393}
+@keyframes petalFall{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.95}100%{transform:translate(30px,var(--fall,46cqw)) rotate(320deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.scene *{animation:none!important}}
+/* footer greenery between the domes */
+.foot.foot--bloom{padding-bottom:0}
+.bloom--foot{width:min(900px,calc(100vw - var(--sway-w) * 1.1));max-width:none;left:auto;margin:30px auto 0;z-index:2}
+.bloom--foot.in .bloom__s{animation:bloomPop 1.6s cubic-bezier(.2,.9,.3,1.3) forwards}
+@keyframes bloomPop{0%{transform:scale(.4,0);opacity:0}30%{opacity:1}70%{transform:scale(1.12,1.18)}100%{transform:none;opacity:1}}
+.bloom__full{position:absolute;inset:0;background:center/100% 100% no-repeat;opacity:0;transition:opacity .4s}
+.bloom.done .bloom__full{opacity:1}
+.bloom.done .bloom__s{visibility:hidden}
+
+/* dancing wardrobe figures */
+.dance{position:relative;width:100%;max-width:720px;margin:14px auto 6px}
+.dance .wpal__img{margin:0;max-width:100%}
+.dance__ghost{visibility:hidden}
+.dance__f{position:absolute;left:0;top:0;width:100%;height:auto;animation:dance 1.9s ease-in-out infinite alternate;will-change:transform}
+@keyframes dance{0%{transform:translateY(0) rotate(-1.4deg)}35%{transform:translateY(-1.6%) rotate(0)}70%{transform:translateY(0) rotate(1.4deg)}100%{transform:translateY(-.8%) rotate(.4deg)}}
+@media (prefers-reduced-motion:reduce){.dance__f{animation:none}}
