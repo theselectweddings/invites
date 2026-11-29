@@ -400,3 +400,14 @@ main>.hero,main>.foot{z-index:auto}
 .wx__t{margin:0;font:500 26px/1 var(--serif);color:var(--ink)}
 .wx__note{margin:14px 0 0;font:400 13px/1.5 var(--serif);letter-spacing:.04em;color:var(--muted)}
 @media (max-width:480px){.wx__ev{font-size:16px}.wx__ev span{display:block;font-size:14px}.wx__ev span i{display:none}.wx__t{font-size:22px}}
+
+/* packing list download */
+.pack{padding-top:0}
+.pack__card{display:flex;align-items:center;gap:16px;max-width:600px;margin:0 auto;padding:16px 20px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--paper) 70%,var(--hi,#fff));transition:border-color .2s,transform .2s}
+.pack__card:hover{border-color:var(--gold);transform:translateY(-1px)}
+.pack__ic{flex:none;color:var(--gold)}
+.pack__txt{flex:1;text-align:left;display:flex;flex-direction:column}
+.pack__t{font:500 19px/1.3 var(--serif)}
+.pack__s{font:italic 400 15px/1.4 var(--serif);color:var(--muted)}
+.pack__btn{flex:none;display:inline-flex;align-items:center;gap:6px;font:500 12px/1 var(--serif);letter-spacing:.16em;text-transform:uppercase;color:var(--btn-ink);background:var(--gold);padding:11px 14px;border-radius:999px}
+@media (max-width:520px){.pack__card{flex-wrap:wrap}.pack__btn{width:100%;justify-content:center}}

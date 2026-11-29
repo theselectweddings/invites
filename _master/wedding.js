@@ -128,7 +128,10 @@ window.WEDDING = {
   /* WEATHER · "weather and what to wear" above the wardrobe planner.
      Typical weather for the dates until 10 days before, then the live forecast (automatic, free: Open-Meteo).
      place: shown under the list · lat / lon: the venue city (an event at another town can have its own lat / lon). */
+  /* PACKING LIST · the guests' packing list PDF (make it with tools/make_packing.py). "" hides it. */
+  packing: "images/packing-list.pdf",
+
   weather: { place: "", lat: null, lon: null },
 
-  show: { weather: true, welcome: true, reveal: true, families: true, countdown: true, events: true, wardrobe: true, venue: true, gallery: true, rsvp: true, contacts: true }
+  show: { weather: true, packing: true, welcome: true, reveal: true, families: true, countdown: true, events: true, wardrobe: true, venue: true, gallery: true, rsvp: true, contacts: true }
 };

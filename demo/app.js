@@ -174,6 +174,14 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); else setTimeout(fit, 500);
     window.addEventListener('resize', fit);
   })();
+  // packing list for guests (PDF made with tools/make_packing.py)
+  (function () {
+    var pk = W.packing === undefined ? 'images/packing-list.pdf' : W.packing, sec = $('#packing');
+    if (!sec || !pk || show.packing === false) return;
+    var a = $('#packLink'); a.href = pk;
+    a.setAttribute('download', 'Wedding packing list - ' + W.couple.first + ' & ' + W.couple.second + '.pdf');
+    fetch(pk, { method: 'HEAD' }).then(function (r) { if (r.ok) sec.hidden = false; }, function () {});
+  })();
   document.title = W.couple.first + ' & ' + W.couple.second + (W.dates && W.dates.display ? ' · ' + W.dates.display : '');
   Object.keys(show).forEach(function (k) { if (show[k] === false) { var s = document.getElementById(k); if (s) s.hidden = true; } });
 
