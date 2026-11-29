@@ -95,7 +95,7 @@ def build(slug, first, second, line1, line2, col):
 def tags(slug, first, second, line1, line2):
     url = f'{SITE}/{slug}/'
     title = f'{first} & {second} · Wedding Invitation'
-    desc = f'{line1} · {line2}. Tap to open your invitation.'
+    desc = f'{line1} · {line2}. Everything for the celebrations in one place: events, venues & directions, dress codes and RSVP.'
     esc = lambda s: s.replace('&', '&amp;').replace('"', '&quot;')
     return '\n'.join([
         '<!--og-->',
