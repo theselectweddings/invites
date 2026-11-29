@@ -8,9 +8,7 @@
 (function () {
   'use strict';
   var W = window.WEDDING || {}, cfg = W.weather || {};
-  var sec = document.getElementById('weather');
-  if (!sec) return;
-  if ((W.show || {}).weather === false || cfg.lat == null || cfg.lon == null) { sec.hidden = true; return; }
+  if ((W.show || {}).weather === false || cfg.lat == null || cfg.lon == null) return;
 
   /* ---------- events with a start time ---------- */
   var evs = [];
@@ -23,11 +21,10 @@
         lat: e.lat != null ? e.lat : cfg.lat, lon: e.lon != null ? e.lon : cfg.lon });
     });
   });
-  if (!evs.length) { sec.hidden = true; return; }
+  if (!evs.length) return;
   evs.sort(function (a, b) { return a.t - b.t; });
   var now = new Date();
-  if (now > evs[evs.length - 1].end) { sec.hidden = true; return; }   // wedding is over
-  sec.hidden = true;   // shown once data is in
+  if (now > evs[evs.length - 1].end) return;   // wedding is over
 
   // local date and hour at the venue, read straight from the ISO text (e.g. 2027-02-28T19:00:00+05:30)
   function localDate(iso) { return iso.slice(0, 10); }
@@ -105,6 +102,8 @@
         var k = kind(d.hourly.weather_code[i]), pp = (d.hourly.precipitation_probability || [])[i];
         if (pp != null && pp >= 40 && RANK[k] < RANK.rain) k = 'rain';
         e.temp = Math.round(d.hourly.temperature_2m[i]); e.k = k;
+        var day = times.map(function (t, n) { return t.slice(0, 10) === localDate(e.start) ? d.hourly.temperature_2m[n] : null; }).filter(function (v) { return v != null; });
+        if (day.length) { e.hi = Math.round(Math.max.apply(null, day)); e.lo = Math.round(Math.min.apply(null, day)); }
       });
     });
   }
@@ -124,15 +123,19 @@
     });
     return get.then(function (res) {
       list.forEach(function (e) {
-        var temps = [], counts = {};
+        var temps = [], counts = {}, his = [], los = [];
         res.forEach(function (r) {
+          var dd = shiftYear(localDate(e.start), r.dy), day = [];
+          r.h.time.forEach(function (t, n) { if (t.slice(0, 10) === dd && r.h.temperature_2m[n] != null) day.push(r.h.temperature_2m[n]); });
+          if (day.length) { his.push(Math.max.apply(null, day)); los.push(Math.min.apply(null, day)); }
           var key = shiftYear(localDate(e.start), r.dy) + 'T' + ('0' + localHour(e.start)).slice(-2) + ':00', i = r.h.time.indexOf(key);
           if (i < 0 || r.h.temperature_2m[i] == null) return;
           temps.push(r.h.temperature_2m[i]);
           var k = kind(r.h.weather_code[i]); counts[k] = (counts[k] || 0) + 1;
         });
         if (!temps.length) return;
-        e.temp = Math.round(temps.reduce(function (a, b) { return a + b; }, 0) / temps.length);
+        var avg = function (a) { return Math.round(a.reduce(function (x, y) { return x + y; }, 0) / a.length); };
+        e.temp = avg(temps); if (his.length) { e.hi = avg(his); e.lo = avg(los); }
         // the usual sky: rain only if it happened in at least 2 of the years
         var wet = (counts.rain || 0) + (counts.storm || 0) + (counts.snow || 0);
         if (wet >= 2) e.k = (counts.storm || 0) > (counts.rain || 0) ? 'storm' : 'rain';
@@ -149,27 +152,56 @@
     return (+d.slice(8, 10)) + ' ' + MON[+d.slice(5, 7) - 1] + ', ' + hh + (m ? ':' + ('0' + m).slice(-2) : '') + ' ' + ap;
   }
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function shortName(n) {
+    n = String(n || '');
+    if (n.indexOf('&') > -1) n = n.split('&').pop();
+    return n.replace(/\b(lunch|brunch|ceremony|dinner|night|evening|party|function|celebration)\b/ig, '').replace(/\s+/g, ' ').trim() || n;
+  }
+  function hourTxt(iso) { var h = localHour(iso), m = parseInt(iso.slice(14, 16), 10) || 0; return (h % 12 || 12) + (m ? ':' + ('0' + m).slice(-2) : '') + ' ' + (h < 12 ? 'AM' : 'PM'); }
   function draw() {
     var rows = evs.filter(function (e) { return e.temp != null && e.end > now; });
-    if (!rows.length) { sec.hidden = true; return; }
-    var list = sec.querySelector('.wx__list');
-    list.innerHTML = rows.map(function (e) {
-      var h = localHour(e.start), night = h >= 18 || h < 6, k = e.k || 'clear';
-      return '<div class="wx__row" role="listitem"><span class="wx__ic wx__ic--' + k + (night ? ' wx__ic--night' : '') + '" title="' + words(k, night) + '">' + iconFor(k, night) + '</span>' +
-        '<div class="wx__txt"><p class="wx__ev">' + esc(e.name) + ' <span><i>· </i>' + when(e) + '</span></p><p class="wx__tip">' + tip(e.temp, k, night) + '</p></div>' +
-        '<p class="wx__t">' + e.temp + '°</p></div>';
-    }).join('');
-    var note = sec.querySelector('.wx__note'), place = cfg.place ? esc(cfg.place) + ' · ' : '';
-    if (live) note.innerHTML = place + 'Live forecast, updated ' + now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-    else {
-      var from = new Date(evs[0].t.getTime() - 10 * 864e5);
-      note.innerHTML = place + 'Typical weather for these dates · live forecast from ' + from.getDate() + ' ' + MON[from.getMonth()];
+    if (!rows.length) return;
+    // the headline is the wedding itself (or the last event)
+    var main = rows.filter(function (e) { return /wedding|shaadi|phera|anand|nikah|vivah/i.test(e.name); }).pop() || rows[rows.length - 1];
+    var mh = localHour(main.start), mNight = mh >= 18 || mh < 6;
+    var coolest = rows.reduce(function (a, e) { return e.temp < a.temp ? e : a; }, rows[0]);
+    var ch = localHour(coolest.start);
+    var tipLine = tip(coolest.temp, coolest.k || 'clear', ch >= 18 || ch < 6);
+    var md = localDate(main.start);
+    var box = document.createElement('div');
+    box.className = 'wxm'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Weather');
+    box.innerHTML = '<div class="wxm__card">' +
+      '<button class="wxm__x" type="button" aria-label="Close">&times;</button>' +
+      '<div class="wxm__top"><div><p class="wxm__place">' + esc(cfg.place || W.venue && W.venue.city || '') +
+        ' <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M21 3 3 10.5l7.6 2.9L13.5 21z"/></svg></p>' +
+        '<p class="wxm__big">' + main.temp + '°</p><p class="wxm__for">' + esc(shortName(main.name)) + ' · ' + (+md.slice(8, 10)) + ' ' + MON[+md.slice(5, 7) - 1] + ', ' + hourTxt(main.start) + '</p></div>' +
+        '<div class="wxm__side"><span class="wxm__sic">' + iconFor(main.k || 'clear', mNight) + '</span>' +
+        (main.hi != null ? '<p class="wxm__hl">↑' + main.hi + '°</p><p class="wxm__hl wxm__hl--lo">↓' + main.lo + '°</p>' : '') + '</div></div>' +
+      '<div class="wxm__rows">' + rows.map(function (e) {
+        var h = localHour(e.start), night = h >= 18 || h < 6, k = e.k || 'clear';
+        return '<div class="wxm__row"><span class="wxm__ev">' + esc(shortName(e.name)) + '</span><span class="wxm__tm">' + hourTxt(e.start) + '</span>' +
+          '<span class="wxm__ic" title="' + words(k, night) + '">' + iconFor(k, night) + '</span><span class="wxm__t">' + e.temp + '°</span></div>';
+      }).join('') + '</div>' +
+      '<p class="wxm__tip">' + tipLine + '</p>' +
+      '<p class="wxm__note">' + (live ? 'Live forecast · updated ' + now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+        : 'Typical for these dates · live from ' + (function (f) { return f.getDate() + ' ' + MON[f.getMonth()]; })(new Date(evs[0].t.getTime() - 10 * 864e5))) + '</p>' +
+      '</div>';
+    document.body.appendChild(box);
+    function open(ev) { if (ev) ev.preventDefault(); box.hidden = false; requestAnimationFrame(function () { box.classList.add('on'); }); box.querySelector('.wxm__x').focus(); }
+    function close() { box.classList.remove('on'); setTimeout(function () { box.hidden = true; }, 250); }
+    box.addEventListener('click', function (ev) { if (ev.target === box || ev.target.closest('.wxm__x')) close(); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !box.hidden) close(); });
+    // "Weather" in the top menu, just before Venue
+    var nav = document.getElementById('nav');
+    if (nav) {
+      var a = document.createElement('a'); a.href = '#weather'; a.textContent = 'Weather'; a.addEventListener('click', open);
+      var ven = nav.querySelector('a[href="#venue"]'); nav.insertBefore(a, ven || null);
     }
-    sec.hidden = false;
+    window.SELECT_WEATHER = { open: open };
   }
 
   var g = groups(), jobs = Object.keys(g).map(function (k) {
     return (live ? liveFor(g[k]).catch(function () { return typicalFor(g[k]); }) : typicalFor(g[k])).catch(function () {});
   });
-  Promise.all(jobs).then(draw, function () { sec.hidden = true; });
+  Promise.all(jobs).then(draw, function () {});
 })();
