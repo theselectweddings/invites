@@ -67,6 +67,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var afterOpen = [];   // things that start once the guest has opened the invite
   var show = W.show || {};
   function get(path) { return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, W); }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -159,6 +160,9 @@
     else { var im = el('img', 'flyer__b'); im.src = f.src; im.alt = ''; b.appendChild(im); }
     document.body.appendChild(b);
   });
+  /* topBloom: the same kind of border hanging from the top of the page, edge to edge; it grows down once the invite opens.
+     flip: true (default) turns a ground border upside down so it hangs */
+  if (art.topBloom) { var tb = makeBloom(art.topBloom, 'bloom--top' + (art.topBloomFlip === false ? '' : ' bloom--flip'), true); var inv = $('#invite'); inv.insertBefore(tb, inv.firstChild); }
   if (art.footerBloom) { var ft = $('.foot'); ft.classList.add('foot--bloom'); ft.appendChild(makeBloom(art.footerBloom, 'bloom--foot')); }
   if (art.logo) { var hl = $('#heroLogo'); hl.src = art.logo; hl.alt = W.couple.first + ' & ' + W.couple.second; hl.hidden = false; }
   if (art.venue && art.venueMax) { $('#art').style.maxWidth = art.venueMax; $('#art').classList.add('art--fit'); }
@@ -261,6 +265,7 @@
   drawSeal();
   $('#seal').addEventListener('click', function () {
     if (opening.classList.contains('open')) return;
+    setTimeout(function () { afterOpen.forEach(function (f) { f(); }); }, reduce ? 0 : 1500);
     if (FX && W.petals !== false) setTimeout(function () { FX.petalShower(TH ? TH.petals(packName) : {}); }, reduce ? 0 : 1100);
     var gdn = document.querySelector('.garden'); if (gdn) setTimeout(function () { gdn.classList.add('grow'); }, reduce ? 0 : 1600);
     opening.classList.add('open');
@@ -436,7 +441,7 @@
     return box;
   }
   /* a strip of greenery that grows and blooms each time it comes into view */
-  function makeBloom(src, cls) {
+  function makeBloom(src, cls, manual) {
     var bl = el('div', 'bloom' + (cls ? ' ' + cls : '')), N = 9; bl.setAttribute('aria-hidden', 'true');
     for (var i = 0; i < N; i++) {
       var sl = el('span', 'bloom__s'); sl.style.backgroundImage = 'url("' + src + '")';
@@ -447,6 +452,7 @@
     }
     var full = el('span', 'bloom__full'); full.style.backgroundImage = 'url("' + src + '")'; bl.appendChild(full);
     var tm;
+    if (manual) { afterOpen.push(function () { bl.classList.add('in'); setTimeout(function () { bl.classList.add('done'); }, 2700); }); return bl; }
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { en.forEach(function (x) {
       clearTimeout(tm); x.target.classList.toggle('in', x.isIntersecting);
       if (x.isIntersecting) tm = setTimeout(function () { x.target.classList.add('done'); }, 2700); else x.target.classList.remove('done');

@@ -587,7 +587,7 @@ main#invite{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.scene *{animation:none!important}}
 /* footer greenery between the domes */
 .foot.foot--bloom{padding-bottom:0}
-.bloom--foot{width:min(900px,calc(100vw - var(--sway-w) * 1.1));max-width:none;left:auto;margin:30px auto 0;z-index:2}
+.bloom--foot{width:100vw;max-width:none;left:50%;margin:30px 0 0 -50vw;z-index:2}
 .bloom--foot.in .bloom__s{animation:bloomPop 1.6s cubic-bezier(.2,.9,.3,1.3) forwards}
 @keyframes bloomPop{0%{transform:scale(.4,0);opacity:0}30%{opacity:1}70%{transform:scale(1.12,1.18)}100%{transform:none;opacity:1}}
 .bloom__full{position:absolute;inset:0;background:center/100% 100% no-repeat;opacity:0;transition:opacity .4s}
@@ -631,3 +631,14 @@ main#invite{position:relative;z-index:1}
 .p-breathe{transform-origin:50% 100%;animation:pBreathe 2.6s ease-in-out infinite alternate}
 @keyframes pBreathe{from{transform:scale(1,1)}to{transform:scale(1.01,1.018)}}
 @media (prefers-reduced-motion:reduce){.parts *{animation:none!important}}
+
+/* border hanging from the top, edge to edge */
+.bloom--top{width:100vw;max-width:none;left:50%;margin:0 0 -12px -50vw;z-index:2;pointer-events:none}
+.bloom--flip{transform:scaleY(-1)}
+.bloom--top.done .bloom__full{transform-origin:50% 100%;animation:hangSway 7s ease-in-out infinite alternate}
+@keyframes hangSway{from{transform:rotate(-.35deg) skewX(.6deg)}to{transform:rotate(.35deg) skewX(-.6deg)}}
+@media (prefers-reduced-motion:reduce){.bloom--top.done .bloom__full{animation:none}}
+.bloom--top,.bloom--foot{aspect-ratio:auto}
+.bloom--top{height:clamp(84px,15vw,230px)}
+.bloom--foot{height:clamp(110px,22vw,320px)}
+.bloom--top .bloom__s,.bloom--top .bloom__full,.bloom--foot .bloom__s,.bloom--foot .bloom__full{background-size:100% auto;background-position:center bottom;-webkit-mask-image:linear-gradient(to top,#000 72%,transparent);mask-image:linear-gradient(to top,#000 72%,transparent)}
