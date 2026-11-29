@@ -28,6 +28,7 @@ window.WEDDING = {
 
   /* true = shows the colour switcher (for The Select only). Set false before sharing with guests. */
   preview: false,
+  demo: true,   // test wedding: ?at=2027-02-21T09:35%2B07:00 shows the Today view as it would look then
 
   /* ---------- The couple ---------- */
   couple: { first: "Joshua", second: "Sabrina", monogram: "JS", hashtag: "" },

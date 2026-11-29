@@ -241,7 +241,7 @@
     var off = (first.e.start.match(/([+-]\d\d:\d\d)$/) || [, '+00:00'])[1];
     var offMin = (off[0] === '-' ? -1 : 1) * (parseInt(off.slice(1, 3), 10) * 60 + parseInt(off.slice(4, 6), 10));
     var q = location.search.match(/[?&]at=([^&]+)/);
-    function nowT() { return q && W.preview ? new Date(decodeURIComponent(q[1])) : new Date(); }
+    function nowT() { return q && (W.preview || W.demo) ? new Date(decodeURIComponent(q[1])) : new Date(); }
     function localDate(t) { return new Date(t.getTime() + offMin * 6e4).toISOString().slice(0, 10); }
     function at(dateStr, txt) {   // "10:00 AM" on a venue date -> Date
       var m = (txt || '').match(/(\d{1,2})(?::(\d\d))?\s*(AM|PM|Noon)?/i); if (!m) return null;
