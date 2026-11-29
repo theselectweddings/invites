@@ -38,7 +38,7 @@ window.WEDDING = {
   dates: {
     display: "February 19th – 21st, 2027",
     reveal: ["Sunday", "21st February", "2027"],   // shown on the scratch card
-    countdownTo: "2027-02-21T11:00:00+07:00"
+    countdownTo: "2027-02-21T10:00:00+07:00"
   },
 
   text: {
@@ -74,8 +74,7 @@ window.WEDDING = {
       scene: { ratio: "2/1", width: "340px", layers: [{ src: "images/magnolia.webp", at: "left:6%;bottom:0;width:40%", anim: "bloom" }, { parts: [{ src: "images/bird-ruby-body.webp" }, { src: "images/bird-ruby-wing1.webp", anim: "flap", origin: "50% 44%", swing: 70 }], at: "right:6%;top:6%;width:46%", anim: "hover" }] },
       events: [
         { name: "Check-in", time: "3 PM onwards", venue: "", dress: "", note: "", moments: [], start: "2027-02-19T15:00:00+07:00", end: "2027-02-19T18:00:00+07:00" },
-        { name: "American Ceremony", time: "6:30 PM onwards", venue: "", dress: "", note: "", moments: [], start: "2027-02-19T18:30:00+07:00", end: "2027-02-19T19:30:00+07:00" },
-        { name: "Reception & Dinner", time: "7:30 PM onwards", venue: "", dress: "", note: "", moments: [], start: "2027-02-19T19:30:00+07:00", end: "2027-02-19T23:30:00+07:00" }
+        { name: "American Wedding", time: "6:30 PM onwards", venue: "", dress: "", note: "", moments: [["6:30 PM", "Ceremony"], ["7:30 PM", "Reception & Dinner"]], start: "2027-02-19T18:30:00+07:00", end: "2027-02-19T23:30:00+07:00" }
       ]
     },
     {
@@ -91,9 +90,7 @@ window.WEDDING = {
       date: "21st February, 2027",
       scene: { ratio: "2/1", width: "340px", layers: [{ src: "images/branch.webp", at: "left:0;top:6%;width:78%", anim: "swing" }, { parts: [{ src: "images/bird-coral-body.webp" }, { src: "images/bird-coral-wing1.webp", anim: "flap", origin: "48% 40%", swing: -70 }], at: "right:4%;bottom:0;width:40%", anim: "hover", delay: 0.4 }] },
       events: [
-        { name: "Baraat", time: "10 AM onwards", venue: "", dress: "", note: "", moments: [], start: "2027-02-21T10:00:00+07:00", end: "2027-02-21T11:00:00+07:00" },
-        { name: "Anand Karaj", time: "11 AM onwards", venue: "", dress: "", note: "", moments: [], start: "2027-02-21T11:00:00+07:00", end: "2027-02-21T12:30:00+07:00" },
-        { name: "Lunch & Doli", time: "12:30 – 4 PM", venue: "", dress: "", note: "", moments: [], start: "2027-02-21T12:30:00+07:00", end: "2027-02-21T16:00:00+07:00" },
+        { name: "The Wedding", time: "10 AM – 4 PM", venue: "", dress: "", note: "", moments: [["10:00 AM", "Baraat"], ["11:00 AM", "Anand Karaj"], ["12:30 PM", "Lunch & Doli"]], start: "2027-02-21T10:00:00+07:00", end: "2027-02-21T16:00:00+07:00" },
         { name: "Cocktail & Reception", time: "6:30 PM onwards", venue: "", dress: "", note: "", moments: [], start: "2027-02-21T18:30:00+07:00", end: "2027-02-21T23:30:00+07:00" }
       ]
     }

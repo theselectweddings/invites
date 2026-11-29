@@ -519,6 +519,13 @@
       if (ev.venue && ev.venue !== W.venue.name) e.appendChild(el('p', 'ev__dress', ev.venue));
       if (ev.dress) e.appendChild(el('p', 'ev__dress', 'Dress code · ' + ev.dress));
       if (ev.note) e.appendChild(el('p', 'ev__note', ev.note));
+      /* timeline: an event made of several moments (e.g. Baraat 10 AM, Anand Karaj 11 AM) shows them in one list
+         and keeps a single "Add to calendar" for the whole event */
+      if ((ev.moments || []).length) {
+        var tl = el('ol', 'tl');
+        ev.moments.forEach(function (m) { var li = el('li'); li.appendChild(el('b', 'tl__t', m[0])); li.appendChild(el('span', 'tl__w', m[1])); tl.appendChild(li); });
+        e.appendChild(tl);
+      }
       var link = gcal(ev);
       var links = el('div', 'ev__links');
       // directions for events at a different venue: map = a Google Maps link to the exact place

@@ -67,6 +67,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var afterOpen = [];   // things that start once the guest has opened the invite
   var show = W.show || {};
   function get(path) { return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, W); }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -140,6 +141,8 @@
   if (art.cover) { document.documentElement.classList.add('gf--cover'); document.documentElement.style.setProperty('--cover', 'url("' + art.cover + '")'); if (art.coverRatio) document.documentElement.style.setProperty('--cover-ratio', art.coverRatio); }
   /* sides: plants that gently wave on both sides of the page — { left: { leaves, base, origin }, right: { … } }
      leaves = the moving part, base = an optional still part in front (e.g. a dome), origin = where the stem bends ("20% 62%") */
+  if (art.sidesScale) document.documentElement.style.setProperty('--sway-k', art.sidesScale);
+  if (art.sidesScaleMobile) document.documentElement.style.setProperty('--sway-k-m', art.sidesScaleMobile);
   if (art.sides) ['left', 'right'].forEach(function (k) {
     var sd = art.sides[k]; if (!sd || !sd.leaves) return;
     var box = el('div', 'sway sway--' + k); box.setAttribute('aria-hidden', 'true');
@@ -147,6 +150,19 @@
     if (sd.base) { var bs = el('img', 'sway__base'); bs.src = sd.base; bs.alt = ''; box.appendChild(bs); } else lv.classList.add('sway__leaves--solo');
     document.body.insertBefore(box, document.body.firstChild); document.documentElement.classList.add('has-sway');
   });
+  /* flyers: birds from the couple's artwork that now and then fly across the screen
+     [{ src, width: "90px", dir: "ltr" | "rtl", every: 22, delay: 4, top: "18%" }] */
+  if (art.flyers && !reduce) art.flyers.forEach(function (f, i) {
+    var b = el('div', 'flyer flyer--' + (f.dir || 'ltr')); b.setAttribute('aria-hidden', 'true');
+    b.style.top = f.top || (14 + i * 22) + '%'; b.style.width = f.width || '90px';
+    b.style.animationDuration = (f.every || 24) + 's'; b.style.animationDelay = (f.delay != null ? f.delay : 3 + i * 9) + 's';
+    if (f.parts) b.appendChild(makeParts(f.parts, 'flyer__parts'));
+    else { var im = el('img', 'flyer__b'); im.src = f.src; im.alt = ''; b.appendChild(im); }
+    document.body.appendChild(b);
+  });
+  /* topBloom: the same kind of border hanging from the top of the page, edge to edge; it grows down once the invite opens.
+     flip: true (default) turns a ground border upside down so it hangs */
+  if (art.topBloom) { var tb = makeBloom(art.topBloom, 'bloom--top' + (art.topBloomFlip === false ? '' : ' bloom--flip'), true); var inv = $('#invite'); inv.insertBefore(tb, inv.firstChild); }
   if (art.footerBloom) { var ft = $('.foot'); ft.classList.add('foot--bloom'); ft.appendChild(makeBloom(art.footerBloom, 'bloom--foot')); }
   if (art.logo) { var hl = $('#heroLogo'); hl.src = art.logo; hl.alt = W.couple.first + ' & ' + W.couple.second; hl.hidden = false; }
   if (art.venue && art.venueMax) { $('#art').style.maxWidth = art.venueMax; $('#art').classList.add('art--fit'); }
@@ -234,6 +250,7 @@
     }
     // faint background pattern and the ornament between rules
     var bt = TH && TH.hasTile(packName) && art.pattern !== false ? TH.tile(packName, PACK.patInk || '#888', .9) : '';
+    if (art.patternImage && art.pattern !== false) { bt = 'url("' + art.patternImage + '")'; if (art.patternOpacity) r.setProperty('--pat-op', art.patternOpacity); }
     r.setProperty('--bg-pat', bt || 'none');
     document.documentElement.classList.toggle('has-pat', !!bt);
     var orn = document.getElementById('orn');
@@ -248,6 +265,7 @@
   drawSeal();
   $('#seal').addEventListener('click', function () {
     if (opening.classList.contains('open')) return;
+    setTimeout(function () { afterOpen.forEach(function (f) { f(); }); }, reduce ? 0 : 1500);
     if (FX && W.petals !== false) setTimeout(function () { FX.petalShower(TH ? TH.petals(packName) : {}); }, reduce ? 0 : 1100);
     var gdn = document.querySelector('.garden'); if (gdn) setTimeout(function () { gdn.classList.add('grow'); }, reduce ? 0 : 1600);
     opening.classList.add('open');
@@ -423,7 +441,7 @@
     return box;
   }
   /* a strip of greenery that grows and blooms each time it comes into view */
-  function makeBloom(src, cls) {
+  function makeBloom(src, cls, manual) {
     var bl = el('div', 'bloom' + (cls ? ' ' + cls : '')), N = 9; bl.setAttribute('aria-hidden', 'true');
     for (var i = 0; i < N; i++) {
       var sl = el('span', 'bloom__s'); sl.style.backgroundImage = 'url("' + src + '")';
@@ -434,6 +452,7 @@
     }
     var full = el('span', 'bloom__full'); full.style.backgroundImage = 'url("' + src + '")'; bl.appendChild(full);
     var tm;
+    if (manual) { afterOpen.push(function () { bl.classList.add('in'); setTimeout(function () { bl.classList.add('done'); }, 2700); }); return bl; }
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { en.forEach(function (x) {
       clearTimeout(tm); x.target.classList.toggle('in', x.isIntersecting);
       if (x.isIntersecting) tm = setTimeout(function () { x.target.classList.add('done'); }, 2700); else x.target.classList.remove('done');
@@ -444,6 +463,19 @@
   /* an event scene built from pieces of the couple's own artwork, each with a gentle movement:
      scene: { ratio: "2/1", width: "340px", lights: true, petals: true,
               layers: [{ src, at: "left:0;bottom:0;width:46%", anim: "bob" | "nod" | "sway" | "swing" | "breathe" | "glow", delay: 0.4, cls: "vignette" }] } */
+  /* a figure made of layered parts (body, wings, head…), each with its own movement:
+     parts: [{ src, anim: "flap" | "flap-slow" | "head" | "breathe", origin: "50% 42%", swing: 50 }] */
+  function makeParts(parts, cls) {
+    var box = el('div', 'parts' + (cls ? ' ' + cls : ''));
+    parts.forEach(function (pt, i) {
+      var im = el('img', 'parts__p' + (i ? ' parts__p--abs' : '') + (pt.anim ? ' p-' + pt.anim : '')); im.src = pt.src; im.alt = ''; im.loading = 'lazy';
+      if (pt.origin) im.style.transformOrigin = pt.origin;
+      if (pt.swing != null) im.style.setProperty('--fa', pt.swing + 'deg');
+      if (pt.delay) im.style.animationDelay = pt.delay + 's';
+      box.appendChild(im);
+    });
+    return box;
+  }
   function makeScene(sc) {
     var box = el('div', 'scene'); box.setAttribute('aria-hidden', 'true');
     if (sc.style) box.style.cssText = sc.style;
@@ -458,7 +490,8 @@
       box.insertAdjacentHTML('beforeend', svg + '</svg>');
     }
     (sc.layers || []).forEach(function (L) {
-      var im = el('img', 'scene__l' + (L.anim ? ' an-' + L.anim : '') + (L.cls ? ' ' + L.cls : '')); im.src = L.src; im.alt = ''; im.loading = 'lazy';
+      var im = L.parts ? makeParts(L.parts, 'scene__l' + (L.anim ? ' an-' + L.anim : '') + (L.cls ? ' ' + L.cls : '')) : el('img', 'scene__l' + (L.anim ? ' an-' + L.anim : '') + (L.cls ? ' ' + L.cls : ''));
+      if (!L.parts) { im.src = L.src; im.alt = ''; im.loading = 'lazy'; }
       im.setAttribute('style', (L.at || '') + (L.delay ? ';animation-delay:' + L.delay + 's' : '')); box.appendChild(im);
     });
     if (sc.petals) for (var k = 0; k < 9; k++) { var pt = el('span', 'scene__petal'); pt.style.left = (8 + k * 10.5) + '%'; pt.style.animationDelay = (k * .83 % 5).toFixed(2) + 's'; pt.style.animationDuration = (5.5 + (k % 3)) + 's'; box.appendChild(pt); }
@@ -467,6 +500,7 @@
   (W.days || []).forEach(function (day) {
     var col = el('div', 'day');
     col.appendChild(withOrdinals(el('p', 'day__date'), day.date));
+    if (day.scene) col.appendChild(makeScene(day.scene));
     (day.events || []).forEach(function (ev) {
       var e = el('div', 'ev');
       if (ev.card && ev.card.image) { col.appendChild(posterCard(ev)); return; }
@@ -479,12 +513,19 @@
       if (sc.layers) e.appendChild(makeScene(sc));
       var artSrc = FX && art.events !== false && !sc.cheers && !sc.layers ? FX.eventArt(ev) : '';
       if (sc.cheers || sc.layers) {} else if (artSrc) { var ai = el('img', 'ev__art'); ai.src = artSrc; ai.alt = ''; e.appendChild(ai); }
-      else if (FX) { var ic = el('div', 'ev__icon'); ic.innerHTML = FX.eventIcon(ev); e.appendChild(ic); }
+      else if (FX && art.eventIcons !== false) { var ic = el('div', 'ev__icon'); ic.innerHTML = FX.eventIcon(ev); e.appendChild(ic); }
       e.appendChild(el('h3', '', ev.name));
       e.appendChild(el('p', 'ev__time', ev.time));
       if (ev.venue && ev.venue !== W.venue.name) e.appendChild(el('p', 'ev__dress', ev.venue));
       if (ev.dress) e.appendChild(el('p', 'ev__dress', 'Dress code · ' + ev.dress));
       if (ev.note) e.appendChild(el('p', 'ev__note', ev.note));
+      /* timeline: an event made of several moments (e.g. Baraat 10 AM, Anand Karaj 11 AM) shows them in one list
+         and keeps a single "Add to calendar" for the whole event */
+      if ((ev.moments || []).length) {
+        var tl = el('ol', 'tl');
+        ev.moments.forEach(function (m) { var li = el('li'); li.appendChild(el('b', 'tl__t', m[0])); li.appendChild(el('span', 'tl__w', m[1])); tl.appendChild(li); });
+        e.appendChild(tl);
+      }
       var link = gcal(ev);
       var links = el('div', 'ev__links');
       // directions for events at a different venue: map = a Google Maps link to the exact place

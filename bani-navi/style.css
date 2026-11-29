@@ -358,7 +358,7 @@ main>.hero,main>.foot{z-index:auto}
 @media (prefers-reduced-motion:reduce){.gf.open{opacity:0}}
 
 /* ---------- theme packs: faint background pattern ---------- */
-.has-pat body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.07;background-image:var(--bg-pat);background-size:auto}
+.has-pat body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:var(--pat-op,.07);background-image:var(--bg-pat);background-size:auto}
 @media (max-width:640px){.has-pat body::after{opacity:.06}}
 
 /* event links: directions + calendar */
@@ -505,7 +505,7 @@ html.lang-hi{--serif:"Tiro Devanagari Hindi","Cormorant Garamond",Georgia,serif}
 .a2hs__later{display:block;margin:10px auto 2px;border:0;background:none;font:italic 400 15px/1 var(--serif);color:var(--muted);cursor:pointer;padding:6px}
 
 /* hero logo + illustrated event cards (from the couple's printed invite) */
-.hero__logo{display:block;width:min(210px,52vw);height:auto;margin:4px auto 14px}
+.hero__logo{display:block;width:auto;max-width:min(210px,52vw);max-height:clamp(120px,24vh,200px);height:auto;margin:4px auto 14px}
 .ev--cardwrap{margin:0 0 30px}
 .ev.ev--cardwrap+.ev--cardwrap{padding-top:0}
 .ev.ev--cardwrap+.ev--cardwrap::before{display:none}
@@ -533,7 +533,7 @@ html.gf--cover .gf-door--l .gf-face{background-image:var(--cover),var(--paper-te
 html.gf--cover .gf-door--r .gf-face{background-image:var(--cover),var(--paper-tex);background-size:var(--cover-w) auto,512px 512px;background-repeat:no-repeat,repeat;background-position:left calc(16px - var(--cover-w) / 2) center,0 0}
 /* waving side plants */
 :root{--sway-w:clamp(170px,31vw,540px)}
-.sway{position:fixed;bottom:0;z-index:0;pointer-events:none;width:var(--sway-w)}
+.sway{position:fixed;bottom:0;z-index:0;pointer-events:none;width:calc(var(--sway-w) * var(--sway-k,1))}
 .sway--left{left:0}.sway--right{right:0}
 .sway img{display:block;width:100%;height:auto}
 .sway__leaves{position:absolute;left:0;top:0;transform-origin:50% 65%;animation:swayL 4.6s ease-in-out infinite alternate;will-change:transform}
@@ -543,7 +543,7 @@ html.gf--cover .gf-door--r .gf-face{background-image:var(--cover),var(--paper-te
 @keyframes swayL{0%{transform:rotate(-2.2deg) skewX(.8deg)}50%{transform:rotate(.6deg) skewX(-.6deg)}100%{transform:rotate(2.6deg) skewX(.4deg)}}
 @keyframes swayR{0%{transform:rotate(2.2deg) skewX(-.8deg)}50%{transform:rotate(-.5deg) skewX(.6deg)}100%{transform:rotate(-2.6deg) skewX(-.4deg)}}
 @media (prefers-reduced-motion:reduce){.sway__leaves{animation:none}}
-:root{}@media (max-width:700px){:root{--sway-w:38vw}.sway{width:var(--sway-w)}.has-sway main p,.has-sway main h3,.has-sway main .caps{text-shadow:0 0 6px var(--paper),0 0 12px var(--paper)}}
+:root{}@media (max-width:700px){:root{--sway-w:38vw}.sway{width:calc(var(--sway-w) * var(--sway-k-m,var(--sway-k,1)))}.has-sway main p,.has-sway main h3,.has-sway main .caps{text-shadow:0 0 6px var(--paper),0 0 12px var(--paper)}}
 main#invite{position:relative;z-index:1}
 
 /* event scene: glasses that clink (cheers) and greenery that blooms (bloom) */
@@ -587,7 +587,7 @@ main#invite{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.scene *{animation:none!important}}
 /* footer greenery between the domes */
 .foot.foot--bloom{padding-bottom:0}
-.bloom--foot{width:min(900px,calc(100vw - var(--sway-w) * 1.1));max-width:none;left:auto;margin:30px auto 0;z-index:2}
+.bloom--foot{width:100vw;max-width:none;left:50%;margin:30px 0 0 -50vw;z-index:2}
 .bloom--foot.in .bloom__s{animation:bloomPop 1.6s cubic-bezier(.2,.9,.3,1.3) forwards}
 @keyframes bloomPop{0%{transform:scale(.4,0);opacity:0}30%{opacity:1}70%{transform:scale(1.12,1.18)}100%{transform:none;opacity:1}}
 .bloom__full{position:absolute;inset:0;background:center/100% 100% no-repeat;opacity:0;transition:opacity .4s}
@@ -601,3 +601,52 @@ main#invite{position:relative;z-index:1}
 .dance__f{position:absolute;left:0;top:0;width:100%;height:auto;animation:dance 1.9s ease-in-out infinite alternate;will-change:transform}
 @keyframes dance{0%{transform:translateY(0) rotate(-1.4deg)}35%{transform:translateY(-1.6%) rotate(0)}70%{transform:translateY(0) rotate(1.4deg)}100%{transform:translateY(-.8%) rotate(.4deg)}}
 @media (prefers-reduced-motion:reduce){.dance__f{animation:none}}
+
+/* hovering bird (wings flutter) and a flower that breathes open */
+.an-hover{transform-origin:50% 50%;animation:anHover 2.2s ease-in-out infinite alternate}
+@keyframes anHover{from{translate:0 0;rotate:-1.5deg}to{translate:-3% -6%;rotate:1.5deg}}
+@keyframes anFlutter{from{rotate:-1.6deg;scale:1 1}to{rotate:1.2deg;scale:1.01 .985}}
+.an-bloom{transform-origin:50% 70%;animation:anBloom 4.5s ease-in-out infinite alternate}
+@keyframes anBloom{from{transform:scale(.95) rotate(-1.5deg)}to{transform:scale(1.04) rotate(1.5deg)}}
+.day>.scene{margin:4px auto 18px}
+/* birds that fly across now and then */
+.flyer{position:fixed;left:0;z-index:3;pointer-events:none;opacity:0;animation:flyLtr 24s linear infinite}
+.flyer--rtl{animation-name:flyRtl}
+.flyer__b{display:block;width:100%;height:auto;animation:anFlutter .2s linear infinite alternate}
+@keyframes flyLtr{0%{transform:translate(-20vw,6vh);opacity:1}10%{transform:translate(25vw,-4vh)}16%{transform:translate(40vw,0vh)}22%{transform:translate(44vw,-2vh)}34%{transform:translate(110vw,-10vh);opacity:1}35%,100%{transform:translate(120vw,-10vh);opacity:0}}
+@keyframes flyRtl{0%{transform:translate(110vw,4vh);opacity:1}10%{transform:translate(65vw,-3vh)}16%{transform:translate(52vw,1vh)}22%{transform:translate(48vw,-1vh)}34%{transform:translate(-20vw,-12vh);opacity:1}35%,100%{transform:translate(-30vw,-12vh);opacity:0}}
+@media (prefers-reduced-motion:reduce){.flyer{display:none}}
+
+/* layered figures: wings that beat, a head that turns, a body that breathes */
+.parts{position:absolute}
+.parts__p{display:block;width:100%;height:auto}
+.parts__p--abs{position:absolute;left:0;top:0}
+.flyer .parts{position:relative}
+.p-flap{animation:pFlap .1s ease-in-out infinite alternate;will-change:transform}
+@keyframes pFlap{from{transform:rotate(0) scaleY(1)}to{transform:rotate(var(--fa,50deg)) scaleY(.3);filter:blur(.6px)}}
+.p-flap-slow{animation:pFlapS .34s cubic-bezier(.45,0,.55,1) infinite alternate;will-change:transform}
+@keyframes pFlapS{from{transform:rotate(0) scaleY(1)}to{transform:rotate(var(--fa,40deg)) scaleY(.45)}}
+.p-head{animation:pHead 5.6s ease-in-out infinite}
+@keyframes pHead{0%,18%{transform:rotate(0)}21%,36%{transform:rotate(-10deg)}39%,45%{transform:rotate(5deg) translateY(-1%)}48%,68%{transform:rotate(0)}71%,80%{transform:rotate(-5deg)}83%,100%{transform:rotate(0)}}
+.p-breathe{transform-origin:50% 100%;animation:pBreathe 2.6s ease-in-out infinite alternate}
+@keyframes pBreathe{from{transform:scale(1,1)}to{transform:scale(1.01,1.018)}}
+@media (prefers-reduced-motion:reduce){.parts *{animation:none!important}}
+
+/* border hanging from the top, edge to edge */
+.bloom--top{width:100vw;max-width:none;left:50%;margin:0 0 -12px -50vw;z-index:2;pointer-events:none}
+.bloom--flip{transform:scaleY(-1)}
+.bloom--top.done .bloom__full{transform-origin:50% 100%;animation:hangSway 7s ease-in-out infinite alternate}
+@keyframes hangSway{from{transform:rotate(-.35deg) skewX(.6deg)}to{transform:rotate(.35deg) skewX(-.6deg)}}
+@media (prefers-reduced-motion:reduce){.bloom--top.done .bloom__full{animation:none}}
+.bloom--top,.bloom--foot{aspect-ratio:auto}
+.bloom--top{height:clamp(84px,15vw,230px)}
+.bloom--foot{height:clamp(110px,22vw,320px)}
+.bloom--top .bloom__s,.bloom--top .bloom__full,.bloom--foot .bloom__s,.bloom--foot .bloom__full{background-size:100% auto;background-position:center bottom;-webkit-mask-image:linear-gradient(to top,#000 72%,transparent);mask-image:linear-gradient(to top,#000 72%,transparent)}
+
+/* one event, several moments */
+.tl{list-style:none;margin:14px auto 6px;padding:0;max-width:290px;text-align:left;position:relative}
+.tl::before{content:"";position:absolute;left:79px;top:10px;bottom:10px;width:1px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:70px 1fr;column-gap:22px;align-items:baseline;padding:6px 0;position:relative}
+.tl li::before{content:"";position:absolute;left:76px;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:var(--paper);border:1px solid var(--gold)}
+.tl__t{font:500 13px/1.4 var(--serif);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);text-align:right;white-space:nowrap}
+.tl__w{font:500 15px/1.4 var(--serif);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
