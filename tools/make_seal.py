@@ -92,5 +92,7 @@ if __name__ == '__main__':
     out = emboss(base, mask, disc)
     rgba = np.dstack([np.clip(out, 0, 255).astype(np.uint8), src[..., 3]])
     Image.fromarray(rgba, 'RGBA').save(outp)
+    # small web copy used by the invite (seal.png stays full size for the print tools)
+    Image.fromarray(rgba, 'RGBA').resize((420, 420), Image.LANCZOS).save(os.path.splitext(outp)[0] + '.webp', quality=90, method=6)
     v = Image.new('RGB', (640, 640), (255, 255, 255)); im = Image.fromarray(rgba, 'RGBA'); v.paste(im, (0, 0), im); v.save('/tmp/seal_' + text + '.png')
     print('ok', outp)

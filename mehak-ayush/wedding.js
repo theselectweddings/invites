@@ -17,8 +17,8 @@ window.WEDDING = {
      art.florals: true shows the sage floral corners and side borders
      Each event gets a small drawn emblem chosen from its name (mandap, mehndi hand, haldi bowl, rings, dhol, cocktail, diya, dinner).
      To choose one yourself, add icon: "mandap" | "mehndi" | "haldi" | "rings" | "dhol" | "cocktail" | "diya" | "dinner" | "lotus" to the event.                                   */
-  theme: { background: "#F8F1E3", accent: "#A27B32", doorColor: "#F7F1E2", pack: "palace", palette: "", wax: "", sealImage: "images/seal.png", iconColor: "theme", artColor: "theme" },   // background: the colour of the whole invite — "Ivory" | "Beige" | "Champagne" | "Blush" | "Pastel Pink" | "Peach" | "Lemon" | "Mint" | "Sage" | "Powder Blue" | "Lavender" | "Lilac" | "Dove Grey" | "Terracotta" | "Maroon" | "Wine" | "Plum" | "Emerald" | "Bottle Green" | "Teal" | "Royal Blue" | "Navy" | "Chocolate" | "Charcoal" | "Black" (text adapts automatically; "" = use the palette) · accent: optional colour code for headings, script names and buttons (e.g. "#821D30" wine); "" = matched to the background · doorColor: colour of the opening card, same names ("" = same as background, or handmade ivory) · pack: the design theme — "lotus" | "palace" | "beach" | "hillside" | "arabian" (sets the graphics, patterns, petals and a matching palette) · palette: leave "" to use the theme's own · sealImage: the gold seal with the couple's initials — always "images/seal.png", made with tools/make_seal.py (the seal design never changes, only the initials) · iconColor: event emblem colour — "ink", "theme", "gold", "sage", "rose" or a colour code
-  art: { venue: "", logo: "images/logo.png", cover: "images/cover.jpg", footerBloom: "images/toast-greens.webp",
+  theme: { background: "#F8F1E3", accent: "#A27B32", doorColor: "#F7F1E2", pack: "palace", palette: "", wax: "", sealImage: "images/seal.webp", iconColor: "theme", artColor: "theme" },   // background: the colour of the whole invite — "Ivory" | "Beige" | "Champagne" | "Blush" | "Pastel Pink" | "Peach" | "Lemon" | "Mint" | "Sage" | "Powder Blue" | "Lavender" | "Lilac" | "Dove Grey" | "Terracotta" | "Maroon" | "Wine" | "Plum" | "Emerald" | "Bottle Green" | "Teal" | "Royal Blue" | "Navy" | "Chocolate" | "Charcoal" | "Black" (text adapts automatically; "" = use the palette) · accent: optional colour code for headings, script names and buttons (e.g. "#821D30" wine); "" = matched to the background · doorColor: colour of the opening card, same names ("" = same as background, or handmade ivory) · pack: the design theme — "lotus" | "palace" | "beach" | "hillside" | "arabian" (sets the graphics, patterns, petals and a matching palette) · palette: leave "" to use the theme's own · sealImage: the gold seal with the couple's initials — always "images/seal.png", made with tools/make_seal.py (the seal design never changes, only the initials) · iconColor: event emblem colour — "ink", "theme", "gold", "sage", "rose" or a colour code
+  art: { venue: "", logo: "images/logo.webp", cover: "images/cover.jpg", footerBloom: "images/toast-greens.webp",
     sides: { left: { leaves: "images/side-l-leaves.webp", base: "images/side-l-base.webp", origin: "22% 62%" },
              right: { leaves: "images/side-r-leaves.webp", base: "images/side-r-base.webp", origin: "72% 62%" } }, florals: false, decor: "", events: true, doorPrint: "plain" },   // doorPrint: leave "" for the theme's own print, or "lotus" | "plain" | "sage" | "palace" | "beach" | "hillside" | "arabian" · decor: leave "" for the theme's growing border, or "sage" (florals: false = none) · pattern: false hides the faint background pattern
 
@@ -72,7 +72,7 @@ window.WEDDING = {
           scene: { ratio: "2/1.12", width: "360px", layers: [{ src: "images/el-elephant.webp", at: "left:2%;bottom:0;width:44%", anim: "bob" }, { src: "images/el-camel.webp", at: "right:0;bottom:0;width:50%", anim: "nod", delay: 0.6 }] },
           start: "2027-11-14T12:00:00+05:30", end: "2027-11-14T16:00:00+05:30" },
         { name: "Cocktail & After Party", time: "6:30 PM onwards", venue: "", dress: "", note: "Cocktail 6:30 – 10 PM · After Party from 10 PM", moments: [],
-          scene: { ratio: "2/1", width: "360px", lights: true, layers: [{ src: "images/el-flower-l.webp", at: "left:8%;bottom:0;width:34%", anim: "sway" }, { src: "images/el-flower-r.webp", at: "right:6%;bottom:0;width:40%", anim: "sway", delay: 1.1 }] },
+          scene: { ratio: "2/1", width: "360px", lights: true, layers: [{ src: "images/el-flower-l.webp", at: "left:29%;bottom:0;width:42%", anim: "sway" }] },
           start: "2027-11-14T18:30:00+05:30", end: "2027-11-15T01:00:00+05:30" }
       ]
     },
@@ -80,13 +80,13 @@ window.WEDDING = {
       date: "15th November, 2027",
       events: [
         { name: "Haldi", time: "10:00 AM", venue: "", dress: "", note: "A Touch of Turmeric: a splash of yellow, a pinch of joy & endless smiles.", moments: [],
-          scene: { ratio: "16/10", width: "360px", layers: [{ src: "images/el-garland.webp", at: "left:0;top:0;width:19%", anim: "swing" }, { src: "images/el-couple.webp", at: "left:25%;bottom:4%;width:46%", anim: "glow" }, { src: "images/el-lemons.webp", at: "right:2%;top:0;width:20%", anim: "swing", delay: 0.5 }, { src: "images/el-bowl.webp", at: "right:1%;bottom:2%;width:24%" }] },
+          scene: { ratio: "16/10", width: "360px", layers: [{ src: "images/el-couple.webp", at: "left:22%;bottom:2%;width:56%", anim: "glow" }] },
           start: "2027-11-15T10:00:00+05:30", end: "2027-11-15T13:00:00+05:30" },
         { name: "Sundowner Pheras", time: "4:00 PM", venue: "", dress: "", note: "As the sun dips, the vibes rise! In the golden hour magic.", moments: [],
           scene: { ratio: "5/4", width: "340px", petals: true, style: "--fall:76cqw", layers: [{ src: "images/el-pheras.jpg", at: "left:0;top:0;width:100%", anim: "breathe", cls: "vignette" }] },
           start: "2027-11-15T16:00:00+05:30", end: "2027-11-15T20:00:00+05:30" },
         { name: "The Final Toast", time: "9:00 PM onwards", venue: "", dress: "", note: "A final toast in honour of Mehak & Ayush, as we conclude a wonderful evening of celebration.", moments: [],
-          scene: { cheers: "images/toast-glasses.png", bloom: "images/toast-greens.webp" },
+          scene: { cheers: "images/toast-glasses.webp", bloom: "images/toast-greens.webp" },
           start: "2027-11-15T21:00:00+05:30", end: "2027-11-16T01:00:00+05:30" }
       ]
     }
@@ -97,17 +97,17 @@ window.WEDDING = {
      Marigold, Turmeric, Lemon, Mint, Pistachio, Emerald, Bottle Green, Powder Blue, Royal Blue, Navy, Lilac, Purple,
      Wine, Maroon, Red, Black) or any colour code like "#C2185B".
      feature: true = the illustrated models wear this event's palette (colour 1 lehenga, 2 gown, 3 sherwani, 4 blazer & turban).
-     image: "images/wardrobe-wedding.png" = use a finished illustration for this event as it is (no recolouring).
+     image: "images/wardrobe-wedding.webp" = use a finished illustration for this event as it is (no recolouring).
      Every other event shows its palette as colour swatches.                                                   */
   wardrobe: [
     { event: "Meet & Greet Lunch", when: "14th November", theme: "Soft pastels", note: "Light, easy pastels for a sunny afternoon.",
-      palette: ["Powder Blue", "Blush", "Lemon", "Mint", "Lilac"], image: "images/wardrobe-haldi.png" },
+      palette: ["Powder Blue", "Blush", "Lemon", "Mint", "Lilac"], image: "images/wardrobe-haldi.webp" },
     { event: "Cocktail & After Party", when: "14th November", theme: "Shimmer all the way", note: "Sequins, shine and midnight tones.",
-      palette: ["Black", "Navy", "Emerald", "Gold"], image: "images/wardrobe-sangeet.png" },
+      palette: ["Black", "Navy", "Emerald", "Gold"], image: "images/wardrobe-sangeet.webp" },
     { event: "Haldi", when: "15th November", theme: "A splash of yellow", note: "Sunny yellows and marigold.",
-      palette: ["Lemon", "Turmeric", "Marigold", "Coral"], image: "images/wardrobe-mehndi.png" },
+      palette: ["Lemon", "Turmeric", "Marigold", "Coral"], image: "images/wardrobe-mehndi.webp" },
     { event: "Sundowner Pheras & The Final Toast", when: "15th November", theme: "Golden hour", note: "Rich wine and soft blush with a touch of deep green.",
-      palette: ["Wine", "Blush", "Bottle Green", "Ivory"], image: "images/wardrobe-wedding.png", feature: true }
+      palette: ["Wine", "Blush", "Bottle Green", "Ivory"], image: "images/wardrobe-wedding.webp", feature: true }
   ],
 
   /* ---------- Venue ----------

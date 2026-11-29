@@ -399,7 +399,7 @@
     return wrap;
   }
   /* the wardrobe figures dance a little: each person is a soft-edged slice of the picture that sways on its own beat.
-     FIGURES = where one person ends and the next begins (fraction of the picture width). Set danceWardrobe: false to keep them still. */
+     FIGURES = where one person ends and the next begins (fraction of the picture width). Off by default; set danceWardrobe: true to turn it on. */
   var FIGURES = {
     'wardrobe-mehndi.png': [.15, .262, .386, .514, .622, .735, .853],
     'wardrobe-sangeet.png': [.148, .261, .38, .489, .593, .709, .828],
@@ -557,7 +557,7 @@
         var r = el('div', 'wpal' + (idx === featured && !artMode ? ' wpal--feat' : ''));
         r.appendChild(el('p', 'wcard__event', [wd.event, wd.when].filter(Boolean).join(' · ')));
         if (wd.theme) r.appendChild(el('h3', 'wcard__theme', wd.theme));
-        if (wd.image && (idx !== featured || artMode)) { var pic = el('img', 'wpal__img'); pic.src = wd.image; pic.alt = 'Outfit inspiration for ' + (wd.event || 'this event'); pic.loading = 'lazy'; r.appendChild(W.danceWardrobe === false ? pic : dancers(pic, wd.image)); }
+        if (wd.image && (idx !== featured || artMode)) { var pic = el('img', 'wpal__img'); pic.src = wd.image; pic.alt = 'Outfit inspiration for ' + (wd.event || 'this event'); pic.loading = 'lazy'; r.appendChild(W.danceWardrobe === true ? dancers(pic, wd.image) : pic); }
         var big = el('div', 'wpal__dots');
         pals[idx].forEach(function (c) { if (!c) return; var d = el('span'); d.style.background = FX.hexOf(c); d.title = c; big.appendChild(d); });
         r.appendChild(big);
