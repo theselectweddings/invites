@@ -164,39 +164,10 @@ window.WEDDING = {
   /* THANK-YOU MODE · after the last event the invite becomes a thank-you note. message "" = the standard one. */
   thanks: { message: "" },
 
-  /* HINDI · the EN | हिं switch. Standard words are built in; add this wedding's own sentences here:
-     "English sentence exactly as on the invite": "हिंदी" */
-  hi: {
-      "|| Shree Ganeshaya Namah ||": "|| श्री गणेशाय नमः ||",
-      "Request the pleasure of your company as they celebrate their wedding": "आपको सादर आमंत्रित करते हैं, उनके विवाह समारोह में पधारकर इस शुभ अवसर की शोभा बढ़ाएँ",
-      "February 28 & March 1, 2027": "28 फ़रवरी और 1 मार्च, 2027",
-      "In the City Beautiful, we begin our forever — with mehndi in the sunshine, a night of music and dance, and vows around the sacred fire. Your blessings and your presence would make it complete.": "सिटी ब्यूटीफ़ुल चंडीगढ़ में हम अपने हमेशा के सफ़र की शुरुआत कर रहे हैं — धूप में मेहंदी, संगीत और नृत्य से भरी एक रात, और पवित्र अग्नि के सामने लिए गए वचन। आपका आशीर्वाद और आपकी उपस्थिति इसे पूर्ण बनाएगी।",
-      "A little colour guide for each celebration — dress up, have fun, and match the mood.": "हर उत्सव के लिए एक छोटी-सी रंग मार्गदर्शिका — सजिए, आनंद लीजिए और माहौल के रंग में रंग जाइए।",
-      "Shades of orange and red": "नारंगी और लाल के रंग",
-      "Warm reds, rust and marigold.": "गहरे लाल, ज़ंग-भूरा और गेंदा रंग।",
-      "Shimmer all the way": "चमक ही चमक",
-      "Sequins, shine and midnight tones.": "सितारे, चमक और गहरे रात्रि रंग।",
-      "Pastels": "हल्के पेस्टल रंग",
-      "Soft pastels: powder blue, blush, lemon, mint and lilac.": "हल्के पेस्टल: हल्का नीला, हल्का गुलाबी, नींबू पीला, पुदीना हरा और हल्का बैंगनी।",
-      "Wine, blush & emerald": "वाइन, हल्का गुलाबी और पन्ना हरा",
-      "Rich wine and soft blush with a touch of deep green.": "गहरा वाइन रंग और हल्का गुलाबी, साथ में गहरे हरे की झलक।",
-      "In the heart of the tri-city, right next to Elante Mall.": "ट्राइसिटी के बीचों-बीच, एलांटे मॉल के ठीक पास।",
-      "Nearest airport: Chandigarh International (IXC), about 20 minutes by road · Chandigarh railway station is about 3 km away.": "नज़दीकी हवाई अड्डा: चंडीगढ़ अंतरराष्ट्रीय (IXC), सड़क से लगभग 20 मिनट · चंडीगढ़ रेलवे स्टेशन लगभग 3 किमी दूर है।",
-      "Guests stay from 28 February to 2 March 2027.": "मेहमानों का ठहराव 28 फ़रवरी से 2 मार्च 2027 तक।",
-      "Please confirm your presence on WhatsApp by 31 January 2027, so we can plan your stay with care.": "कृपया 31 जनवरी 2027 तक व्हाट्सऐप पर अपनी उपस्थिति की पुष्टि करें, ताकि हम आपके ठहरने की व्यवस्था अच्छे से कर सकें।",
-      "Hyatt Regency Chandigarh": "हयात रीजेंसी चंडीगढ़",
-      "Chandigarh": "चंडीगढ़",
-      "The Palms Banquet Resort, Zirakpur": "द पाम्स बैंक्वेट रिज़ॉर्ट, ज़ीरकपुर",
-      "Garden Escape by La Palacio, Zirakpur": "गार्डन एस्केप बाय ला पलासियो, ज़ीरकपुर",
-      "Chandigarh & Zirakpur": "चंडीगढ़ और ज़ीरकपुर",
-      "1st March": "1 मार्च",
-      "Monday": "सोमवार"
-  },
-
   weather: { place: "Chandigarh & Zirakpur", lat: 30.7333, lon: 76.7794 },
 
   show: {
-    weather: true, addAll: true, happening: true, help: true, concierge: true, photos: true, hindi: true, homescreen: true, welcome: true, reveal: true, families: true, countdown: true,
+    weather: true, addAll: true, happening: true, help: true, concierge: true, photos: true, hindi: false, homescreen: true, welcome: true, reveal: true, families: true, countdown: true,
     events: true, wardrobe: true, venue: true, gallery: true, rsvp: true, contacts: true
   }
 };

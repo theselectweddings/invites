@@ -138,11 +138,7 @@ window.WEDDING = {
   /* THANK-YOU MODE · after the last event the invite becomes a thank-you note. message "" = the standard one. */
   thanks: { message: "" },
 
-  /* HINDI · the EN | हिं switch. Standard words are built in; add this wedding's own sentences here:
-     "English sentence exactly as on the invite": "हिंदी" */
-  hi: {},
-
   weather: { place: "", lat: null, lon: null },
 
-  show: { weather: true, addAll: true, happening: true, help: true, concierge: true, photos: true, hindi: true, homescreen: true, welcome: true, reveal: true, families: true, countdown: true, events: true, wardrobe: true, venue: true, gallery: true, rsvp: true, contacts: true }
+  show: { weather: true, addAll: true, happening: true, help: true, concierge: true, photos: true, hindi: false, homescreen: true, welcome: true, reveal: true, families: true, countdown: true, events: true, wardrobe: true, venue: true, gallery: true, rsvp: true, contacts: true }
 };
