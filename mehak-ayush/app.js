@@ -145,8 +145,9 @@
     var box = el('div', 'sway sway--' + k); box.setAttribute('aria-hidden', 'true');
     var lv = el('img', 'sway__leaves'); lv.src = sd.leaves; lv.alt = ''; if (sd.origin) lv.style.transformOrigin = sd.origin; box.appendChild(lv);
     if (sd.base) { var bs = el('img', 'sway__base'); bs.src = sd.base; bs.alt = ''; box.appendChild(bs); } else lv.classList.add('sway__leaves--solo');
-    document.body.insertBefore(box, document.body.firstChild);
+    document.body.insertBefore(box, document.body.firstChild); document.documentElement.classList.add('has-sway');
   });
+  if (art.footerBloom) { var ft = $('.foot'); ft.classList.add('foot--bloom'); ft.appendChild(makeBloom(art.footerBloom, 'bloom--foot')); }
   if (art.logo) { var hl = $('#heroLogo'); hl.src = art.logo; hl.alt = W.couple.first + ' & ' + W.couple.second; hl.hidden = false; }
   if (art.venue && art.venueMax) { $('#art').style.maxWidth = art.venueMax; $('#art').classList.add('art--fit'); }
   if (art.venue) { $('#artImg').src = art.venue; $('#artImg').alt = 'Watercolour of ' + (W.venue && W.venue.name || 'the venue'); }
@@ -397,6 +398,48 @@
     if (links.children.length) wrap.appendChild(links);
     return wrap;
   }
+  /* a strip of greenery that grows and blooms each time it comes into view */
+  function makeBloom(src, cls) {
+    var bl = el('div', 'bloom' + (cls ? ' ' + cls : '')), N = 9; bl.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < N; i++) {
+      var sl = el('span', 'bloom__s'); sl.style.backgroundImage = 'url("' + src + '")';
+      sl.style.clipPath = 'inset(0 ' + (100 - (i + 1) * 100 / N - (i < N - 1 ? .6 : 0)) + '% 0 ' + (i * 100 / N) + '%)';
+      sl.style.transformOrigin = ((i + .5) * 100 / N) + '% 100%';
+      sl.style.animationDelay = (Math.abs(i - (N - 1) / 2) * .16 + (i % 2) * .07) + 's';
+      bl.appendChild(sl);
+    }
+    var full = el('span', 'bloom__full'); full.style.backgroundImage = 'url("' + src + '")'; bl.appendChild(full);
+    var tm;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { en.forEach(function (x) {
+      clearTimeout(tm); x.target.classList.toggle('in', x.isIntersecting);
+      if (x.isIntersecting) tm = setTimeout(function () { x.target.classList.add('done'); }, 2700); else x.target.classList.remove('done');
+    }); }, { threshold: .2 }).observe(bl);
+    else bl.classList.add('in', 'done');
+    return bl;
+  }
+  /* an event scene built from pieces of the couple's own artwork, each with a gentle movement:
+     scene: { ratio: "2/1", width: "340px", lights: true, petals: true,
+              layers: [{ src, at: "left:0;bottom:0;width:46%", anim: "bob" | "nod" | "sway" | "swing" | "breathe" | "glow", delay: 0.4, cls: "vignette" }] } */
+  function makeScene(sc) {
+    var box = el('div', 'scene'); box.setAttribute('aria-hidden', 'true');
+    if (sc.style) box.style.cssText = sc.style;
+    if (sc.ratio) box.style.aspectRatio = sc.ratio; if (sc.width) box.style.width = 'min(' + sc.width + ',100%)';
+    if (sc.lights) {
+      var n = 11, svg = '<svg class="scene__lights" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 6 Q100 52 200 14 Q300 52 400 6" fill="none" stroke="currentColor" stroke-width="1.4"/>';
+      for (var i = 0; i < n; i++) {
+        var t = (i + .5) / n, x = t * 400, seg = t < .5 ? t * 2 : (t - .5) * 2, x0 = t < .5 ? 0 : 200;
+        var y = (1 - seg) * (1 - seg) * (t < .5 ? 6 : 14) + 2 * (1 - seg) * seg * 52 + seg * seg * (t < .5 ? 14 : 6);
+        svg += '<circle class="scene__bulb" cx="' + x.toFixed(1) + '" cy="' + (y + 5).toFixed(1) + '" r="6" style="animation-delay:' + ((i * .37) % 2.2).toFixed(2) + 's"/>';
+      }
+      box.insertAdjacentHTML('beforeend', svg + '</svg>');
+    }
+    (sc.layers || []).forEach(function (L) {
+      var im = el('img', 'scene__l' + (L.anim ? ' an-' + L.anim : '') + (L.cls ? ' ' + L.cls : '')); im.src = L.src; im.alt = ''; im.loading = 'lazy';
+      im.setAttribute('style', (L.at || '') + (L.delay ? ';animation-delay:' + L.delay + 's' : '')); box.appendChild(im);
+    });
+    if (sc.petals) for (var k = 0; k < 9; k++) { var pt = el('span', 'scene__petal'); pt.style.left = (8 + k * 10.5) + '%'; pt.style.animationDelay = (k * .83 % 5).toFixed(2) + 's'; pt.style.animationDuration = (5.5 + (k % 3)) + 's'; box.appendChild(pt); }
+    return box;
+  }
   (W.days || []).forEach(function (day) {
     var col = el('div', 'day');
     col.appendChild(withOrdinals(el('p', 'day__date'), day.date));
@@ -409,8 +452,9 @@
         ['l', 'r', 'pop'].forEach(function (k) { var g = el('span', 'cheers__' + k); g.style.backgroundImage = 'url("' + sc.cheers + '")'; ch.appendChild(g); });
         e.appendChild(ch);
       }
-      var artSrc = FX && art.events !== false && !sc.cheers ? FX.eventArt(ev) : '';
-      if (sc.cheers) {} else if (artSrc) { var ai = el('img', 'ev__art'); ai.src = artSrc; ai.alt = ''; e.appendChild(ai); }
+      if (sc.layers) e.appendChild(makeScene(sc));
+      var artSrc = FX && art.events !== false && !sc.cheers && !sc.layers ? FX.eventArt(ev) : '';
+      if (sc.cheers || sc.layers) {} else if (artSrc) { var ai = el('img', 'ev__art'); ai.src = artSrc; ai.alt = ''; e.appendChild(ai); }
       else if (FX) { var ic = el('div', 'ev__icon'); ic.innerHTML = FX.eventIcon(ev); e.appendChild(ic); }
       e.appendChild(el('h3', '', ev.name));
       e.appendChild(el('p', 'ev__time', ev.time));
@@ -423,19 +467,7 @@
       if (ev.map) { var m = el('a', 'cal', '📍 Get directions'); m.href = ev.map; m.target = '_blank'; m.rel = 'noopener'; links.appendChild(m); }
       if (link) { var a = el('a', 'cal', '+ Add to calendar'); a.href = link; a.target = '_blank'; a.rel = 'noopener'; links.appendChild(a); }
       if (links.children.length) e.appendChild(links);
-      if (sc.bloom) {   // a strip of greenery that grows and blooms when it comes into view
-        var bl = el('div', 'bloom'), N = 9; bl.setAttribute('aria-hidden', 'true');
-        for (var i = 0; i < N; i++) {
-          var sl = el('span', 'bloom__s'); sl.style.backgroundImage = 'url("' + sc.bloom + '")';
-          sl.style.clipPath = 'inset(0 ' + (100 - (i + 1) * 100 / N - (i < N - 1 ? .6 : 0)) + '% 0 ' + (i * 100 / N) + '%)';
-          sl.style.transformOrigin = ((i + .5) * 100 / N) + '% 100%';
-          sl.style.animationDelay = (Math.abs(i - (N - 1) / 2) * .16 + (i % 2) * .07) + 's';
-          bl.appendChild(sl);
-        }
-        e.appendChild(bl);
-        if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { en.forEach(function (x) { x.target.classList.toggle('in', x.isIntersecting); }); }, { threshold: .25 }).observe(bl);
-        else bl.classList.add('in');
-      }
+      if (sc.bloom) e.appendChild(makeBloom(sc.bloom));
       col.appendChild(e);
     });
     $('#dayCols').appendChild(col);

@@ -532,7 +532,8 @@ html.gf--cover{--cover-w:min(100vw,calc(100vh * var(--cover-ratio,.706)))}
 html.gf--cover .gf-door--l .gf-face{background-image:var(--cover),var(--paper-tex);background-size:var(--cover-w) auto,512px 512px;background-repeat:no-repeat,repeat;background-position:right calc(16px - var(--cover-w) / 2) center,0 0}
 html.gf--cover .gf-door--r .gf-face{background-image:var(--cover),var(--paper-tex);background-size:var(--cover-w) auto,512px 512px;background-repeat:no-repeat,repeat;background-position:left calc(16px - var(--cover-w) / 2) center,0 0}
 /* waving side plants */
-.sway{position:fixed;bottom:0;z-index:0;pointer-events:none;width:clamp(120px,24vw,380px)}
+:root{--sway-w:clamp(170px,31vw,540px)}
+.sway{position:fixed;bottom:0;z-index:0;pointer-events:none;width:var(--sway-w)}
 .sway--left{left:0}.sway--right{right:0}
 .sway img{display:block;width:100%;height:auto}
 .sway__leaves{position:absolute;left:0;top:0;transform-origin:50% 65%;animation:swayL 4.6s ease-in-out infinite alternate;will-change:transform}
@@ -542,7 +543,7 @@ html.gf--cover .gf-door--r .gf-face{background-image:var(--cover),var(--paper-te
 @keyframes swayL{0%{transform:rotate(-2.2deg) skewX(.8deg)}50%{transform:rotate(.6deg) skewX(-.6deg)}100%{transform:rotate(2.6deg) skewX(.4deg)}}
 @keyframes swayR{0%{transform:rotate(2.2deg) skewX(-.8deg)}50%{transform:rotate(-.5deg) skewX(.6deg)}100%{transform:rotate(-2.6deg) skewX(-.4deg)}}
 @media (prefers-reduced-motion:reduce){.sway__leaves{animation:none}}
-@media (max-width:700px){.sway{width:27vw}}
+:root{}@media (max-width:700px){:root{--sway-w:38vw}.sway{width:var(--sway-w)}.has-sway main p,.has-sway main h3,.has-sway main .caps{text-shadow:0 0 6px var(--paper),0 0 12px var(--paper)}}
 main#invite{position:relative;z-index:1}
 
 /* event scene: glasses that clink (cheers) and greenery that blooms (bloom) */
@@ -560,3 +561,35 @@ main#invite{position:relative;z-index:1}
 .bloom.in .bloom__s{animation:bloomUp 1.4s cubic-bezier(.2,.9,.3,1.25) forwards}
 @keyframes bloomUp{0%{transform:scaleY(0) scaleX(.85);opacity:0}35%{opacity:1}100%{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.cheers span{animation:none}.cheers__pop{opacity:1}.bloom__s{transform:none;opacity:1}.bloom.in .bloom__s{animation:none}}
+
+/* event scenes from the couple's artwork */
+.scene{position:relative;container-type:inline-size;width:min(340px,100%);aspect-ratio:2/1;margin:0 auto 14px;color:var(--gold)}
+.scene__l{position:absolute;height:auto;will-change:transform}
+.scene__lights{position:absolute;left:0;top:0;width:100%;height:24%;overflow:visible}
+.scene__bulb{fill:#FFF6D8;stroke:currentColor;stroke-width:.8;animation:twinkle 2.2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{fill:#FFF6D8;filter:none;opacity:.75}50%{fill:#FFE79A;opacity:1;filter:drop-shadow(0 0 4px #FFD966)}}
+.an-bob{transform-origin:50% 100%;animation:anBob 2.6s ease-in-out infinite alternate}
+@keyframes anBob{from{transform:translateY(0) rotate(-1.2deg)}to{transform:translateY(-3%) rotate(1.2deg)}}
+.an-nod{transform-origin:70% 100%;animation:anNod 3.2s ease-in-out infinite alternate}
+@keyframes anNod{from{transform:rotate(-1.8deg)}to{transform:rotate(1.6deg) translateY(-1.5%)}}
+.an-sway{transform-origin:50% 100%;animation:anSway 3.4s ease-in-out infinite alternate}
+@keyframes anSway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.an-swing{transform-origin:50% 0;animation:anSwing 2.8s ease-in-out infinite alternate}
+@keyframes anSwing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.an-breathe{animation:anBreathe 9s ease-in-out infinite alternate}
+@keyframes anBreathe{from{transform:scale(1)}to{transform:scale(1.07)}}
+.an-glow{animation:anGlow 3s ease-in-out infinite alternate}
+@keyframes anGlow{from{opacity:.8;transform:translateY(0)}to{opacity:1;transform:translateY(-2%)}}
+.vignette{-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 52%,#000 45%,transparent 98%);mask:radial-gradient(ellipse 50% 50% at 50% 52%,#000 45%,transparent 98%)}
+.scene__petal{position:absolute;top:-4%;width:9px;height:7px;border-radius:70% 0 70% 0;background:#E8A0A8;opacity:0;animation:petalFall 6s linear infinite}
+.scene__petal:nth-child(3n){background:#F3C4C4;width:7px;height:6px}.scene__petal:nth-child(4n){background:#D98393}
+@keyframes petalFall{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.95}100%{transform:translate(30px,var(--fall,46cqw)) rotate(320deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.scene *{animation:none!important}}
+/* footer greenery between the domes */
+.foot.foot--bloom{padding-bottom:0}
+.bloom--foot{width:min(900px,calc(100vw - var(--sway-w) * 1.1));max-width:none;left:auto;margin:30px auto 0;z-index:2}
+.bloom--foot.in .bloom__s{animation:bloomPop 1.6s cubic-bezier(.2,.9,.3,1.3) forwards}
+@keyframes bloomPop{0%{transform:scale(.4,0);opacity:0}30%{opacity:1}70%{transform:scale(1.12,1.18)}100%{transform:none;opacity:1}}
+.bloom__full{position:absolute;inset:0;background:center/100% 100% no-repeat;opacity:0;transition:opacity .4s}
+.bloom.done .bloom__full{opacity:1}
+.bloom.done .bloom__s{visibility:hidden}
