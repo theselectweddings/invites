@@ -1,0 +1,96 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//The Select//Wedding Invite//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Bani & Navi · Wedding
+BEGIN:VEVENT
+UID:bani-navi-1@invite.selectindia.co
+DTSTAMP:20261129T110045Z
+DTSTART:20270216T123000Z
+DTEND:20270216T163000Z
+SUMMARY:Sangeet & Jaggo · Bani & Navi
+LOCATION:Woods Courtyard\, Jim Corbett National Park\, Uttarakhand
+DESCRIPTION:Sangeet & Jaggo · Bani & Navi's wedding\nDress code: Festive 
+ Indian or Indo-western\nDirections: https://www.google.com/maps/search/?a
+ pi=1&query=Taj+Corbett+Resort+%26+Spa+Uttarakhand\nInvitation: https://in
+ vite.selectindia.co/bani-navi/
+URL:https://invite.selectindia.co/bani-navi/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Sangeet & Jaggo starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bani-navi-2@invite.selectindia.co
+DTSTAMP:20261129T110045Z
+DTSTART:20270217T033000Z
+DTEND:20270217T083000Z
+SUMMARY:Anand Karaj · Bani & Navi
+LOCATION:Kosi Riverside Lawn\, Jim Corbett National Park\, Uttarakhand
+DESCRIPTION:Anand Karaj · Bani & Navi's wedding\nDress code: Traditional 
+ Indian\nDirections: https://www.google.com/maps/search/?api=1&query=Taj+C
+ orbett+Resort+%26+Spa+Uttarakhand\nInvitation: https://invite.selectindia
+ .co/bani-navi/
+URL:https://invite.selectindia.co/bani-navi/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Anand Karaj starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bani-navi-3@invite.selectindia.co
+DTSTAMP:20261129T110045Z
+DTSTART:20270217T123000Z
+DTEND:20270217T163000Z
+SUMMARY:Sufi Night · Bani & Navi
+LOCATION:Reception Lawn\, Jim Corbett National Park\, Uttarakhand
+DESCRIPTION:Sufi Night · Bani & Navi's wedding\nDress code: Indian or Wes
+ tern semi-formal\nDirections: https://www.google.com/maps/search/?api=1&q
+ uery=Taj+Corbett+Resort+%26+Spa+Uttarakhand\nInvitation: https://invite.s
+ electindia.co/bani-navi/
+URL:https://invite.selectindia.co/bani-navi/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Sufi Night starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bani-navi-4@invite.selectindia.co
+DTSTAMP:20261129T110045Z
+DTSTART:20270218T123000Z
+DTEND:20270218T163000Z
+SUMMARY:Reception · Bani & Navi
+LOCATION:Kosi Riverside Lawn\, Jim Corbett National Park\, Uttarakhand
+DESCRIPTION:Reception · Bani & Navi's wedding\nDress code: Indian or West
+ ern black tie\nDirections: https://www.google.com/maps/search/?api=1&quer
+ y=Taj+Corbett+Resort+%26+Spa+Uttarakhand\nInvitation: https://invite.sele
+ ctindia.co/bani-navi/
+URL:https://invite.selectindia.co/bani-navi/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Reception starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bani-navi-5@invite.selectindia.co
+DTSTAMP:20261129T110045Z
+DTSTART:20270218T163000Z
+DTEND:20270218T203000Z
+SUMMARY:After Party · Bani & Navi
+LOCATION:Woods Banquet Hall\, Jim Corbett National Park\, Uttarakhand
+DESCRIPTION:After Party · Bani & Navi's wedding\nDirections: https://www.
+ google.com/maps/search/?api=1&query=Taj+Corbett+Resort+%26+Spa+Uttarakhan
+ d\nInvitation: https://invite.selectindia.co/bani-navi/
+URL:https://invite.selectindia.co/bani-navi/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:After Party starts in 2 hours
+END:VALARM
+END:VEVENT
+END:VCALENDAR

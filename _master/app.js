@@ -52,7 +52,7 @@
   function bgScheme(name) {
     var e = BACKGROUNDS[name] || (/^#[0-9a-f]{6}$/i.test(name || '') ? [name, lumOf(name) < .45 ? '#D8B56A' : '#9C7642'] : null);
     if (!e) return null;
-    var bg = e[0].toUpperCase(), ac = e[1], dark = lumOf(bg) < .45;
+    var bg = e[0].toUpperCase(), ac = ((W.theme || {}).accent) || e[1], dark = lumOf(bg) < .45;
     if (dark) return { label: name, dark: true, paper: bg, paper2: mixHex(bg, ac, .07), gold: ac, line: mixHex(bg, ac, .42), sage: '#A9BF86',
       ink: '#F7EEDF', muted: mixHex('#F7EEDF', bg, .3), btnInk: bg, hi: mixHex(bg, '#FFFFFF', .07) };
     var ink = mixHex('#211A18', ac, .18);

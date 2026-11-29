@@ -36,7 +36,7 @@ main,.opening{position:relative;z-index:1}
   background:linear-gradient(100deg,var(--gold) 0%,color-mix(in srgb,var(--gold) 70%,#fff) 45%,var(--gold) 60%,color-mix(in srgb,var(--gold) 85%,#000) 100%);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .names .amp{white-space:pre;font:italic 400 .62em/1 var(--serif);vertical-align:.12em}
-.blessing{font:500 15px/1.4 var(--serif);color:var(--gold);letter-spacing:.08em;margin:0 0 14px}
+.blessing{font:500 15px/1.5 var(--serif);font-family:var(--serif),'Noto Serif Gurmukhi','Noto Serif Devanagari',serif;color:var(--gold);letter-spacing:.08em;margin:0 0 14px;white-space:pre-line}
 .orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px auto;max-width:360px;color:var(--gold)}
 .orn span{flex:1;height:1px;background:var(--line)}
 .orn svg{width:26px;height:16px}
