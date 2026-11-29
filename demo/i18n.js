@@ -31,7 +31,7 @@
     'Pleasant, light fabrics are perfect': 'सुहाना मौसम, हल्के कपड़े बढ़िया रहेंगे', 'Warm evening, breathable fabrics': 'गर्म शाम, हवादार कपड़े पहनें',
     'Warm, so choose breathable fabrics': 'गर्मी है, हवादार कपड़े पहनें', 'Hot, so light cottons, sunglasses and water': 'तेज़ गर्मी, सूती कपड़े, धूप का चश्मा और पानी साथ रखें',
     // happening now, help, photos
-    'Now': 'अभी', 'Next': 'अगला', 'Need help?': 'मदद चाहिए?', 'The Select team is here for you, all through the celebrations.': 'पूरे उत्सव के दौरान द सिलेक्ट टीम आपकी सेवा में है।',
+    'The Select · On-Site Hospitality': 'द सिलेक्ट · ऑन-साइट आतिथ्य', 'For anything you need during your stay or the celebrations, our on-site team is just a message away.': 'ठहरने या उत्सव के दौरान आपको जो भी चाहिए, हमारी ऑन-साइट टीम बस एक संदेश की दूरी पर है।', 'Message our concierge': 'हमारे कंसीयर्ज को संदेश भेजें', 'Opens a WhatsApp chat with The Select concierge': 'द सिलेक्ट कंसीयर्ज से व्हाट्सऐप पर बात होगी', 'Concierge': 'कंसीयर्ज', 'Now': 'अभी', 'Next': 'अगला', 'Need help?': 'मदद चाहिए?', 'The Select team is here for you, all through the celebrations.': 'पूरे उत्सव के दौरान द सिलेक्ट टीम आपकी सेवा में है।',
     'WhatsApp the help desk': 'हेल्प डेस्क से व्हाट्सऐप पर बात करें', 'Travel, rooms, timings, anything at all': 'यात्रा, कमरे, समय — कुछ भी पूछें',
     'Nearest hospital': 'नज़दीकी अस्पताल', 'Nearest pharmacy': 'नज़दीकी दवा की दुकान', 'Opens in Google Maps': 'गूगल मैप्स में खुलेगा',
     'Police, fire and ambulance': 'पुलिस, दमकल और एम्बुलेंस', 'Share your photos': 'अपनी तस्वीरें साझा करें', 'Our photos': 'हमारी तस्वीरें',

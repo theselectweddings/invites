@@ -154,6 +154,10 @@ window.WEDDING = {
      number: The Select's on-site WhatsApp (blank = the RSVP number) · emergency: local emergency number */
   help: { number: "", emergency: "112", daysBefore: 7 },
 
+  /* CONCIERGE · from 'from' (venue time) on the first event day until the end, the RSVP section becomes
+     "The Select · On-Site Hospitality" with a WhatsApp button to the concierge. number "" = help / RSVP number. */
+  concierge: { number: "", from: "05:00" },
+
   /* SHARE YOUR PHOTOS · shared album link (Google Photos) + QR made with tools/make_photo_qr.py. Hidden while album is "". */
   photos: { album: "", hashtag: "" },
 
@@ -192,7 +196,7 @@ window.WEDDING = {
   weather: { place: "Chandigarh & Zirakpur", lat: 30.7333, lon: 76.7794 },
 
   show: {
-    weather: true, addAll: true, happening: true, help: true, photos: true, hindi: true, welcome: true, reveal: true, families: true, countdown: true,
+    weather: true, addAll: true, happening: true, help: true, concierge: true, photos: true, hindi: true, welcome: true, reveal: true, families: true, countdown: true,
     events: true, wardrobe: true, venue: true, gallery: true, rsvp: true, contacts: true
   }
 };

@@ -56,6 +56,30 @@
     if (nav) [].slice.call(nav.querySelectorAll('a')).forEach(function (a) { if (/#(rsvp|wardrobe|weather)$/.test(a.getAttribute('href'))) a.remove(); });
   }
 
+  /* ---------- 6. concierge mode: from 5 AM (venue time) on the first event day, RSVP becomes the on-site concierge ---------- */
+  var concierge = false;
+  (function () {
+    if (after || !first || show.concierge === false) return;
+    var C = W.concierge || {}, iso = first.e.start, tz = (iso.match(/([+-]\d{2}:\d{2}|Z)$/) || ['+05:30'])[0];
+    var startAt = new Date(iso.slice(0, 10) + 'T' + (C.from || '05:00') + ':00' + (tz === 'Z' ? 'Z' : tz));
+    var forced = /[?&]live=1/.test(location.search) && W.preview;
+    if (!forced && (now < startAt || now > last.end)) return;
+    concierge = true;
+    var num = String(C.number || (W.help || {}).number || (W.rsvp || {}).number || '').replace(/\D/g, '');
+    var sec = document.getElementById('rsvp'); if (!sec || !num) return;
+    var msg = C.message || ('Hello! This is ___, a guest at ' + W.couple.first + ' & ' + W.couple.second + "'s wedding (room no. ___). I'd like help with: ");
+    var h = $('.head span', sec); if (h) h.textContent = C.title || 'The Select · On-Site Hospitality';
+    var intro = $('.rsvp__intro', sec); if (intro) intro.textContent = C.intro || 'For anything you need during your stay or the celebrations, our on-site team is just a message away.';
+    var b = document.getElementById('waBtn');
+    if (b) {
+      b.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16M5.5 17a6.5 6.5 0 0 1 13 0M12 10.5V9M10.5 9h3M3 20h18"/></svg><span>' + (C.button || 'Message our concierge') + '</span>';
+    }
+    var alt = document.getElementById('waAlt'); if (alt) alt.textContent = 'Opens a WhatsApp chat with The Select concierge';
+    sec.classList.add('rsvp--concierge');
+    var nav = document.getElementById('nav'), na = nav && nav.querySelector('a[href="#rsvp"]'); if (na) na.textContent = 'Concierge';
+  })();
+
   /* ---------- 1. add all events to calendar ---------- */
   (function () {
     var ev = document.getElementById('events');
@@ -115,16 +139,16 @@
     var H = W.help || {}, forced = /[?&]live=1/.test(location.search) && W.preview;
     var from = new Date(first.t.getTime() - (H.daysBefore != null ? H.daysBefore : 7) * 864e5);
     if (!forced && (now < from || now > last.end)) return;
-    var num = String(H.number || (W.rsvp || {}).number || '').replace(/\D/g, '');
+    var num = String((concierge && (W.concierge || {}).number) || H.number || (W.rsvp || {}).number || '').replace(/\D/g, '');
     var wx = W.weather || {}, lat = H.lat != null ? H.lat : wx.lat, lon = H.lon != null ? H.lon : wx.lon;
     var near = function (what) { return lat != null ? 'https://www.google.com/maps/search/' + encodeURIComponent(what) + '/@' + lat + ',' + lon + ',14z' : 'https://www.google.com/maps/search/' + encodeURIComponent(what + ' near ' + venueName); };
     var emerg = H.emergency || '112';
     var btn = el('button', 'help'); btn.type = 'button'; btn.innerHTML = ICON.help + '<span>Need help?</span>';
     var box = el('div', 'helpbox'); box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Need help?');
-    var msg = encodeURIComponent('Hello! This is a guest at ' + W.couple.first + ' & ' + W.couple.second + "'s wedding. I need some help with: ");
+    var msg = encodeURIComponent((concierge && (W.concierge || {}).message) || ('Hello! This is ___, a guest at ' + W.couple.first + ' & ' + W.couple.second + "'s wedding (room no. ___). I'd like help with: "));
     box.innerHTML = '<div class="helpbox__card"><button type="button" class="helpbox__x" aria-label="Close">' + ICON.x + '</button>' +
       '<p class="helpbox__h">Need help?</p><p class="helpbox__s">The Select team is here for you, all through the celebrations.</p>' +
-      (num ? '<a class="helpbox__row helpbox__row--main" target="_blank" rel="noopener" href="https://wa.me/' + num + '?text=' + msg + '">' + ICON.wa + '<span><b>WhatsApp the help desk</b><i>Travel, rooms, timings, anything at all</i></span></a>' : '') +
+      (num ? '<a class="helpbox__row helpbox__row--main" target="_blank" rel="noopener" href="https://wa.me/' + num + '?text=' + msg + '">' + ICON.wa + '<span><b>' + (concierge ? 'Message our concierge' : 'WhatsApp the help desk') + '</b><i>Travel, rooms, timings, anything at all</i></span></a>' : '') +
       '<a class="helpbox__row" target="_blank" rel="noopener" href="' + near('hospital') + '">' + ICON.hosp + '<span><b>Nearest hospital</b><i>Opens in Google Maps</i></span></a>' +
       '<a class="helpbox__row" target="_blank" rel="noopener" href="' + near('pharmacy') + '">' + ICON.pill + '<span><b>Nearest pharmacy</b><i>Opens in Google Maps</i></span></a>' +
       '<a class="helpbox__row" href="tel:' + emerg + '">' + ICON.phone + '<span><b>Emergency: ' + emerg + '</b><i>Police, fire and ambulance</i></span></a>' +
