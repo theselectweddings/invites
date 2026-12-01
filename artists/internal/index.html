@@ -31,6 +31,12 @@ input[type=text]{width:100%;max-width:520px;font:16px Jost,sans-serif;min-height
 .pick h4{grid-column:1/-1}
 .pick h4{font:500 12px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:12px 0 4px;padding-top:8px;border-top:1px solid var(--line)}
 .pick h4:first-child{border-top:0;padding-top:0;margin-top:4px}
+.item{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 10px;padding:4px 0;break-inside:avoid}
+.item label{flex:1 1 200px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-left:28px;width:100%}
+.acts a{font-size:13px;text-decoration:none;min-height:30px;display:inline-flex;align-items:center;padding:0 10px;border-radius:15px;border:1px solid var(--line);color:var(--ink)}
+.acts a.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.acts .nt{font-size:12px;color:var(--soft)}
 .pick label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;break-inside:avoid;font-size:15px;cursor:pointer}
 .pick input{accent-color:#d3a63b;width:18px;height:18px;margin-top:3px;flex:none}
 .pick small{color:var(--soft)}
@@ -85,6 +91,10 @@ button:focus-visible,input:focus-visible{outline:2px solid #e7c57a;outline-offse
   <h1>Artist report</h1>
   <p class="hint">Tick the artists you want, from any group. Use the categories, budget and search only to find artists faster; your ticks stay when you switch. Check the preview below, then tap Create PDF.</p>
   <fieldset><legend>Title</legend><input type="text" id="title" value="Entertainment curated for your celebrations" aria-label="Report title"></fieldset>
+  <fieldset><legend>Enquiry details for WhatsApp</legend>
+    <div class="row"><input type="text" id="evt" placeholder="Event, e.g. Sangeet" aria-label="Event" style="max-width:240px"><input type="text" id="dt" placeholder="Date, e.g. 14 Feb 2027" aria-label="Date" style="max-width:220px"><input type="text" id="ven" placeholder="Venue and city" aria-label="Venue and city" style="max-width:300px"></div>
+    <p class="how" style="margin-top:8px">The green WhatsApp button next to an artist opens a chat with their booking number and this message ready to send. Numbers come from the artists' own Instagram bios.</p>
+  </fieldset>
   <fieldset><legend>Show categories</legend><div class="row" id="cats"></div></fieldset>
   <fieldset><legend>Budget per event</legend><div class="row" id="bud"></div></fieldset>
   <fieldset><legend>Artists</legend>
@@ -105,14 +115,80 @@ const budgets=[['all','All budgets',-1,1e9],['u1','Up to ₹1 lakh',-1,1],['b13'
 const catBox=document.getElementById('cats'),budBox=document.getElementById('bud'),pick=document.getElementById('pick'),paper=document.getElementById('paper'),count=document.getElementById('count'),title=document.getElementById('title');
 catBox.innerHTML=cats.map(c=>`<label class="chip"><input type="checkbox" value="${c.id}">${esc(c.name)}</label>`).join('');
 budBox.innerHTML=budgets.map(([id,l],i)=>`<label class="chip"><input type="radio" name="b" value="${id}" ${i?'':'checked'}>${l}</label>`).join('');
+const CONTACTS={
+ "Bang Dudes": {"wa": "918410866000"},
+ "DJ D-Trax": {"wa": "919311161306"},
+ "DJ Himani Rajput": {"wa": "918288878633"},
+ "DJ Chetan Kapoor": {"wa": "919818565885"},
+ "Taishul on Percussion": {"wa": "919643818482"},
+ "DJ Hitesh": {"wa": "919818288882"},
+ "DJ Ishpreet Singh": {"wa": "918826635815"},
+ "DJ Yogi": {"wa": "919667664219", "email": "Bookingdjyogii@gmail.com"},
+ "Ajay Gill Live": {"wa": "917719690014"},
+ "Haqiqat Live (Baljeet Kaushal)": {"wa": "916280047563"},
+ "Roohan Live": {"wa": "918699553537"},
+ "Abhinav Narula Live": {"wa": "919599294005", "note": "Managed by @the_artist_arena_"},
+ "Street Jammers": {"wa": "919646646900", "email": "vijayjammers@gmail.com"},
+ "Saajz": {"wa": "918054030000"},
+ "Ishika Live": {"wa": "919999535211", "note": "Managed by @yourseventfully"},
+ "Sahil Syndicate": {"wa": "919999565611"},
+ "Abhinav Nagpal Live": {"wa": "919999918482", "note": "Same number as Alive Experiences' Keshavam listing"},
+ "Keshavam – Devotional Rock Band": {"wa": "919999918482", "note": "Alive Experiences (agency)"},
+ "Mehfil e Khas": {"wa": "919990518482", "note": "Alive Experiences (agency)"},
+ "Roohdaari Qawwals": {"wa": "919878895134"},
+ "MC Sid": {"wa": "919890532996", "email": "info@mcsid.in"},
+ "Wedding Choreography by Nishtha": {"wa": "919717037819"},
+ "The Shaadi Step": {"wa": "919779856744"},
+ "KS Productions Weddings": {"wa": "919560303561"},
+ "Rinku Paswan (anchor and choreographer)": {"wa": "919914660680"},
+ "Anusha Wedding Choreography": {"wa": "917838076322"},
+ "Baaraat Dance Choreography": {"wa": "918003278780"},
+ "Prabh Gill": {"wa": "919872930388", "note": "With @eypcreations"},
+ "Yuvraj Hans": {"wa": "918283089911", "note": "Management number (@eypcreations)"},
+ "Sukriti-Prakriti": {"wa": "917039777270", "email": "sukritiprakritikakar@gmail.com"},
+ "Manj Musik": {"wa": "919820907229", "email": "Bookings@manjmusik.com"},
+ "Malkit Singh": {"wa": "447831261375", "email": "Malkitsingh001@gmail.com", "note": "London head office"},
+ "DJ SYNA": {"email": "djsyna.music@gmail.com"},
+ "DJ XLR (Herry)": {"email": "xlrherry@gmail.com"},
+ "DJ EMN": {"email": "djemnofficial@yahoo.com", "note": "Booking via @kalta.akshay"},
+ "DJ Kai": {"email": "kaimusic.queries@gmail.com", "note": "Bookings via @kanavmiglani_ / @khandelwalkshitiz"},
+ "DJ Chetan Monga (CZETAN)": {"email": "amber@talent-agency.in"},
+ "DJ Shanya Sandhu": {"email": "djshaaniii28@gmail.com"},
+ "Lukas & Frank": {"email": "booking@lukasandfrank.com"},
+ "One Empire": {"email": "onempireband@thehellogroup.in"},
+ "DJ Gags": {"note": "Booking via @mohit.tewari.90"},
+ "DJ Rabab (house and techno)": {"note": "Bookings via @kanavmiglani_ / @khandelwalkshitiz"},
+ "DJ Nitish": {"note": "Managed by @shivamrgandhi"},
+ "DJ Groovdev": {"note": "Managed by @velvetguitarevents"},
+ "DJ Avneet": {"note": "Bookings via @bmtagency.in"},
+ "Pro Bros (Progressive Brothers)": {"note": "Bookings via @bmtagency.in"},
+ "DJ Khyber13": {"note": "Bookings via @experience.ent (number in bio incomplete)"},
+ "Kamya": {"note": "Managed by @nexa_digital_"},
+ "Aman Sarswat Live": {"note": "Managed by @allaboutentertainment.in"},
+ "Knight Rider": {"note": "Managed by Alive Experiences"},
+ "Blockbuster": {"note": "Managed by Alive Experiences"},
+ "Aqua Beats": {"note": "Managed by Alive Experiences"},
+ "Filmee": {"note": "Managed by Alive Experiences"},
+ "Filmeewood": {"note": "Managed by Alive Experiences"},
+ "BollyJammers": {"note": "Managed by Alive Experiences"},
+ "BollyJammers Live": {"note": "Managed by Alive Experiences"},
+ "Dastaan": {"note": "Managed by Alive Experiences"},
+ "Vibhor Parashar": {"note": "Managed by Alive Experiences"},
+ "One Note": {"note": "Managed by Alive Experiences"},
+ "Sonamazing": {"note": "Alive Experiences project"}
+};
 const chosen=new Set();
+const evt=document.getElementById('evt'),dt=document.getElementById('dt'),ven=document.getElementById('ven');
+const msgFor=n=>{const l=['Hello '+n+',','','Warm greetings from The Select – Destination Weddings. We would love to check your availability and fee for an upcoming wedding we are planning.',''];if(evt.value.trim())l.push('Event: '+evt.value.trim());if(dt.value.trim())l.push('Date: '+dt.value.trim());if(ven.value.trim())l.push('Venue: '+ven.value.trim());if(evt.value.trim()||dt.value.trim()||ven.value.trim())l.push('');l.push('Could you kindly share your availability, fee and what is included? Thank you so much!','','Warm regards,','The Select – Destination Weddings');return l.join('\n').replace(/&/g,'and').replace(/#/g,'No. ')};
+const igHandle=it=>{const u=(it.l.find(x=>/instagram\.com/.test(x[1]))||[])[1];if(!u)return '';const m=u.match(/instagram\.com\/([^/?#]+)/);return m?m[1]:''};
+const acts=it=>{const c=CONTACTS[it.n]||{};const h=igHandle(it);let a='';if(c.wa)a+=`<a class="wa" target="_blank" rel="noopener" data-wa="${esc(c.wa)}" data-n="${esc(it.n)}" href="https://wa.me/${esc(c.wa)}">WhatsApp</a>`;if(c.email)a+=`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`;if(h)a+=`<a target="_blank" rel="noopener" href="https://ig.me/m/${esc(h)}">Instagram DM</a>`;if(c.note)a+=`<span class="nt">${esc(c.note)}</span>`;return a?`<div class="acts">${a}</div>`:''};
 const q=document.getElementById('q');
 const inBudget=(v,b)=>{if(b==='all')return true;if(v==null)return false;const r=budgets.find(x=>x[0]===b);return v>r[2]&&v<=r[3]};
 const key=(c,it)=>c.id+'|'+it.n;
 const pool=()=>{const on=[...catBox.querySelectorAll('input:checked')].map(i=>i.value);const b=budBox.querySelector('input:checked').value;const t=q.value.trim().toLowerCase();
  return cats.filter(c=>!on.length||on.includes(c.id)).map(c=>({c,items:c.items.filter(it=>inBudget(it.v,b)&&(!t||(it.n+' '+it.f.join(' ')).toLowerCase().includes(t)))})).filter(x=>x.items.length)};
 function list(){const p=pool();
- pick.innerHTML=p.length?p.map(({c,items})=>`<h4>${esc(c.name)}</h4>`+items.map(it=>`<label><input type="checkbox" data-k="${esc(key(c,it))}" ${chosen.has(key(c,it))?'checked':''}><span>${esc(it.n)}<br><small>${esc(it.p||'Rate on request')}</small></span></label>`).join('')).join(''):'<p class="count">No artists match.</p>';
+ pick.innerHTML=p.length?p.map(({c,items})=>`<h4>${esc(c.name)}</h4>`+items.map(it=>`<div class="item"><label><input type="checkbox" data-k="${esc(key(c,it))}" ${chosen.has(key(c,it))?'checked':''}><span>${esc(it.n)}<br><small>${esc(it.p||'Rate on request')}</small></span></label>${acts(it)}</div>`).join('')).join(''):'<p class="count">No artists match.</p>';
  render()}
 function render(){const p=cats.map(c=>({c,items:c.items.filter(it=>chosen.has(key(c,it)))})).filter(x=>x.items.length);
  const n=p.reduce((a,x)=>a+x.items.length,0);count.textContent=n+' selected';
@@ -125,6 +201,7 @@ function render(){const p=cats.map(c=>({c,items:c.items.filter(it=>chosen.has(ke
  document.getElementById('pdf').disabled=!n;
  try{document.title=(title.value||'Artist report')+' · The Select'}catch(e){}}
 q.addEventListener('input',list);
+pick.addEventListener('click',e=>{const a=e.target.closest('a.wa');if(!a)return;a.href='https://wa.me/'+a.dataset.wa+'?text='+encodeURIComponent(msgFor(a.dataset.n))});
 document.getElementById('sel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chosen.delete(b.dataset.k);list()});
 catBox.addEventListener('change',list);budBox.addEventListener('change',list);title.addEventListener('input',render);
 pick.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;e.target.checked?chosen.add(k):chosen.delete(k);render()});
