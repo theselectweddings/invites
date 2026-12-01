@@ -46,6 +46,8 @@ input[type=text]{width:100%;max-width:520px;font:16px Jost,sans-serif;min-height
 .sel{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.sel:empty{display:none}
 .sel button{font:14px Jost,sans-serif;min-height:34px;padding:0 10px 0 12px;border-radius:17px;border:1px solid var(--gold);background:rgba(211,166,59,.15);color:var(--ink);cursor:pointer}
 .sel button span{color:var(--gold);margin-left:6px}
+.upd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.upd h1{margin:0}
 .btn{display:inline-flex;align-items:center;text-decoration:none}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.main:disabled{opacity:.45;cursor:not-allowed}
@@ -91,7 +93,8 @@ button:focus-visible,input:focus-visible{outline:2px solid #e7c57a;outline-offse
 </head>
 <body>
 <div class="panel">
-  <h1>Artist report</h1>
+  <div class="upd"><h1>Artist report</h1><a class="btn main" href="https://claude.ai/code/session_01TUqdhKvu6BksyzNkd8GaxW" target="_blank" rel="noopener">Update artists – chat with Claude ↗</a></div>
+  <p class="how" style="margin-top:0">To change a rate, add or remove an artist or change the recommendations, tap Update artists and type the change. The website updates within a few minutes.</p>
   <p class="hint">Tick the artists you want, from any group. Use the categories, budget and search only to find artists faster; your ticks stay when you switch. Check the preview below, then tap Create PDF.</p>
   <fieldset><legend>Title</legend><input type="text" id="title" value="Entertainment curated for your celebrations" aria-label="Report title"></fieldset>
   <fieldset><legend>Enquiry details for WhatsApp</legend>
