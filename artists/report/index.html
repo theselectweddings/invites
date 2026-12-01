@@ -27,8 +27,10 @@ legend{padding:0 6px;color:var(--gold);font-size:13px;letter-spacing:.12em;text-
 .chip input{accent-color:#d3a63b;width:18px;height:18px}
 .chip:has(input:checked){border-color:var(--gold);color:var(--ink)}
 input[type=text]{width:100%;max-width:520px;font:16px Jost,sans-serif;min-height:46px;padding:0 16px;border-radius:23px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.pick{max-height:320px;overflow:auto;border-top:1px solid var(--line);margin-top:10px;padding-top:8px;columns:280px;column-gap:24px}
-.pick h4{font:500 12px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:10px 0 4px;break-after:avoid}
+.pick{max-height:60vh;overflow-y:auto;overflow-x:hidden;border-top:1px solid var(--line);margin-top:10px;padding:8px 4px 4px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));column-gap:24px;align-content:start}
+.pick h4{grid-column:1/-1}
+.pick h4{font:500 12px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:12px 0 4px;padding-top:8px;border-top:1px solid var(--line)}
+.pick h4:first-child{border-top:0;padding-top:0;margin-top:4px}
 .pick label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;break-inside:avoid;font-size:15px;cursor:pointer}
 .pick input{accent-color:#d3a63b;width:18px;height:18px;margin-top:3px;flex:none}
 .pick small{color:var(--soft)}
