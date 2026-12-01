@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A curated selection of bands, DJs, anchors and live performers from The Select – Destination Weddings. Note the codes you like and send them to us on WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Select · Destination Weddings">
+<meta property="og:title" content="Artists for your celebrations · The Select">
+<meta property="og:description" content="Bands, DJs, anchors and live performers for your sangeet, cocktail and reception. Note the codes you like and send them to us on WhatsApp.">
+<meta property="og:url" content="https://invite.selectindia.co/artists/">
+<title>Artists · The Select</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, elegant, hospitable; a planner presenting a curated roster to a family
+   IDEA: an evening programme card handed to guests before the sangeet
+   PICTURE: a stage at dusk with strings of lights and a musician silhouette
+   COLOUR and TYPE: The Select sage, copper, blush and terracotta; Cormorant Garamond + Jost
+   LAYOUT: hero band, category chips, artist cards with codes, a WhatsApp bar that stays at hand */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf6f2,#191a14);--card:light-dark(#ffffff,#23251c);--ink:light-dark(#2b2a22,#f1e9e2);
+--soft:light-dark(#6c6a5c,#bdb6a8);--line:light-dark(#ecdfd6,#36382b);
+--sage:#8A9468;--copper:#B77333;--tan:#D39C6E;--blush:#F1DBD0;--terra:#CB6D51;
+--chip:light-dark(#f1dbd0,#3a3326)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+a{color:inherit}
+.hero{background:var(--sage);color:#fffaf5;padding:clamp(28px,5vw,64px) max(5vw,16px) 0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end}
+.brand{font-size:13px;letter-spacing:.02em;opacity:.9;margin:0 0 14px}
+h1{font:600 clamp(36px,6vw,58px)/1.02 'Cormorant Garamond',serif;margin:0 0 14px;text-wrap:balance}
+.lede{max-width:34em;margin:0 0 clamp(24px,4vw,48px);font-size:17px;opacity:.95}
+.hero svg{width:100%;height:auto;display:block}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:22px max(5vw,16px);background:var(--blush);color:#3d3326}
+.how div{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.how b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--copper);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px) 0}
+.search input{width:100%;max-width:520px;font:16px Jost,sans-serif;min-height:46px;padding:0 16px;border-radius:23px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.search input:focus-visible{outline:3px solid var(--tan);outline-offset:1px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 0 12px}
+.count{font:500 15px Jost,sans-serif;color:var(--soft);vertical-align:middle;margin-left:4px}
+.req{font-size:13px;font-weight:600;color:var(--terra);white-space:nowrap}
+.emptymsg{text-align:center;color:var(--soft);padding:24px 16px}
+.bar button{flex:none;font:500 15px Jost,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--copper);border-color:var(--copper);color:#fff}
+.bar button:focus-visible,.wa:focus-visible,.links a:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
+main{padding:8px max(5vw,16px) 40px;max-width:1240px;margin:0 auto}
+section h2{font:600 32px/1.1 'Cormorant Garamond',serif;margin:36px 0 4px;color:var(--copper)}
+section .sub{color:var(--soft);margin:0 0 16px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.code{font:600 15px Jost,sans-serif;background:var(--sage);color:#fff;border-radius:8px;padding:3px 10px;white-space:nowrap}
+.tier{color:var(--terra);font-weight:600;letter-spacing:.06em;white-space:nowrap}
+.card h3{font:600 25px/1.1 'Cormorant Garamond',serif;margin:0}
+.facts{list-style:none;margin:0;padding:0;color:var(--soft);font-size:15px}
+.facts li{padding:2px 0}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.links a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;background:var(--chip);text-decoration:none;font-weight:500;font-size:14px}
+.links .none{color:var(--soft);font-size:14px;align-self:center}
+.legend{margin-top:40px;padding:20px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px;color:var(--soft)}
+.legend strong{color:var(--ink)}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 24px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);display:flex;justify-content:center}
+.wa{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:28px;background:#1f8f4e;color:#fff;text-decoration:none;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.18);text-align:center}
+.wa small{display:block;font-weight:400;opacity:.9;font-size:13px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero svg{max-width:440px;margin:0 auto}.how{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.bulb{animation:tw 3s ease-in-out infinite}.bulb:nth-child(2n){animation-delay:1.2s}.bulb:nth-child(3n){animation-delay:.6s}@keyframes tw{50%{opacity:.45}}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div>
+    <p class="brand">The Select – Destination Weddings</p>
+    <h1>Artists for your celebrations</h1>
+    <p class="lede">A curated selection of bands, DJs, anchors and live performers we work with for sangeets, cocktails and receptions. Have a look, note the codes you like, and send them to us on WhatsApp.</p>
+  </div>
+  <svg viewBox="0 0 440 250" role="img" aria-label="A stage at dusk under strings of lights">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5ad86"/><stop offset="1" stop-color="#D39C6E"/></linearGradient>
+      <linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B77333"/><stop offset="1" stop-color="#8a5526"/></linearGradient>
+      <radialGradient id="glow" cx=".5" cy=".3" r=".6"><stop offset="0" stop-color="#fff3df" stop-opacity=".9"/><stop offset="1" stop-color="#fff3df" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path d="M20 250V70Q220 10 420 70V250Z" fill="url(#sky)"/>
+    <ellipse cx="220" cy="150" rx="170" ry="90" fill="url(#glow)"/>
+    <path d="M30 78Q125 128 220 92Q315 128 410 78" fill="none" stroke="#fffaf5" stroke-opacity=".7"/>
+    <g fill="#fff3df">
+      <circle class="bulb" cx="60" cy="93" r="4"/><circle class="bulb" cx="95" cy="106" r="4"/><circle class="bulb" cx="130" cy="112" r="4"/><circle class="bulb" cx="165" cy="108" r="4"/><circle class="bulb" cx="198" cy="97" r="4"/>
+      <circle class="bulb" cx="242" cy="97" r="4"/><circle class="bulb" cx="275" cy="108" r="4"/><circle class="bulb" cx="310" cy="112" r="4"/><circle class="bulb" cx="345" cy="106" r="4"/><circle class="bulb" cx="380" cy="93" r="4"/>
+    </g>
+    <rect x="70" y="196" width="300" height="54" rx="4" fill="url(#st)"/>
+    <rect x="70" y="196" width="300" height="6" fill="#F1DBD0" opacity=".6"/>
+    <g fill="#3d3326">
+      <circle cx="160" cy="139" r="10"/><path d="M146 196l4-44q10-6 20 0l4 44z"/><path d="M168 160l26 14-3 5-25-12z"/><rect x="186" y="168" width="18" height="10" rx="5" transform="rotate(20 195 173)"/>
+      <circle cx="270" cy="133" r="10"/><path d="M256 196l3-50q11-6 22 0l3 50z"/><rect x="284" y="150" width="4" height="46"/><circle cx="286" cy="150" r="6"/>
+      <rect x="210" y="170" width="34" height="26" rx="3"/><ellipse cx="227" cy="170" rx="17" ry="5" fill="#5a4a38"/>
+    </g>
+    <g fill="#CB6D51"><circle cx="100" cy="226" r="5"/><circle cx="340" cy="226" r="5"/></g>
+  </svg>
+</header>
+
+<div class="how">
+  <div><b>1</b><span>Browse the artists and open their Instagram to see them perform.</span></div>
+  <div><b>2</b><span>Note the codes you like, for example B03, L02, S01.</span></div>
+  <div><b>3</b><span>Send the codes to us on WhatsApp. We check dates and share exact quotes.</span></div>
+</div>
+
+<div class="tools" id="tools"><label class="search"><span class="sr">Search artists</span><input id="q" type="search" placeholder="Search by name or code, e.g. Sufi, Chandigarh, L05" autocomplete="off"></label>
+<nav class="bar" id="bar" aria-label="Artist categories"></nav></div>
+<main id="main"></main><p id="empty" class="emptymsg" hidden>No artists match your search. Try another name or clear the search.</p>
+
+<div class="legend" style="max-width:1240px;margin:0 auto 32px;width:calc(100% - 2*max(5vw,16px))">
+  <strong>About the fee levels.</strong> ₹ to ₹₹₹₹ show how each artist compares on fee, from most affordable to premium. Exact quotes depend on your dates and destination and are shared once we confirm availability. Artist travel, stay and sound set-up are planned and quoted separately. Artists marked "On request" and our Bollywood and celebrity artists are quoted individually, subject to their availability.
+</div>
+
+<footer>Curated by <a href="https://www.instagram.com/theselectevents">The Select – Destination Weddings</a> · selectindia.co</footer>
+
+<div class="dock">
+  <a class="wa" id="wa" href="#">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+    <span>Send us your favourites<small>Write the codes you liked on WhatsApp</small></span>
+  </a>
+</div>
+
+<script>
+{
+const WA='919888278120';
+const cats=[{"id": "dj-bands", "name": "DJ-based bands", "sub": "A DJ with live musicians and singers, for sangeet and after-party energy.", "items": [{"n": "Knight Rider", "t": "₹₹", "f": ["7 performers", "120–150 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/knightridertheband/"]], "c": "B01"}, {"n": "Bang Dudes", "t": "₹₹", "f": ["4 performers", "90–120 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/bangdudes.in"]], "c": "B02"}, {"n": "Blockbuster", "t": "₹₹", "f": ["6 performers", "120–150 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/blockbusterband_"]], "c": "B03"}, {"n": "Aqua Beats", "t": "₹₹₹", "f": ["10 performers", "120–150 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/aquabeatsband/"]], "c": "B04"}, {"n": "Filmee", "t": "₹₹₹", "f": ["8 performers", "120–150 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/thefilmee/"]], "c": "B05"}, {"n": "Classico Naina", "t": "₹₹₹", "f": ["12 performers", "120–150 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/classiconainalive"]], "c": "B06"}, {"n": "Filmeewood", "t": "₹₹₹", "f": ["8 musicians and 10 dancers", "120–150 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/thefilmee/"]], "c": "B07"}, {"n": "BollyJammers", "t": "₹₹₹", "f": ["12 performers", "90–120 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/bollyjammers/"]], "c": "B08"}]}, {"id": "djs", "name": "DJs", "sub": "DJs for mehndi, cocktail, sangeet and after-party evenings, including DJ and live percussion sets.", "items": [{"n": "DJ SYNA", "t": "₹", "f": [], "l": [["Instagram", "https://www.instagram.com/_synamusic/"]], "c": "D01"}, {"n": "DJ XLR (Herry)", "t": "₹", "f": [], "l": [["Instagram", "https://www.instagram.com/xlr_ixc/"]], "c": "D02"}, {"n": "DJ Himani Rajput", "t": "₹", "f": [], "l": [["Instagram", "https://www.instagram.com/djhimani/"]], "c": "D03"}, {"n": "DJ Kvtaa", "t": "₹", "f": [], "l": [["Instagram", "https://www.instagram.com/djkvtaaofficial/"]], "c": "D04"}, {"n": "DJ EMN", "t": "₹", "f": ["3 performers", "90–120 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/dj.emn"]], "c": "D05"}, {"n": "DJ Aaron", "t": "₹", "f": ["With live darbuka"], "l": [["Instagram", "https://www.instagram.com/deej.aaron/"]], "c": "D06"}, {"n": "DJ Neha Daz", "t": "₹", "f": [], "l": [["Instagram", "https://www.instagram.com/djnedz_5/"]], "c": "D07"}, {"n": "DJ Chetan Monga (CZETAN)", "t": "₹", "f": ["Based in Chandigarh"], "l": [["Instagram", "https://www.instagram.com/czetanm/"]], "c": "D08"}, {"n": "Taishul on Percussion", "t": "₹", "f": ["3 performers", "90–120 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/taishulthakur"]], "c": "D09"}, {"n": "DJ Nitish", "t": "₹₹", "f": ["2 performers", "150 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/djnitishgulyani"]], "c": "D10"}, {"n": "DJ Veronika Rajput", "t": "₹₹", "f": ["3 performers", "90–120 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/veronika.rajput/"]], "c": "D11"}, {"n": "DJ Hitesh", "t": "₹₹", "f": ["2 performers", "150 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/djhiteshworldwide"]], "c": "D12"}, {"n": "DJ Zaar", "t": "₹₹", "f": ["2 performers", "150 min set", "Based in Dubai"], "l": [["Instagram", "https://www.instagram.com/djzaarx"]], "c": "D13"}, {"n": "DJ Ashish Nagpal", "t": "₹₹", "f": ["2 performers", "150 min set", "Based in Chandigarh"], "l": [["Instagram", "https://www.instagram.com/djashishnagpal"]], "c": "D14"}, {"n": "DJ Groovdev", "t": "₹₹", "f": ["2 performers", "150 min set", "Based in Mumbai / Delhi"], "l": [["Instagram", "https://www.instagram.com/groovedevglobal"]], "c": "D15"}, {"n": "DJ Avneet", "t": "₹₹", "f": ["2 performers", "150 min set", "Based in Udaipur / Mumbai"], "l": [["Instagram", "https://www.instagram.com/avneet.music"]], "c": "D16"}, {"n": "Veronika × Taishul", "t": "₹₹", "f": ["4 performers", "120 min set", "Based in New Delhi"], "l": [["Veronika", "https://www.instagram.com/veronika.rajput/"], ["Taishul", "https://www.instagram.com/taishulthakur/"]], "c": "D17"}, {"n": "DJ Sukhbir", "t": "₹₹", "f": ["3 performers", "90–120 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/djsukhbir?igsh=NWpzem16bzdzNjNq"]], "c": "D18"}, {"n": "DJ Ishpreet Singh", "t": "₹₹", "f": ["2 performers", "150 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/dj_ishy_official"]], "c": "D19"}, {"n": "DJ Yogi", "t": "₹₹₹", "f": ["2 performers", "150 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/djyogiiofficial"]], "c": "D20"}, {"n": "DJ Arjun Rampal", "t": "₹₹₹₹", "f": ["4 performers", "90–120 min set", "Based in Mumbai"], "l": [["Instagram", "https://www.instagram.com/rampal72"]], "c": "D21"}, {"n": "DJ Khyber13", "t": "", "f": ["Based in Chandigarh"], "l": [["Instagram", "https://www.instagram.com/khyber13/"]], "c": "D22"}, {"n": "DJ Shanya Sandhu", "t": "", "f": [], "l": [["Instagram", "https://www.instagram.com/djshaanii/"]], "c": "D23"}]}, {"id": "international", "name": "International acts", "sub": "DJs, percussionists and bands flying in from Dubai and Europe.", "items": [{"n": "Walter Scalzone", "t": "₹₹", "f": ["2 performers", "90–120 min set", "Based in Dubai"], "l": [["Instagram", "https://www.instagram.com/walterscalzone"]], "c": "I01"}, {"n": "Lukas & Frank", "t": "₹₹₹₹", "f": ["4 performers", "90–120 min set", "Based in Berlin"], "l": [["Instagram", "https://www.instagram.com/lukasandfrank"]], "c": "I02"}, {"n": "Paris Select", "t": "₹₹₹₹", "f": ["16 performers", "90–120 min set", "Based in Europe"], "l": [["Instagram", "https://www.instagram.com/paris_select"]], "c": "I03"}]}, {"id": "live-bands", "name": "Live bands", "sub": "Singers and full bands, from intimate sets to a 20-piece ensemble.", "items": [{"n": "Anshika Sharma Live", "t": "₹", "f": ["6 performers", "90–120 min set", "Based in New Delhi"], "l": [["YouTube", "https://youtube.com/playlist?list=PLEz08wMm8r0R6jfETwl4Q7hOD50oOTUUH&si=N3XNnCYpVst-bKFz"]], "c": "L01"}, {"n": "Supriya Collective", "t": "₹", "f": ["6 performers", "90–120 min set", "Based in New Delhi"], "l": [["YouTube", "https://youtube.com/playlist?list=PLY_tQ91_uAYI&si=fN_L2Q6One6uOaUg"]], "c": "L02"}, {"n": "Kxsh Band", "t": "₹", "f": ["8 performers", "90–120 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/kxshmusic"]], "c": "L03"}, {"n": "Abhinav Narula Live", "t": "₹", "f": ["4 performers", "90–120 min set"], "l": [["Instagram", "https://www.instagram.com/abhinavonmic_"]], "c": "L04"}, {"n": "Aman Sarswat Live", "t": "₹", "f": ["6 / 8 / 10 piece", "90–120 min set"], "l": [["Instagram", "https://www.instagram.com/amansarswatlive"]], "c": "L05"}, {"n": "One Note", "t": "₹₹", "f": ["8 performers", "90–120 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/theonenoteofficial"]], "c": "L06"}, {"n": "Aneesha Live", "t": "₹", "f": ["5 / 6 piece", "90–120 min set", "Based in Delhi"], "l": [["YouTube", "https://www.youtube.com/playlist?list=PL5DFYqd6xpV1aDNTv2CPPP4IwMEETN7hc"]], "c": "L07"}, {"n": "Joy – The Band", "t": "₹₹", "f": ["8 performers", "90–120 min set", "Based in Chandigarh"], "l": [["Instagram", "https://www.instagram.com/joythebandindia"]], "c": "L08"}, {"n": "Niazi Nizami Brothers", "t": "₹₹", "f": ["8 performers", "90–120 min set", "Based in Chandigarh"], "l": [["YouTube", "https://youtu.be/C1a1nV_bkPY?si=p1rkSUSvS_lG_fzz"]], "c": "L09"}, {"n": "Yash Live", "t": "₹₹", "f": ["8 performers", "90–120 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/yashaggarwallive/"]], "c": "L10"}, {"n": "Nizami Brothers", "t": "₹₹₹", "f": ["10 performers", "90–120 min set", "Based in New Delhi"], "l": [["YouTube", "https://youtu.be/GNBclf4whlo?si=tvJaqB6c0s0j5X0w"]], "c": "L11"}, {"n": "Vibhor Parashar", "t": "₹₹₹", "f": ["9 performers", "90–120 min set", "Based in Mumbai & Delhi"], "l": [["Instagram", "https://www.instagram.com/vbhorparashar"]], "c": "L12"}, {"n": "Raghav Manav", "t": "₹₹₹", "f": ["6 performers", "90–120 min set", "Based in New Delhi"], "l": [["YouTube", "https://youtu.be/lwglrkGy8Fo?feature=shared"]], "c": "L13"}, {"n": "Sonamazing", "t": "₹₹₹", "f": ["11 performers", "90–120 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/sonamazinggg"]], "c": "L14"}, {"n": "Abhinav Nagpal Live", "t": "₹₹₹", "f": ["9 performers", "90–120 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/abhinavnagpallive/"]], "c": "L15"}, {"n": "Raghav Manav – Grand Set", "t": "₹₹₹", "f": ["12 performers", "90–120 min set", "Based in New Delhi"], "l": [["YouTube", "https://youtu.be/TP87Jye_l5Q?si=DSyF3el9OSEJJgPr"]], "c": "L16"}, {"n": "Dam Saaz (Dumsaaz)", "t": "₹₹₹", "f": ["10 performers", "90–120 min set", "Based in New Delhi"], "l": [["YouTube", "https://youtu.be/ZgeWe_D1EjU?si=mSAM7plaPutTv-po"]], "c": "L17"}, {"n": "BollyJammers Live", "t": "₹₹₹", "f": ["9 performers", "90–120 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/bollyjammers/"]], "c": "L18"}, {"n": "The Bollywood Tales (TBT Live)", "t": "₹₹₹₹", "f": ["14 performers", "90–120 min set", "Based in New Delhi"], "l": [["Watch", "https://bit.ly/3C28wZd"]], "c": "L19"}, {"n": "One Empire", "t": "₹₹₹₹", "f": ["10 performers", "90–120 min set", "Based in Mumbai"], "l": [["Instagram", "https://www.instagram.com/onempireband"]], "c": "L20"}, {"n": "Storyteller", "t": "₹₹₹₹", "f": ["15 performers", "90–120 min set", "Based in New Delhi"], "l": [["YouTube", "https://youtu.be/E3qgH0tlDe0"]], "c": "L21"}, {"n": "Ensemble (20 piece)", "t": "₹₹₹₹", "f": ["20 performers", "90–120 min set", "Based in New Delhi"], "l": [["YouTube", "https://youtu.be/qErSBp34qcY"]], "c": "L22"}]}, {"id": "sufi", "name": "Sufi bands", "sub": "Qawwali and Sufi evenings.", "items": [{"n": "Dastaan", "t": "₹₹", "f": ["12 performers", "90–120 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/dastaantheband/"]], "c": "S01"}, {"n": "Mehfil e Khas", "t": "₹₹₹", "f": ["12 performers", "90–120 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/mehfill_e_khas"]], "c": "S02"}, {"n": "Diwan E Khas", "t": "₹₹₹", "f": ["12 performers", "90–120 min set", "Based in New Delhi"], "l": [["YouTube", "https://www.youtube.com/watch?v=I4ce2H7w_0Y"]], "c": "S03"}, {"n": "The Frequency Project", "t": "₹₹₹", "f": ["12 performers", "90–120 min set", "Based in New Delhi"], "l": [["YouTube", "https://youtu.be/TxfHNcgWL4c?si=fg6y5_c2pv2fSf1y"]], "c": "S04"}, {"n": "Khusro", "t": "₹₹₹", "f": ["12 performers", "90–120 min set", "Based in New Delhi"], "l": [["YouTube", "https://youtu.be/3dBJFZIu6K4?si=EnLnh_vsc4oMbmHv"]], "c": "S05"}, {"n": "Amrit Wadali", "t": "₹₹₹", "f": ["12 performers", "90–120 min set", "Based in New Delhi"], "l": [["YouTube", "https://youtu.be/CmCJjuiuVXQ?si=jDGSeGFu2ZzofCDY"]], "c": "S06"}, {"n": "Roohdaari Qawwals", "t": "₹₹₹", "f": ["12 performers", "90–120 min set", "Based in Chandigarh"], "l": [["Instagram", "https://www.instagram.com/ruhdaariqawwals"]], "c": "S07"}, {"n": "Sozz Sufi", "t": "₹₹₹", "f": ["12 performers", "90–120 min set", "Based in New Delhi"], "l": [["YouTube", "https://www.youtube.com/watch?v=zbEHxVzBADs"]], "c": "S08"}, {"n": "Ashwani Basoya", "t": "₹₹₹", "f": ["12 performers", "90–120 min set", "Based in New Delhi"], "l": [["YouTube", "https://www.youtube.com/watch?v=lIDmaD9lKdA"]], "c": "S09"}]}, {"id": "devotional", "name": "Devotional", "sub": "For a path, puja or a family evening with a spiritual touch.", "items": [{"n": "Krishiv – Bhajan Clubbing Band", "t": "₹₹", "f": ["8 performers", "90–120 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/krishiv_band/"]], "c": "V01"}, {"n": "Keshavam – Devotional Rock Band", "t": "₹₹₹", "f": ["11 performers", "90–120 min set", "Based in New Delhi"], "l": [["Instagram", "https://instagram.com/keshavamband"]], "c": "V02"}]}, {"id": "anchors", "name": "Anchors", "sub": "Anchors and MCs to host your sangeet, games and ceremonies.", "items": [{"n": "Shikha Sharma", "t": "₹", "f": ["Full event", "Based in Chandigarh"], "l": [["Instagram", "https://www.instagram.com/anchorshikhasharma"]], "c": "A01"}, {"n": "Kiran Dhiman", "t": "₹", "f": ["Full event", "Based in Chandigarh"], "l": [["Instagram", "https://www.instagram.com/anchorkirandhiman"]], "c": "A02"}, {"n": "Manveen Kaur", "t": "₹", "f": ["Full event", "Based in Chandigarh"], "l": [["Instagram", "https://www.instagram.com/anchor_manveenkaur"]], "c": "A03"}, {"n": "Jasnoor Dhawan", "t": "₹", "f": ["Full event", "Based in Chandigarh"], "l": [["Instagram", "https://www.instagram.com/anchorjasnoordhawan"]], "c": "A04"}, {"n": "Anya Singh", "t": "₹", "f": ["Full event", "Based in Chandigarh"], "l": [["YouTube", "https://youtu.be/D2k7ZS7DOhk"]], "c": "A05"}, {"n": "Payal Gupta", "t": "₹", "f": ["Full event", "Based in Chandigarh"], "l": [["Instagram", "https://www.instagram.com/anchorpayalgupta"]], "c": "A06"}, {"n": "MC Gurjeet", "t": "₹", "f": ["2 performers", "Based in Chandigarh"], "l": [["Instagram", "https://www.instagram.com/shandaarsardar"]], "c": "A07"}, {"n": "MC Sid", "t": "₹₹", "f": ["2 performers", "90–120 min set", "Based in New Delhi"], "l": [["Instagram", "https://www.instagram.com/mcsidofficial"]], "c": "A08"}]}, {"id": "bollywood", "name": "Bollywood and celebrity artists", "sub": "Playback singers and star performers. Availability and fees on request.", "items": [{"n": "Harshdeep Kaur", "t": "₹₹₹₹", "f": [], "l": [["Instagram", "https://www.instagram.com/harshdeepkaurmusic/"]], "c": "BW01"}, {"n": "Javed Ali", "t": "₹₹₹₹", "f": [], "l": [["Instagram", "https://www.instagram.com/javedali4u/"]], "c": "BW02"}, {"n": "Kanika Kapoor", "t": "₹₹₹₹", "f": [], "l": [["Instagram", "https://www.instagram.com/kanik4kapoor/"]], "c": "BW03"}, {"n": "Sachet-Parampara", "t": "₹₹₹₹", "f": [], "l": [["Instagram", "https://www.instagram.com/sachetparamparaofficial/"]], "c": "BW04"}, {"n": "Manj Musik", "t": "₹₹₹₹", "f": ["12 performers"], "l": [["Instagram", "https://www.instagram.com/manjmusik/"]], "c": "BW05"}, {"n": "Meet Bros", "t": "₹₹₹₹", "f": ["10 performers"], "l": [["Instagram", "https://www.instagram.com/meetbrosofficial/"]], "c": "BW06"}, {"n": "Sukriti-Prakriti", "t": "₹₹₹₹", "f": ["10 performers"], "l": [["Instagram", "https://www.instagram.com/thisissupra/"]], "c": "BW07"}, {"n": "Akriti Kakkar", "t": "₹₹₹₹", "f": ["10 performers"], "l": [["Instagram", "https://www.instagram.com/akritikakar/"]], "c": "BW08"}, {"n": "Gajendra Verma", "t": "₹₹₹₹", "f": ["12 performers"], "l": [["Instagram", "https://www.instagram.com/ivermagajendra/"]], "c": "BW09"}, {"n": "Twin Strings", "t": "₹₹₹₹", "f": ["15 performers"], "l": [["YouTube", "https://youtu.be/iz8rNiy5kLQ?si=rhVH_jzmZHbLY-fD"]], "c": "BW10"}, {"n": "Arijit Singh", "t": "₹₹₹₹", "f": ["12 performers"], "l": [["Instagram", "https://www.instagram.com/arijitsingh"]], "c": "BW11"}, {"n": "Yo Yo Honey Singh", "t": "₹₹₹₹", "f": ["14 performers"], "l": [["Instagram", "https://www.instagram.com/yoyohoneysingh"]], "c": "BW12"}]}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const main=document.getElementById('main'),bar=document.getElementById('bar'),q=document.getElementById('q'),empty=document.getElementById('empty');
+const card=it=>`<article class="card" data-s="${esc((it.n+' '+it.c+' '+it.f.join(' ')).toLowerCase())}"><div class="top"><span class="code">${esc(it.c)}</span>${it.t?`<span class="tier" aria-label="Fee level ${it.t.length} of 4">${it.t}</span>`:'<span class="req">On request</span>'}</div>
+ <h3>${esc(it.n)}</h3>${it.f.length?`<ul class="facts">${it.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ <div class="links">${it.l.length?it.l.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join(''):'<span class="none">Performance videos on request</span>'}</div></article>`;
+main.innerHTML=cats.map(c=>`<section id="${c.id}" data-cat="${c.id}"><h2>${esc(c.name)} <span class="count">${c.items.length}</span></h2><p class="sub">${esc(c.sub)}</p><div class="grid">${c.items.map(card).join('')}</div></section>`).join('');
+const all=[{id:'all',name:'All artists'},...cats];
+bar.innerHTML=all.map(c=>`<button type="button" data-f="${c.id}" aria-pressed="${c.id==='all'}">${esc(c.name)}</button>`).join('');
+let cur='all';
+const apply=()=>{const term=q.value.trim().toLowerCase();let shown=0;
+ for(const s of main.querySelectorAll('section')){let n=0;
+  for(const a of s.querySelectorAll('.card')){const ok=!term||a.dataset.s.includes(term);a.hidden=!ok;if(ok)n++}
+  s.hidden=!(cur==='all'||s.dataset.cat===cur)||n===0;if(!s.hidden)shown+=n}
+ empty.hidden=shown>0;
+ for(const b of bar.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.f===cur)};
+bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;apply();document.getElementById('tools').scrollIntoView({behavior:'smooth',block:'start'})});
+q.addEventListener('input',apply);
+const start=location.hash.slice(1);if(cats.some(c=>c.id===start))cur=start;apply();
+const msg='Hello The Select, we loved these artists for our celebrations: ';
+document.getElementById('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+}
+</script>
+</body>
+</html>
