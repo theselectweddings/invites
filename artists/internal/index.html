@@ -46,6 +46,8 @@ input[type=text]{width:100%;max-width:520px;font:16px Jost,sans-serif;min-height
 .sel{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.sel:empty{display:none}
 .sel button{font:14px Jost,sans-serif;min-height:34px;padding:0 10px 0 12px;border-radius:17px;border:1px solid var(--gold);background:rgba(211,166,59,.15);color:var(--ink);cursor:pointer}
 .sel button span{color:var(--gold);margin-left:6px}
+.btn{display:inline-flex;align-items:center;text-decoration:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.main:disabled{opacity:.45;cursor:not-allowed}
 .btn.main{background:var(--gold);border-color:var(--gold);color:#241e0b;font-size:16px;padding:0 24px;min-height:50px}
 .count{color:var(--soft);font-size:15px}
@@ -104,7 +106,8 @@ button:focus-visible,input:focus-visible{outline:2px solid #e7c57a;outline-offse
     <div class="sel" id="sel"></div>
     <div class="pick" id="pick"></div>
   </fieldset>
-  <div class="tools"><button type="button" class="btn main" id="pdf">Create PDF</button></div>
+  <div class="tools"><button type="button" class="btn main" id="pdf">Create PDF</button><button type="button" class="btn" id="glcopy">Copy guest link</button><a class="btn" id="glopen" target="_blank" rel="noopener" href="../">Open guest link</a></div>
+  <fieldset><legend>Guest link with your recommendations</legend><input type="text" id="gl" readonly aria-label="Guest link with recommendations" style="max-width:100%;width:100%"><p class="how" style="margin-top:8px">The artists you tick appear at the top of the guest page under "Our recommendations", with all other artists below. Send this link to the family instead of the plain artists link. Nothing is saved on the website, so each link carries its own recommendations.</p></fieldset>
   <p class="how">On iPhone: tap Create PDF, then the Share button and Save to Files or WhatsApp. On a Mac or PC: choose "Save as PDF" as the printer. Instagram and YouTube links stay clickable in the PDF.</p>
 </div>
 <p class="previewlabel">Preview</p>
@@ -206,6 +209,8 @@ function render(){const p=cats.map(c=>({c,items:c.items.filter(it=>chosen.has(ke
  (n?p.map(({c,items})=>`<section>${single?'':`<h3>${esc(c.name)} <span>${items.length}</span></h3>`}<p class="sub">${esc(c.sub)}</p><table><thead><tr><th>Artist</th><th>Rate per event</th><th>Watch</th></tr></thead><tbody>${items.map(it=>`<tr><td class="nm"><b>${esc(it.n)}</b><div class="muted">${esc(it.f.join(' · '))}</div><div class="mlinks" style="display:none">${links(it)}</div></td><td class="pr">${esc(it.p||'Rate on request')}</td><td class="lk">${links(it)}</td></tr>`).join('')}</tbody></table></section>`).join(''):'<p class="sub" style="margin:24px 0;font-size:11pt">Tick artists above to build the report.</p>')+
  `<div class="notes"><b>About the rates.</b> Rates are per performance in Indian rupees unless shown in US dollars, and exclude GST. Artist travel, stay, local transfers, sound and tech set-up and hospitality are additional, unless the rate says travel included. Bollywood and celebrity artist rates are approximate. Every rate is confirmed once we check the artist's availability for your dates, and dates are held only once the booking amount is received.</div><p class="foot">The Select – Destination Weddings · selectindia.co · @theselectevents</p>`;
  document.getElementById('pdf').disabled=!n;
+ const codes=p.flatMap(({items})=>items.map(it=>it.c)).filter(Boolean);const gurl='https://invite.selectindia.co/artists/'+(codes.length?'?r='+codes.join('.'):'');
+ document.getElementById('gl').value=codes.length?gurl:'Tick artists above to make a guest link';document.getElementById('glopen').href=gurl;document.getElementById('glcopy').disabled=!codes.length;
  try{document.title=(title.value||'Artist report')+' · The Select'}catch(e){}}
 q.addEventListener('input',list);
 pick.addEventListener('click',e=>{const a=e.target.closest('a.wa');if(!a)return;a.href='https://wa.me/'+a.dataset.wa+'?text='+encodeURIComponent(msgFor(a.dataset.n))});
@@ -215,6 +220,7 @@ pick.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;e.tar
 document.getElementById('all').addEventListener('click',()=>{pick.querySelectorAll('input[data-k]').forEach(i=>{i.checked=true;chosen.add(i.dataset.k)});render()});
 document.getElementById('none').addEventListener('click',()=>{pick.querySelectorAll('input[data-k]').forEach(i=>{i.checked=false});chosen.clear();render()});
 document.getElementById('pdf').addEventListener('click',()=>window.print());
+document.getElementById('glcopy').addEventListener('click',async e=>{const g=document.getElementById('gl'),b=e.currentTarget;try{await navigator.clipboard.writeText(g.value)}catch(x){g.select();try{document.execCommand('copy')}catch(y){}}b.textContent='Link copied';setTimeout(()=>b.textContent='Copy guest link',1800)});
 list();
 }
 </script>
