@@ -27,7 +27,7 @@ legend{padding:0 6px;color:var(--gold);font-size:13px;letter-spacing:.12em;text-
 .chip input{accent-color:#d3a63b;width:18px;height:18px}
 .chip:has(input:checked){border-color:var(--gold);color:var(--ink)}
 input[type=text]{width:100%;max-width:520px;font:16px Jost,sans-serif;min-height:46px;padding:0 16px;border-radius:23px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.pick{max-height:60vh;overflow-y:auto;overflow-x:hidden;border-top:1px solid var(--line);margin-top:10px;padding:8px 4px 4px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));column-gap:24px;align-content:start}
+.pick{border-top:1px solid var(--line);margin-top:10px;padding:8px 4px 4px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));column-gap:24px;align-content:start}
 .pick h4{grid-column:1/-1}
 .pick h4{font:500 12px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:12px 0 4px;padding-top:8px;border-top:1px solid var(--line)}
 .pick h4:first-child{border-top:0;padding-top:0;margin-top:4px}
@@ -36,6 +36,9 @@ input[type=text]{width:100%;max-width:520px;font:16px Jost,sans-serif;min-height
 .pick small{color:var(--soft)}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
 .btn{font:500 15px Jost,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.sel{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.sel:empty{display:none}
+.sel button{font:14px Jost,sans-serif;min-height:34px;padding:0 10px 0 12px;border-radius:17px;border:1px solid var(--gold);background:rgba(211,166,59,.15);color:var(--ink);cursor:pointer}
+.sel button span{color:var(--gold);margin-left:6px}
 .btn.main:disabled{opacity:.45;cursor:not-allowed}
 .btn.main{background:var(--gold);border-color:var(--gold);color:#241e0b;font-size:16px;padding:0 24px;min-height:50px}
 .count{color:var(--soft);font-size:15px}
@@ -86,6 +89,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #e7c57a;outline-offse
   <fieldset><legend>Budget per event</legend><div class="row" id="bud"></div></fieldset>
   <fieldset><legend>Artists</legend>
     <div class="tools"><input type="text" id="q" placeholder="Search artist or city" aria-label="Search artists" style="max-width:300px"><button type="button" class="btn" id="all">Tick all shown</button><button type="button" class="btn" id="none">Clear all ticks</button><span class="count" id="count"></span></div>
+    <div class="sel" id="sel"></div>
     <div class="pick" id="pick"></div>
   </fieldset>
   <div class="tools"><button type="button" class="btn main" id="pdf">Create PDF</button></div>
@@ -112,6 +116,7 @@ function list(){const p=pool();
  render()}
 function render(){const p=cats.map(c=>({c,items:c.items.filter(it=>chosen.has(key(c,it)))})).filter(x=>x.items.length);
  const n=p.reduce((a,x)=>a+x.items.length,0);count.textContent=n+' selected';
+ document.getElementById('sel').innerHTML=p.map(({c,items})=>items.map(it=>`<button type="button" data-k="${esc(key(c,it))}" title="Remove">${esc(it.n)}<span aria-hidden="true">×</span></button>`).join('')).join('');
  const single=p.length===1;
  const links=it=>it.l.length?it.l.map(([l,u])=>`<a href="${esc(u)}">${esc(l)} ↗</a>`).join(' '):'<span class="muted">Videos on request</span>';
  paper.innerHTML=`<div class="hero"><div class="t"><p class="eb">The Select – Entertainment</p><h2 class="title">${esc(title.value||'Entertainment curated for your celebrations')}</h2><div class="rl"></div></div><img src="../banner-stage.jpg" alt=""></div>`+
@@ -120,6 +125,7 @@ function render(){const p=cats.map(c=>({c,items:c.items.filter(it=>chosen.has(ke
  document.getElementById('pdf').disabled=!n;
  try{document.title=(title.value||'Artist report')+' · The Select'}catch(e){}}
 q.addEventListener('input',list);
+document.getElementById('sel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chosen.delete(b.dataset.k);list()});
 catBox.addEventListener('change',list);budBox.addEventListener('change',list);title.addEventListener('input',render);
 pick.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;e.target.checked?chosen.add(k):chosen.delete(k);render()});
 document.getElementById('all').addEventListener('click',()=>{pick.querySelectorAll('input[data-k]').forEach(i=>{i.checked=true;chosen.add(i.dataset.k)});render()});
