@@ -28,11 +28,13 @@ legend{padding:0 6px;color:var(--gold);font-size:13px;letter-spacing:.12em;text-
 .chip:has(input:checked){border-color:var(--gold);color:var(--ink)}
 input[type=text]{width:100%;max-width:520px;font:16px Jost,sans-serif;min-height:46px;padding:0 16px;border-radius:23px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .pick{max-height:320px;overflow:auto;border-top:1px solid var(--line);margin-top:10px;padding-top:8px;columns:280px;column-gap:24px}
+.pick h4{font:500 12px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:10px 0 4px;break-after:avoid}
 .pick label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;break-inside:avoid;font-size:15px;cursor:pointer}
 .pick input{accent-color:#d3a63b;width:18px;height:18px;margin-top:3px;flex:none}
 .pick small{color:var(--soft)}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
 .btn{font:500 15px Jost,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.btn.main:disabled{opacity:.45;cursor:not-allowed}
 .btn.main{background:var(--gold);border-color:var(--gold);color:#241e0b;font-size:16px;padding:0 24px;min-height:50px}
 .count{color:var(--soft);font-size:15px}
 button:focus-visible,input:focus-visible{outline:2px solid #e7c57a;outline-offset:2px}
@@ -76,12 +78,12 @@ button:focus-visible,input:focus-visible{outline:2px solid #e7c57a;outline-offse
 <body>
 <div class="panel">
   <h1>Artist report</h1>
-  <p class="hint">Choose what to include, check the preview below, then tap Create PDF.</p>
+  <p class="hint">Tick the artists you want, from any group. Use the categories, budget and search only to find artists faster; your ticks stay when you switch. Check the preview below, then tap Create PDF.</p>
   <fieldset><legend>Title</legend><input type="text" id="title" value="Entertainment curated for your celebrations" aria-label="Report title"></fieldset>
-  <fieldset><legend>Categories</legend><div class="row" id="cats"></div></fieldset>
+  <fieldset><legend>Show categories</legend><div class="row" id="cats"></div></fieldset>
   <fieldset><legend>Budget per event</legend><div class="row" id="bud"></div></fieldset>
   <fieldset><legend>Artists</legend>
-    <div class="tools"><button type="button" class="btn" id="all">Select all</button><button type="button" class="btn" id="none">Clear all</button><span class="count" id="count"></span></div>
+    <div class="tools"><input type="text" id="q" placeholder="Search artist or city" aria-label="Search artists" style="max-width:300px"><button type="button" class="btn" id="all">Tick all shown</button><button type="button" class="btn" id="none">Clear all ticks</button><span class="count" id="count"></span></div>
     <div class="pick" id="pick"></div>
   </fieldset>
   <div class="tools"><button type="button" class="btn main" id="pdf">Create PDF</button></div>
@@ -98,24 +100,28 @@ const catBox=document.getElementById('cats'),budBox=document.getElementById('bud
 catBox.innerHTML=cats.map(c=>`<label class="chip"><input type="checkbox" value="${c.id}">${esc(c.name)}</label>`).join('');
 budBox.innerHTML=budgets.map(([id,l],i)=>`<label class="chip"><input type="radio" name="b" value="${id}" ${i?'':'checked'}>${l}</label>`).join('');
 const chosen=new Set();
+const q=document.getElementById('q');
 const inBudget=(v,b)=>{if(b==='all')return true;if(v==null)return false;const r=budgets.find(x=>x[0]===b);return v>r[2]&&v<=r[3]};
-const pool=()=>{const on=[...catBox.querySelectorAll('input:checked')].map(i=>i.value);const b=budBox.querySelector('input:checked').value;
- return cats.filter(c=>!on.length||on.includes(c.id)).map(c=>({c,items:c.items.filter(it=>inBudget(it.v,b))})).filter(x=>x.items.length)};
 const key=(c,it)=>c.id+'|'+it.n;
-function list(){const p=pool();chosen.clear();p.forEach(({c,items})=>items.forEach(it=>chosen.add(key(c,it))));
- pick.innerHTML=p.map(({c,items})=>items.map(it=>`<label><input type="checkbox" data-k="${esc(key(c,it))}" checked><span>${esc(it.n)}<br><small>${esc(c.name)} · ${esc(it.p||'Rate on request')}</small></span></label>`).join('')).join('');render()}
-function render(){const p=pool().map(({c,items})=>({c,items:items.filter(it=>chosen.has(key(c,it)))})).filter(x=>x.items.length);
+const pool=()=>{const on=[...catBox.querySelectorAll('input:checked')].map(i=>i.value);const b=budBox.querySelector('input:checked').value;const t=q.value.trim().toLowerCase();
+ return cats.filter(c=>!on.length||on.includes(c.id)).map(c=>({c,items:c.items.filter(it=>inBudget(it.v,b)&&(!t||(it.n+' '+it.f.join(' ')).toLowerCase().includes(t)))})).filter(x=>x.items.length)};
+function list(){const p=pool();
+ pick.innerHTML=p.length?p.map(({c,items})=>`<h4>${esc(c.name)}</h4>`+items.map(it=>`<label><input type="checkbox" data-k="${esc(key(c,it))}" ${chosen.has(key(c,it))?'checked':''}><span>${esc(it.n)}<br><small>${esc(it.p||'Rate on request')}</small></span></label>`).join('')).join(''):'<p class="count">No artists match.</p>';
+ render()}
+function render(){const p=cats.map(c=>({c,items:c.items.filter(it=>chosen.has(key(c,it)))})).filter(x=>x.items.length);
  const n=p.reduce((a,x)=>a+x.items.length,0);count.textContent=n+' selected';
  const single=p.length===1;
  const links=it=>it.l.length?it.l.map(([l,u])=>`<a href="${esc(u)}">${esc(l)} ↗</a>`).join(' '):'<span class="muted">Videos on request</span>';
  paper.innerHTML=`<div class="hero"><div class="t"><p class="eb">The Select – Entertainment</p><h2 class="title">${esc(title.value||'Entertainment curated for your celebrations')}</h2><div class="rl"></div></div><img src="../banner-stage.jpg" alt=""></div>`+
- (n?p.map(({c,items})=>`<section>${single?'':`<h3>${esc(c.name)} <span>${items.length}</span></h3>`}<p class="sub">${esc(c.sub)}</p><table><thead><tr><th>Artist</th><th>Rate per event</th><th>Watch</th></tr></thead><tbody>${items.map(it=>`<tr><td class="nm"><b>${esc(it.n)}</b><div class="muted">${esc(it.f.join(' · '))}</div><div class="mlinks" style="display:none">${links(it)}</div></td><td class="pr">${esc(it.p||'Rate on request')}</td><td class="lk">${links(it)}</td></tr>`).join('')}</tbody></table></section>`).join(''):'<p class="sub">No artists selected.</p>')+
+ (n?p.map(({c,items})=>`<section>${single?'':`<h3>${esc(c.name)} <span>${items.length}</span></h3>`}<p class="sub">${esc(c.sub)}</p><table><thead><tr><th>Artist</th><th>Rate per event</th><th>Watch</th></tr></thead><tbody>${items.map(it=>`<tr><td class="nm"><b>${esc(it.n)}</b><div class="muted">${esc(it.f.join(' · '))}</div><div class="mlinks" style="display:none">${links(it)}</div></td><td class="pr">${esc(it.p||'Rate on request')}</td><td class="lk">${links(it)}</td></tr>`).join('')}</tbody></table></section>`).join(''):'<p class="sub" style="margin:24px 0;font-size:11pt">Tick artists above to build the report.</p>')+
  `<div class="notes"><b>About the rates.</b> Rates are per performance in Indian rupees unless shown in US dollars, and exclude GST. Artist travel, stay, local transfers, sound and tech set-up and hospitality are additional, unless the rate says travel included. Bollywood and celebrity artist rates are approximate. Every rate is confirmed once we check the artist's availability for your dates, and dates are held only once the booking amount is received.</div><p class="foot">The Select – Destination Weddings · selectindia.co · @theselectevents</p>`;
+ document.getElementById('pdf').disabled=!n;
  try{document.title=(title.value||'Artist report')+' · The Select'}catch(e){}}
+q.addEventListener('input',list);
 catBox.addEventListener('change',list);budBox.addEventListener('change',list);title.addEventListener('input',render);
 pick.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;e.target.checked?chosen.add(k):chosen.delete(k);render()});
-document.getElementById('all').addEventListener('click',()=>{pick.querySelectorAll('input').forEach(i=>{i.checked=true;chosen.add(i.dataset.k)});render()});
-document.getElementById('none').addEventListener('click',()=>{pick.querySelectorAll('input').forEach(i=>{i.checked=false});chosen.clear();render()});
+document.getElementById('all').addEventListener('click',()=>{pick.querySelectorAll('input[data-k]').forEach(i=>{i.checked=true;chosen.add(i.dataset.k)});render()});
+document.getElementById('none').addEventListener('click',()=>{pick.querySelectorAll('input[data-k]').forEach(i=>{i.checked=false});chosen.clear();render()});
 document.getElementById('pdf').addEventListener('click',()=>window.print());
 list();
 }
