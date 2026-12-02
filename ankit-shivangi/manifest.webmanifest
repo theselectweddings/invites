@@ -1,13 +1,13 @@
 {
- "name": "Ankit & Shiwangi · Wedding",
+ "name": "Ankit & Shivangi · Wedding",
  "short_name": "A & S Wedding",
- "id": "/ankit-shiwangi/",
+ "id": "/ankit-shivangi/",
  "start_url": "./?source=homescreen",
  "scope": "./",
  "display": "standalone",
  "background_color": "#F3E5CF",
  "theme_color": "#F3E5CF",
- "description": "Wedding invitation of Ankit & Shiwangi",
+ "description": "Wedding invitation of Ankit & Shivangi",
  "icons": [
   {
    "src": "images/icon-192.png",

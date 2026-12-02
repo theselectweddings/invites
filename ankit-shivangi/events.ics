@@ -3,18 +3,18 @@ VERSION:2.0
 PRODID:-//The Select//Wedding Invite//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Ankit & Shiwangi · Wedding
+X-WR-CALNAME:Ankit & Shivangi · Wedding
 BEGIN:VEVENT
-UID:ankit-shiwangi-1@invite.selectindia.co
-DTSTAMP:20261202T092713Z
+UID:ankit-shivangi-1@invite.selectindia.co
+DTSTAMP:20261202T100127Z
 DTSTART:20270228T063000Z
 DTEND:20270228T100000Z
-SUMMARY:Mehndi & Bhaat Lunch · Ankit & Shiwangi
+SUMMARY:Mehndi & Bhaat Lunch · Ankit & Shivangi
 LOCATION:ITC Grand Bharat\, Gurugram\, Haryana
-DESCRIPTION:Mehndi & Bhaat Lunch · Ankit & Shiwangi's wedding\nDirections
+DESCRIPTION:Mehndi & Bhaat Lunch · Ankit & Shivangi's wedding\nDirections
  : https://www.google.com/maps/search/?api=1&query=ITC+Grand+Bharat+Gurugr
- am\nInvitation: https://invite.selectindia.co/ankit-shiwangi/
-URL:https://invite.selectindia.co/ankit-shiwangi/
+ am\nInvitation: https://invite.selectindia.co/ankit-shivangi/
+URL:https://invite.selectindia.co/ankit-shivangi/
 BEGIN:VALARM
 TRIGGER:-PT2H
 ACTION:DISPLAY
@@ -22,16 +22,16 @@ DESCRIPTION:Mehndi & Bhaat Lunch starts in 2 hours
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ankit-shiwangi-2@invite.selectindia.co
-DTSTAMP:20261202T092713Z
+UID:ankit-shivangi-2@invite.selectindia.co
+DTSTAMP:20261202T100127Z
 DTSTART:20270228T133000Z
 DTEND:20270228T193000Z
-SUMMARY:Engagement & Sangeet · Ankit & Shiwangi
+SUMMARY:Engagement & Sangeet · Ankit & Shivangi
 LOCATION:ITC Grand Bharat\, Gurugram\, Haryana
-DESCRIPTION:Engagement & Sangeet · Ankit & Shiwangi's wedding\nDirections
+DESCRIPTION:Engagement & Sangeet · Ankit & Shivangi's wedding\nDirections
  : https://www.google.com/maps/search/?api=1&query=ITC+Grand+Bharat+Gurugr
- am\nInvitation: https://invite.selectindia.co/ankit-shiwangi/
-URL:https://invite.selectindia.co/ankit-shiwangi/
+ am\nInvitation: https://invite.selectindia.co/ankit-shivangi/
+URL:https://invite.selectindia.co/ankit-shivangi/
 BEGIN:VALARM
 TRIGGER:-PT2H
 ACTION:DISPLAY
@@ -39,16 +39,16 @@ DESCRIPTION:Engagement & Sangeet starts in 2 hours
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ankit-shiwangi-3@invite.selectindia.co
-DTSTAMP:20261202T092713Z
+UID:ankit-shivangi-3@invite.selectindia.co
+DTSTAMP:20261202T100127Z
 DTSTART:20270301T053000Z
 DTEND:20270301T091500Z
-SUMMARY:Haldi Brunch · Ankit & Shiwangi
+SUMMARY:Haldi Brunch · Ankit & Shivangi
 LOCATION:ITC Grand Bharat\, Gurugram\, Haryana
-DESCRIPTION:Haldi Brunch · Ankit & Shiwangi's wedding\nDirections: https:
+DESCRIPTION:Haldi Brunch · Ankit & Shivangi's wedding\nDirections: https:
  //www.google.com/maps/search/?api=1&query=ITC+Grand+Bharat+Gurugram\nInvi
- tation: https://invite.selectindia.co/ankit-shiwangi/
-URL:https://invite.selectindia.co/ankit-shiwangi/
+ tation: https://invite.selectindia.co/ankit-shivangi/
+URL:https://invite.selectindia.co/ankit-shivangi/
 BEGIN:VALARM
 TRIGGER:-PT2H
 ACTION:DISPLAY
@@ -56,16 +56,16 @@ DESCRIPTION:Haldi Brunch starts in 2 hours
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ankit-shiwangi-4@invite.selectindia.co
-DTSTAMP:20261202T092713Z
+UID:ankit-shivangi-4@invite.selectindia.co
+DTSTAMP:20261202T100127Z
 DTSTART:20270301T133000Z
 DTEND:20270301T193000Z
-SUMMARY:Wedding Ceremony · Ankit & Shiwangi
+SUMMARY:Wedding Ceremony · Ankit & Shivangi
 LOCATION:ITC Grand Bharat\, Gurugram\, Haryana
-DESCRIPTION:Wedding Ceremony · Ankit & Shiwangi's wedding\nDirections: ht
+DESCRIPTION:Wedding Ceremony · Ankit & Shivangi's wedding\nDirections: ht
  tps://www.google.com/maps/search/?api=1&query=ITC+Grand+Bharat+Gurugram\n
- Invitation: https://invite.selectindia.co/ankit-shiwangi/
-URL:https://invite.selectindia.co/ankit-shiwangi/
+ Invitation: https://invite.selectindia.co/ankit-shivangi/
+URL:https://invite.selectindia.co/ankit-shivangi/
 BEGIN:VALARM
 TRIGGER:-PT2H
 ACTION:DISPLAY
