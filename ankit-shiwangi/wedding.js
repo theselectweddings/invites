@@ -70,7 +70,6 @@ window.WEDDING = {
   days: [
     {
       date: "28th February, 2027",
-      scene: { ratio: "2/1", width: "340px", layers: [{ src: "images/magnolia.webp", at: "left:6%;bottom:0;width:40%", anim: "bloom" }, { parts: [{ src: "images/bird-ruby-body.webp" }, { src: "images/bird-ruby-wing1.webp", anim: "flap", origin: "50% 44%", swing: 70 }], at: "right:6%;top:6%;width:46%", anim: "hover" }] },
       events: [
         { name: "Mehndi & Bhaat Lunch", time: "12 PM onwards", venue: "", dress: "", note: "", moments: [], start: "2027-02-28T12:00:00+05:30", end: "2027-02-28T15:30:00+05:30" },
         { name: "Engagement & Sangeet", time: "7 PM onwards", venue: "", dress: "", note: "", moments: [], start: "2027-02-28T19:00:00+05:30", end: "2027-03-01T01:00:00+05:30" }
@@ -78,7 +77,6 @@ window.WEDDING = {
     },
     {
       date: "1st March, 2027",
-      scene: { ratio: "2/1", width: "340px", layers: [{ src: "images/branch.webp", at: "left:0;top:6%;width:78%", anim: "swing" }, { parts: [{ src: "images/bird-coral-body.webp" }, { src: "images/bird-coral-wing1.webp", anim: "flap", origin: "48% 40%", swing: -70 }], at: "right:4%;bottom:0;width:40%", anim: "hover", delay: 0.4 }] },
       events: [
         { name: "Haldi Brunch", time: "11 AM onwards", venue: "", dress: "", note: "", moments: [], start: "2027-03-01T11:00:00+05:30", end: "2027-03-01T14:45:00+05:30" },
         { name: "Wedding Ceremony", time: "7 PM onwards", venue: "", dress: "", note: "", moments: [], start: "2027-03-01T19:00:00+05:30", end: "2027-03-02T01:00:00+05:30" }
