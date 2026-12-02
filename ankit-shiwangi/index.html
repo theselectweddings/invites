@@ -4,12 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Wedding invitation</title>
-<meta name="description" content="You are invited to our wedding.">
+<title>Ankit &amp; Shiwangi · Wedding Invitation</title>
+<meta name="description" content="February 28 &amp; March 1, 2027 · ITC Grand Bharat · Gurugram. Everything for the celebrations in one place: events, venues &amp; directions, dress codes and RSVP.">
+<link rel="preload" as="image" href="images/seal.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap">
-<link rel="stylesheet" href="style.css?v=20261202144706">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Pinyon+Script&family=Noto+Serif+Gurmukhi:wght@500&family=Caveat:wght@500&display=swap">
+<link rel="stylesheet" href="style.css?v=20261202145108">
+<!--og-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Select · Destination Weddings">
+<meta property="og:title" content="Ankit &amp; Shiwangi · Wedding Invitation">
+<meta property="og:description" content="February 28 &amp; March 1, 2027 · ITC Grand Bharat · Gurugram. Everything for the celebrations in one place: events, venues &amp; directions, dress codes and RSVP.">
+<meta property="og:url" content="https://invite.selectindia.co/ankit-shiwangi/">
+<meta property="og:image" content="https://invite.selectindia.co/ankit-shiwangi/images/og.jpg">
+<meta property="og:image:secure_url" content="https://invite.selectindia.co/ankit-shiwangi/images/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ankit &amp; Shiwangi wedding invitation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ankit &amp; Shiwangi · Wedding Invitation">
+<meta name="twitter:description" content="February 28 &amp; March 1, 2027 · ITC Grand Bharat · Gurugram. Everything for the celebrations in one place: events, venues &amp; directions, dress codes and RSVP.">
+<meta name="twitter:image" content="https://invite.selectindia.co/ankit-shiwangi/images/og.jpg">
+<!--/og-->
+<!--app-->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+<meta name="theme-color" content="#F3E5CF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="A & S Wedding">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<!--/app-->
 </head>
 <body class="locked">
 
@@ -54,6 +82,7 @@
     <img class="fl fl--tl" data-floral="tl" alt="">
     <img class="fl fl--tr" data-floral="tr" alt="">
     <nav class="nav" id="nav" aria-label="Sections"></nav>
+    <img class="hero__logo" id="heroLogo" alt="" hidden>
 
     <p class="blessing" data-k="blessing"></p>
     <p class="caps">Together with their families</p>
@@ -107,6 +136,11 @@
     <div class="ward" id="wardList"></div>
   </section>
 
+  <section class="sec pack" id="packing" hidden>
+    <p class="pack__q">Not sure what to bring?</p>
+    <a class="pack__link" href="#" download>Download the packing list <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a>
+  </section>
+
   <section class="sec" id="venue">
     <h2 class="head"><span>Venue</span></h2>
     <p class="venue__name" data-k="venue.name"></p>
@@ -142,6 +176,7 @@
     <img class="fl fl--br" data-floral="br" alt="">
     <div class="orn"><span></span><svg aria-hidden="true"><use href="#orn"/></svg><span></span></div>
     <p class="foot__names"><span data-k="couple.first"></span> &amp; <span data-k="couple.second"></span></p>
+    <p class="foot__pack" id="footPack" hidden><span class="pack__q">Not sure what to bring?</span> <a class="pack__link" href="#" download>Download the packing list <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a></p>
     <p class="caps caps--soft foot__by">Planned with love by <a href="https://www.instagram.com/theselectevents/" target="_blank" rel="noopener">The Select</a></p>
   </footer>
 </main>
@@ -167,9 +202,11 @@
 </aside>
 
 <audio id="music" loop preload="none"></audio>
-<script src="wedding.js?v=20261202144706"></script>
-<script src="flourish.js?v=20261202144706"></script>
-<script src="themes.js?v=20261202144706"></script>
-<script src="app.js?v=20261202144706"></script>
+<script src="wedding.js?v=20261202145108"></script>
+<script src="flourish.js?v=20261202145108"></script>
+<script src="themes.js?v=20261202145108"></script>
+<script src="app.js?v=20261202145108"></script>
+<script src="weather.js?v=20261202145108"></script>
+<script src="extras.js?v=20261202145108"></script>
 </body>
 </html>
