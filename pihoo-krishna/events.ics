@@ -1,0 +1,75 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//The Select//Wedding Invite//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Pihoo & Krishna · Wedding
+BEGIN:VEVENT
+UID:pihoo-krishna-1@invite.selectindia.co
+DTSTAMP:20261204T114446Z
+DTSTART:20270220T053000Z
+DTEND:20270220T120000Z
+SUMMARY:Welcome Lunch & Haldi · Pihoo & Krishna
+LOCATION:Fortune Select Forest Hill\, Kasauli\, Himachal Pradesh
+DESCRIPTION:Welcome Lunch & Haldi · Pihoo & Krishna's wedding\nDirections
+ : https://www.google.com/maps/search/?api=1&query=Fortune+Select+Forest+H
+ ill+Kasauli\nInvitation: https://invite.selectindia.co/pihoo-krishna/
+URL:https://invite.selectindia.co/pihoo-krishna/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Welcome Lunch & Haldi starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pihoo-krishna-2@invite.selectindia.co
+DTSTAMP:20261204T114446Z
+DTSTART:20270220T133000Z
+DTEND:20270220T193000Z
+SUMMARY:Engagement & Sangeet · Pihoo & Krishna
+LOCATION:Fortune Select Forest Hill\, Kasauli\, Himachal Pradesh
+DESCRIPTION:Engagement & Sangeet · Pihoo & Krishna's wedding\nDirections:
+  https://www.google.com/maps/search/?api=1&query=Fortune+Select+Forest+Hi
+ ll+Kasauli\nInvitation: https://invite.selectindia.co/pihoo-krishna/
+URL:https://invite.selectindia.co/pihoo-krishna/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Engagement & Sangeet starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pihoo-krishna-3@invite.selectindia.co
+DTSTAMP:20261204T114446Z
+DTSTART:20270221T063000Z
+DTEND:20270221T130000Z
+SUMMARY:Wedding · Pihoo & Krishna
+LOCATION:Fortune Select Forest Hill\, Kasauli\, Himachal Pradesh
+DESCRIPTION:Wedding · Pihoo & Krishna's wedding\nDirections: https://www.
+ google.com/maps/search/?api=1&query=Fortune+Select+Forest+Hill+Kasauli\nI
+ nvitation: https://invite.selectindia.co/pihoo-krishna/
+URL:https://invite.selectindia.co/pihoo-krishna/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Wedding starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pihoo-krishna-4@invite.selectindia.co
+DTSTAMP:20261204T114446Z
+DTSTART:20270221T143000Z
+DTEND:20270221T193000Z
+SUMMARY:Reception · Pihoo & Krishna
+LOCATION:Fortune Select Forest Hill\, Kasauli\, Himachal Pradesh
+DESCRIPTION:Reception · Pihoo & Krishna's wedding\nDirections: https://ww
+ w.google.com/maps/search/?api=1&query=Fortune+Select+Forest+Hill+Kasauli\
+ nInvitation: https://invite.selectindia.co/pihoo-krishna/
+URL:https://invite.selectindia.co/pihoo-krishna/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Reception starts in 2 hours
+END:VALARM
+END:VEVENT
+END:VCALENDAR
