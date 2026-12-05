@@ -43,7 +43,7 @@ def page_event(e):
     while ImageDraw.Draw(Image.new('L',(1,1))).textlength(e['name'], font=SCR(sz)) > 820: sz -= 4
     L.append((text_layer(e['name'], SCR(sz), GOLD), y)); y += int(sz * 1.3)
     L.append((text_layer(e['time'].upper(), COR(46), INK, 6), y)); y += 80
-    for tm, what in e.get('moments', [])[:5]:
+    for tm, what in (e.get('moments', [])[:5] if CFG.get('showMoments') else []):   # standard: start time only
         L.append((text_layer(tm + '  ·  ' + what, SER(42), INK, 1), y)); y += 50
     return L
 def page_end():
