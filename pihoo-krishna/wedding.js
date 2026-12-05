@@ -78,7 +78,7 @@ window.WEDDING = {
     {
       date: "21st February, 2027",
       events: [
-        { name: "Wedding", time: "12 Noon onwards", venue: "", dress: "", note: "", moments: [["12:00 PM", "Sehra Bandi"], ["1:00 PM", "Baraat"], ["1:40 PM", "Milni"], ["2:05 PM", "Varmala & lunch"], ["4:30 PM", "Pheras at Pine-o-Rama"]], start: "2027-02-21T12:00:00+05:30", end: "2027-02-21T18:30:00+05:30" },
+        { name: "Wedding", time: "12 Noon onwards", venue: "", dress: "", note: "", art: "images/event-wedding-mandap.webp", moments: [["12:00 PM", "Sehra Bandi"], ["1:00 PM", "Baraat"], ["1:40 PM", "Milni"], ["2:05 PM", "Varmala & lunch"], ["4:30 PM", "Pheras at Pine-o-Rama"]], start: "2027-02-21T12:00:00+05:30", end: "2027-02-21T18:30:00+05:30" },
         { name: "Reception", time: "8 PM onwards", venue: "", dress: "", note: "", moments: [], start: "2027-02-21T20:00:00+05:30", end: "2027-02-22T01:00:00+05:30" }
       ]
     }
