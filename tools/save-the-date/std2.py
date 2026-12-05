@@ -118,6 +118,7 @@ def add_music():
     out = os.path.join(ROOT, CFG['slug'], CFG.get('out', 'save-the-date.mp4'))
     st = str(CFG.get('music_start', 0))
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/std_video.mp4']
+    CFG.setdefault('music', os.path.join(HERE, 'music.mp3'))
     if CFG.get('music'):
         cmd += ['-ss', st, '-t', '13', '-i', CFG['music'], '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
                 '-af', 'afade=t=out:st=11.2:d=1.8,loudnorm=I=-15:TP=-1.5', '-c:a', 'aac', '-b:a', '192k']

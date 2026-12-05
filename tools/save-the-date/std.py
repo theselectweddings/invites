@@ -21,7 +21,9 @@ def font(name, size, wght=None):
 def ease(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
 def eout(x): x = min(1, max(0, x)); return 1 - (1 - x) ** 3
 def prog(t, a, b): return ease((t - a) / (b - a))
-def load(n): return Image.open(I + n).convert('RGBA')
+ART = os.path.join(HERE, 'art') + '/'
+def load(n):   # the couple's own image if it exists, otherwise the standard artwork
+    return Image.open(I + n if os.path.exists(I + n) else ART + n).convert('RGBA')
 
 # ---------- static background: paper + paisley ----------
 rng = np.random.default_rng(3)
