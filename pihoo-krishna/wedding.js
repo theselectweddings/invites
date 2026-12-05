@@ -92,14 +92,12 @@ window.WEDDING = {
      image: "images/wardrobe-glam.webp" | "images/wardrobe-festive.webp" | "images/wardrobe-classic.webp" = the standard wardrobe pictures (evening / Haldi & Mehndi / wedding); palette: [] = no colour dots, picture and words only.
      Every other event shows its palette as colour swatches.                                                   */
   wardrobe: [
-    { event: "Welcome Lunch & Haldi", when: "20th February", theme: "Sunshine & colour", note: "Bright florals in marigold, fuchsia and leaf green. Light, festive and easy to dance in.",
+    { event: "Haldi & Mehndi", when: "", theme: "Sunshine & colour", note: "Bright florals in marigold, fuchsia and leaf green. Light, festive and easy to dance in.",
       palette: [], image: "images/wardrobe-festive.webp" },
-    { event: "Engagement & Sangeet", when: "20th February", theme: "Evening glamour", note: "Sequins, velvet and a touch of sparkle. Think midnight blue, wine and gold, with sharp tuxedos and velvet bandhgalas.",
+    { event: "Engagement & Sangeet", when: "", theme: "Evening glamour", note: "Sequins, velvet and a touch of sparkle. Think midnight blue, wine and gold, with sharp tuxedos and velvet bandhgalas.",
       palette: [], image: "images/wardrobe-glam.webp" },
-    { event: "Wedding", when: "21st February", theme: "Timeless tradition", note: "Rich embroidery in soft pastels, ivory and regal red. Classic Indian elegance for the vows.",
-      palette: [], image: "images/wardrobe-classic.webp" },
-    { event: "Reception", when: "21st February", theme: "Glitz & glam", note: "Black tie with an Indian twist: embellished gowns, bold jewels and polished shoes for a night to remember.",
-      palette: [], image: "images/wardrobe-glam.webp" }
+    { event: "Wedding", when: "", theme: "Timeless tradition", note: "Rich embroidery in soft pastels, ivory and regal red. Classic Indian elegance for the vows.",
+      palette: [], image: "images/wardrobe-classic.webp" }
   ],
 
   /* ---------- Venue ----------

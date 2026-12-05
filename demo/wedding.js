@@ -89,13 +89,11 @@ window.WEDDING = {
      feature: true = the illustrated models wear this event's palette (colour 1 lehenga, 2 gown, 3 sherwani, 4 blazer & turban).
      Every other event shows its palette as colour swatches.                                                   */
   wardrobe: [
-    { event: "Mehndi Lunch", when: "14th February", theme: "Sunshine & colour", note: "Bright florals in marigold, fuchsia and leaf green. Light, festive and easy to dance in.",
+    { event: "Haldi & Mehndi", when: "", theme: "Sunshine & colour", note: "Bright florals in marigold, fuchsia and leaf green. Light, festive and easy to dance in.",
       palette: [], image: "images/wardrobe-festive.webp" },
-    { event: "Engagement & Sangeet", when: "14th February", theme: "Evening glamour", note: "Sequins, velvet and a touch of sparkle. Think midnight blue, wine and gold, with sharp tuxedos and velvet bandhgalas.",
+    { event: "Engagement & Sangeet", when: "", theme: "Evening glamour", note: "Sequins, velvet and a touch of sparkle. Think midnight blue, wine and gold, with sharp tuxedos and velvet bandhgalas.",
       palette: [], image: "images/wardrobe-glam.webp" },
-    { event: "Haldi Brunch", when: "15th February", theme: "Bright & joyful", note: "Playful prints and happy colours, finished with fresh flowers and light jewellery.",
-      palette: [], image: "images/wardrobe-festive.webp" },
-    { event: "Wedding Ceremony", when: "15th February", theme: "Timeless tradition", note: "Rich embroidery in soft pastels, ivory and regal red. Classic Indian elegance for the vows.",
+    { event: "Wedding", when: "", theme: "Timeless tradition", note: "Rich embroidery in soft pastels, ivory and regal red. Classic Indian elegance for the vows.",
       palette: [], image: "images/wardrobe-classic.webp" }
   ],
 

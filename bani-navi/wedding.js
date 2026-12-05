@@ -97,14 +97,12 @@ window.WEDDING = {
      image: "images/wardrobe-glam.webp" | "images/wardrobe-festive.webp" | "images/wardrobe-classic.webp" = the standard wardrobe pictures (evening / Haldi & Mehndi / wedding); palette: [] = no colour dots, picture and words only.
      Every other event shows its palette as colour swatches.                                                   */
   wardrobe: [
-    { event: "Sangeet & Jaggo", when: "16th February", theme: "Festive Indian or Indo-western", note: "Sequins, velvet and a touch of sparkle. Think midnight blue, wine and gold, with sharp tuxedos and velvet bandhgalas.",
+    { event: "Haldi & Mehndi", when: "", theme: "Sunshine & colour", note: "Bright florals in marigold, fuchsia and leaf green. Light, festive and easy to dance in.",
+      palette: [], image: "images/wardrobe-festive.webp" },
+    { event: "Engagement & Sangeet", when: "", theme: "Evening glamour", note: "Sequins, velvet and a touch of sparkle. Think midnight blue, wine and gold, with sharp tuxedos and velvet bandhgalas.",
       palette: [], image: "images/wardrobe-glam.webp" },
-    { event: "Anand Karaj", when: "17th February", theme: "Traditional Indian", note: "Rich embroidery in soft pastels, ivory and regal red. Classic Indian elegance for the vows.",
-      palette: [], image: "images/wardrobe-classic.webp" },
-    { event: "Sufi Night", when: "17th February", theme: "Indian or Western semi-formal", note: "Black tie with an Indian twist: embellished gowns, bold jewels and polished shoes for a night to remember.",
-      palette: [], image: "images/wardrobe-glam.webp" },
-    { event: "Reception", when: "18th February", theme: "Indian or Western black tie", note: "Rich jewel tones and soft shimmer for an evening of music, dinner and dancing.",
-      palette: [], image: "images/wardrobe-glam.webp" }
+    { event: "Wedding", when: "", theme: "Timeless tradition", note: "Rich embroidery in soft pastels, ivory and regal red. Classic Indian elegance for the vows.",
+      palette: [], image: "images/wardrobe-classic.webp" }
   ],
 
   /* ---------- Venue ----------
