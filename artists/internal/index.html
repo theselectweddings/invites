@@ -124,66 +124,205 @@ const catBox=document.getElementById('cats'),budBox=document.getElementById('bud
 catBox.innerHTML=cats.map(c=>`<label class="chip"><input type="checkbox" value="${c.id}">${esc(c.name)}</label>`).join('');
 budBox.innerHTML=budgets.map(([id,l],i)=>`<label class="chip"><input type="radio" name="b" value="${id}" ${i?'':'checked'}>${l}</label>`).join('');
 const CONTACTS={
- "Bang Dudes": {"wa": "918410866000"},
- "DJ D-Trax": {"wa": "919311161306"},
- "DJ Himani Rajput": {"wa": "918288878633"},
- "DJ Chetan Kapoor": {"wa": "919818565885"},
- "Taishul on Percussion": {"wa": "919643818482"},
- "DJ Hitesh": {"wa": "919818288882"},
- "DJ Ishpreet Singh": {"wa": "918826635815"},
- "DJ Yogi": {"wa": "919667664219", "email": "Bookingdjyogii@gmail.com"},
- "Ajay Gill Live": {"wa": "917719690014"},
- "Haqiqat Live (Baljeet Kaushal)": {"wa": "916280047563"},
- "Roohan Live": {"wa": "918699553537"},
- "Abhinav Narula Live": {"wa": "919599294005", "note": "Managed by @the_artist_arena_"},
- "Street Jammers": {"wa": "919646646900", "email": "vijayjammers@gmail.com"},
- "Saajz": {"wa": "918054030000"},
- "Ishika Live": {"wa": "919999535211", "note": "Managed by @yourseventfully"},
- "Sahil Syndicate": {"wa": "919999565611"},
- "Abhinav Nagpal Live": {"wa": "919999918482", "note": "Same number as Alive Experiences' Keshavam listing"},
- "Keshavam – Devotional Rock Band": {"wa": "919999918482", "note": "Alive Experiences (agency)"},
- "Mehfil e Khas": {"wa": "919990518482", "note": "Alive Experiences (agency)"},
- "Roohdaari Qawwals": {"wa": "919878895134"},
- "MC Sid": {"wa": "919890532996", "email": "info@mcsid.in"},
- "Wedding Choreography by Nishtha": {"wa": "919717037819"},
- "The Shaadi Step": {"wa": "919779856744"},
- "KS Productions Weddings": {"wa": "919560303561"},
- "Rinku Paswan (anchor and choreographer)": {"wa": "919914660680"},
- "Anusha Wedding Choreography": {"wa": "917838076322"},
- "Baaraat Dance Choreography": {"wa": "918003278780"},
- "Prabh Gill": {"wa": "919872930388", "note": "With @eypcreations"},
- "Yuvraj Hans": {"wa": "918283089911", "note": "Management number (@eypcreations)"},
- "Sukriti-Prakriti": {"wa": "917039777270", "email": "sukritiprakritikakar@gmail.com"},
- "Manj Musik": {"wa": "919820907229", "email": "Bookings@manjmusik.com"},
- "Malkit Singh": {"wa": "447831261375", "email": "Malkitsingh001@gmail.com", "note": "London head office"},
- "DJ SYNA": {"email": "djsyna.music@gmail.com"},
- "DJ XLR (Herry)": {"email": "xlrherry@gmail.com"},
- "DJ EMN": {"email": "djemnofficial@yahoo.com", "note": "Booking via @kalta.akshay"},
- "DJ Kai": {"email": "kaimusic.queries@gmail.com", "note": "Bookings via @kanavmiglani_ / @khandelwalkshitiz"},
- "DJ Chetan Monga (CZETAN)": {"email": "amber@talent-agency.in"},
- "DJ Shanya Sandhu": {"email": "djshaaniii28@gmail.com"},
- "Lukas & Frank": {"email": "booking@lukasandfrank.com"},
- "One Empire": {"email": "onempireband@thehellogroup.in"},
- "DJ Gags": {"note": "Booking via @mohit.tewari.90"},
- "DJ Rabab (house and techno)": {"note": "Bookings via @kanavmiglani_ / @khandelwalkshitiz"},
- "DJ Nitish": {"note": "Managed by @shivamrgandhi"},
- "DJ Groovdev": {"note": "Managed by @velvetguitarevents"},
- "DJ Avneet": {"note": "Bookings via @bmtagency.in"},
- "Pro Bros (Progressive Brothers)": {"note": "Bookings via @bmtagency.in"},
- "DJ Khyber13": {"note": "Bookings via @experience.ent (number in bio incomplete)"},
- "Kamya": {"note": "Managed by @nexa_digital_"},
- "Aman Sarswat Live": {"note": "Managed by @allaboutentertainment.in"},
- "Knight Rider": {"note": "Managed by Alive Experiences"},
- "Blockbuster": {"note": "Managed by Alive Experiences"},
- "Aqua Beats": {"note": "Managed by Alive Experiences"},
- "Filmee": {"note": "Managed by Alive Experiences"},
- "Filmeewood": {"note": "Managed by Alive Experiences"},
- "BollyJammers": {"note": "Managed by Alive Experiences"},
- "BollyJammers Live": {"note": "Managed by Alive Experiences"},
- "Dastaan": {"note": "Managed by Alive Experiences"},
- "Vibhor Parashar": {"note": "Managed by Alive Experiences"},
- "One Note": {"note": "Managed by Alive Experiences"},
- "Sonamazing": {"note": "Alive Experiences project"}
+"Bang Dudes": {
+"wa": "918410866000"
+},
+"DJ D-Trax": {
+"wa": "919311161306"
+},
+"DJ Himani Rajput": {
+"wa": "918288878633"
+},
+"DJ Chetan Kapoor": {
+"wa": "919818565885"
+},
+"Taishul on Percussion": {
+"wa": "919643818482"
+},
+"DJ Hitesh": {
+"wa": "919818288882"
+},
+"DJ Ishpreet Singh": {
+"wa": "918826635815"
+},
+"DJ Yogi": {
+"wa": "919667664219",
+"email": "Bookingdjyogii@gmail.com"
+},
+"Ajay Gill Live": {
+"wa": "917719690014"
+},
+"Haqiqat Live (Baljeet Kaushal)": {
+"wa": "916280047563"
+},
+"Roohan Live": {
+"wa": "918699553537"
+},
+"Abhinav Narula Live": {
+"wa": "919599294005",
+"note": "Managed by @the_artist_arena_"
+},
+"Street Jammers": {
+"wa": "919646646900",
+"email": "vijayjammers@gmail.com"
+},
+"Saajz": {
+"wa": "918054030000"
+},
+"Ishika Live": {
+"wa": "919999535211",
+"note": "Managed by @yourseventfully"
+},
+"Sahil Syndicate": {
+"wa": "919999565611"
+},
+"Abhinav Nagpal Live": {
+"wa": "919999918482",
+"note": "Same number as Alive Experiences' Keshavam listing"
+},
+"Keshavam – Devotional Rock Band": {
+"wa": "919999918482",
+"note": "Alive Experiences (agency)"
+},
+"Mehfil e Khas": {
+"wa": "919990518482",
+"note": "Alive Experiences (agency)"
+},
+"Roohdaari Qawwals": {
+"wa": "919878895134"
+},
+"MC Sid": {
+"wa": "919890532996",
+"email": "info@mcsid.in"
+},
+"Wedding Choreography by Nishtha": {
+"wa": "919717037819"
+},
+"The Shaadi Step": {
+"wa": "919779856744"
+},
+"KS Productions Weddings": {
+"wa": "919560303561"
+},
+"Rinku Paswan (anchor and choreographer)": {
+"wa": "919914660680"
+},
+"Anusha Wedding Choreography": {
+"wa": "917838076322"
+},
+"Baaraat Dance Choreography": {
+"wa": "918003278780"
+},
+"Prabh Gill": {
+"wa": "919872930388",
+"note": "With @eypcreations"
+},
+"Yuvraj Hans": {
+"wa": "918283089911",
+"note": "Management number (@eypcreations)"
+},
+"Sukriti-Prakriti": {
+"wa": "917039777270",
+"email": "sukritiprakritikakar@gmail.com"
+},
+"Manj Musik": {
+"wa": "919820907229",
+"email": "Bookings@manjmusik.com"
+},
+"Malkit Singh": {
+"wa": "447831261375",
+"email": "Malkitsingh001@gmail.com",
+"note": "London head office"
+},
+"DJ SYNA": {
+"email": "djsyna.music@gmail.com"
+},
+"DJ XLR (Herry)": {
+"email": "xlrherry@gmail.com"
+},
+"DJ EMN": {
+"email": "djemnofficial@yahoo.com",
+"note": "Booking via @kalta.akshay"
+},
+"DJ Kai": {
+"email": "kaimusic.queries@gmail.com",
+"note": "Bookings via @kanavmiglani_ / @khandelwalkshitiz"
+},
+"DJ Chetan Monga (CZETAN)": {
+"email": "amber@talent-agency.in"
+},
+"DJ Shanya Sandhu": {
+"email": "djshaaniii28@gmail.com"
+},
+"Lukas & Frank": {
+"email": "booking@lukasandfrank.com"
+},
+"One Empire": {
+"email": "onempireband@thehellogroup.in"
+},
+"DJ Gags": {
+"note": "Booking via @mohit.tewari.90"
+},
+"DJ Rabab (house and techno)": {
+"note": "Bookings via @kanavmiglani_ / @khandelwalkshitiz"
+},
+"DJ Nitish": {
+"note": "Managed by @shivamrgandhi"
+},
+"DJ Groovdev": {
+"note": "Managed by @velvetguitarevents"
+},
+"DJ Avneet": {
+"note": "Bookings via @bmtagency.in"
+},
+"Pro Bros (Progressive Brothers)": {
+"note": "Bookings via @bmtagency.in"
+},
+"DJ Khyber13": {
+"note": "Bookings via @experience.ent (number in bio incomplete)"
+},
+"Kamya": {
+"note": "Managed by @nexa_digital_"
+},
+"Aman Sarswat Live": {
+"note": "Managed by @allaboutentertainment.in"
+},
+"Knight Rider": {
+"note": "Managed by Alive Experiences"
+},
+"Blockbuster": {
+"note": "Managed by Alive Experiences"
+},
+"Aqua Beats": {
+"note": "Managed by Alive Experiences"
+},
+"Filmee": {
+"note": "Managed by Alive Experiences"
+},
+"Filmeewood": {
+"note": "Managed by Alive Experiences"
+},
+"BollyJammers": {
+"note": "Managed by Alive Experiences"
+},
+"BollyJammers Live": {
+"note": "Managed by Alive Experiences"
+},
+"Dastaan": {
+"note": "Managed by Alive Experiences"
+},
+"Vibhor Parashar": {
+"note": "Managed by Alive Experiences"
+},
+"One Note": {
+"note": "Managed by Alive Experiences"
+},
+"Sonamazing": {
+"note": "Alive Experiences project"
+},
+"MC Gurjeet": {
+"wa": "918054551884"
+}
 };
 const SOURCES={"BollyJammers": ["Alive Experiences"], "Aqua Beats": ["Alive Experiences"], "Filmee": ["Alive Experiences"], "Filmeewood": ["Alive Experiences"], "Blockbuster": ["Alive Experiences"], "Knight Rider": ["Alive Experiences"], "DJ Veronika Rajput": ["Alive Experiences"], "Taishul on Percussion": ["Alive Experiences"], "Veronika × Taishul": ["Alive Experiences"], "Sonamazing": ["Alive Experiences"], "Abhinav Nagpal Live": ["Alive Experiences"], "Vibhor Parashar": ["Alive Experiences"], "Yash Live": ["Alive Experiences"], "One Note": ["Alive Experiences"], "Kxsh Band": ["Alive Experiences"], "Mehfil e Khas": ["Alive Experiences"], "Dastaan": ["Alive Experiences"], "Keshavam – Devotional Rock Band": ["Alive Experiences"], "Krishiv – Bhajan Clubbing Band": ["Alive Experiences"], "BollyJammers Live": ["Alive Experiences"], "Manveen Kaur": ["Mohit Ohri", "Piyush Nagpal"], "Jasnoor Dhawan": ["Mohit Ohri"], "Shikha Sharma": ["Mohit Ohri"], "Kiran Dhiman": ["Mohit Ohri"], "Payal Gupta": ["Mohit Ohri"], "Kritika": ["Mohit Ohri", "Piyush Nagpal"], "DJ SYNA": ["Mohit Ohri"], "DJ XLR (Herry)": ["Mohit Ohri"], "DJ Himani Rajput": ["Mohit Ohri"], "DJ Aaron": ["Mohit Ohri"], "DJ Shanya Sandhu": ["Mohit Ohri"], "DJ Kvtaa": ["Mohit Ohri"], "DJ Neha Daz": ["Mohit Ohri"], "Satyug": ["Mohit Ohri"], "Ajay Gill Live": ["Mohit Ohri"], "Roohan Live": ["Mohit Ohri"], "Haqiqat Live (Baljeet Kaushal)": ["Mohit Ohri"], "Symphony Dreamz Live": ["Mohit Ohri"], "Saajz": ["Mohit Ohri"], "Sahil Syndicate": ["Mohit Ohri"], "Street Jammers": ["Mohit Ohri"], "Yuvraj Hans": ["Mohit Ohri"], "Prabh Gill": ["Mohit Ohri"], "DJ EMN": ["Priyanka (DJ Akshay)"], "DJ Chetan Monga (CZETAN)": ["Priyanka (DJ Akshay)"], "DJ Khyber13": ["Priyanka (DJ Akshay)"], "Anya Singh": ["Priyanka (DJ Akshay)", "Piyush Nagpal"], "Hargun Kaur": ["Piyush Nagpal"], "Himani Kapoor": ["Piyush Nagpal"], "Manleen Rekhi (Baithak set)": ["Piyush Nagpal"], "Patiala Mehfil": ["Piyush Nagpal"], "Harman Kaur Live": ["Piyush Nagpal"], "Ishika Live": ["Piyush Nagpal"], "Malkit Singh": ["Piyush Nagpal"], "Devrag": ["Piyush Nagpal"], "Harmony Heaven Band": ["Piyush Nagpal"], "MS Collective with Choir": ["Piyush Nagpal"], "Sujeet Flute Symphony with Choir": ["Piyush Nagpal"], "Nandan Borker Collective": ["Piyush Nagpal"], "The Bollywood Tales – Choir Experience": ["Piyush Nagpal"], "Tamasha": ["Piyush Nagpal"], "Jashnn": ["Piyush Nagpal"], "Tathastu": ["Piyush Nagpal"], "DJ Bali Beats": ["Piyush Nagpal"], "DJ Shann": ["Piyush Nagpal"], "Pro Bros (Progressive Brothers)": ["Piyush Nagpal"], "DJ Krish": ["Piyush Nagpal"], "DJ Ganesh": ["Piyush Nagpal"], "DJ Groovdev": ["Piyush Nagpal"], "DJ Sukhbir": ["Piyush Nagpal"], "Classico Naina": ["Piyush Nagpal"], "DJ Hitesh": ["Piyush Nagpal"], "DJ Avneet": ["Piyush Nagpal"], "DJ Ishpreet Singh": ["Piyush Nagpal"], "The Bollywood Tales (TBT Live)": ["Piyush Nagpal"], "Snehi Live": ["Piyush Nagpal"], "Kwaljeet Live": ["Piyush Nagpal"], "Sheena Chawla": ["Piyush Nagpal"], "Monika": ["Piyush Nagpal"], "Sagarika": ["Piyush Nagpal"], "Manya": ["Piyush Nagpal"], "Yana": ["Piyush Nagpal"], "Silk Soul": ["Piyush Nagpal"], "DJ D-Trax": ["Piyush Nagpal"], "DJ Rabab (house and techno)": ["Piyush Nagpal"], "DJ Tandavic": ["Piyush Nagpal"], "DJ Prashant": ["Piyush Nagpal"], "DJ Chetan Kapoor": ["Piyush Nagpal"], "DJ Kai": ["Piyush Nagpal"], "DJ Gags": ["Piyush Nagpal"], "Purva Mantri": ["Piyush Nagpal"], "Rupali Jagga": ["Piyush Nagpal"], "Nikita Gandhi": ["Piyush Nagpal"], "Kamya": ["Piyush Nagpal"], "Shiwani Mehta": ["Piyush Nagpal"], "Sukriti-Prakriti": ["Piyush Nagpal"], "Akriti Kakkar": ["Piyush Nagpal"], "Manj Musik": ["Piyush Nagpal"], "Kanika Kapoor": ["Piyush Nagpal"], "Aman Sarswat Live": ["Piyush Nagpal"], "Wedding Choreography by Nishtha": ["Shikha (The Select)"], "Gautam – Dance in Ecstasy": ["Shikha (The Select)"], "The Shaadi Step": ["Shikha (The Select)"], "KS Productions Weddings": ["Shikha (The Select)"], "HRD Studio": ["Shikha (The Select)"], "Rinku Paswan (anchor and choreographer)": ["Shikha (The Select)"], "Anusha Wedding Choreography": ["Shikha (The Select)"], "YSDC Wedding Choreography": ["Shikha (The Select)"], "Wedding Choreography by Revati": ["Shikha (The Select)"], "Baaraat Dance Choreography": ["Shikha (The Select)"], "Aastha Wedding Choreography": ["Shikha (The Select)"], "Javed Ali": ["Select roster"], "Amrit Wadali": ["Select roster"], "Paris Select": ["Select roster"], "Sozz Sufi": ["Select roster"], "Dam Saaz (Dumsaaz)": ["Select roster"], "Ensemble (20 piece)": ["Select roster"], "Twin Strings": ["Select roster"], "MC Sid": ["Select roster"], "Yo Yo Honey Singh": ["Select roster"], "The Frequency Project": ["Select roster"], "Sachet-Parampara": ["Select roster"], "DJ Zaar": ["Select roster"], "Roohdaari Qawwals": ["Select roster"], "DJ Ashish Nagpal": ["Select roster"], "Abhinav Narula Live": ["Select roster"], "Aneesha Live": ["Select roster"], "Joy – The Band": ["Select roster"], "Harshdeep Kaur": ["Select roster"], "Diwan E Khas": ["Select roster"], "Walter Scalzone": ["Select roster"], "DJ Arjun Rampal": ["Select roster"], "Supriya Collective": ["Select roster"], "Meet Bros": ["Select roster"], "Khusro": ["Select roster"], "DJ Nitish": ["Select roster"], "Gajendra Verma": ["Select roster"], "DJ Yogi": ["Select roster"], "Storyteller": ["Select roster"], "Raghav Manav – Grand Set": ["Select roster"], "Raghav Manav": ["Select roster"], "One Empire": ["Select roster"], "Niazi Nizami Brothers": ["Select roster"], "Arijit Singh": ["Select roster"], "Bang Dudes": ["Select roster"], "Ashwani Basoya": ["Select roster"], "Nizami Brothers": ["Select roster"], "Lukas & Frank": ["Select roster"], "Anshika Sharma Live": ["Select roster"], "MC Gurjeet": ["Select roster"], "Akasa Singh": ["Piyush Nagpal"]};
 const srcBox=document.getElementById('srcs');
