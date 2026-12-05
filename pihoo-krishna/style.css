@@ -681,4 +681,4 @@ main#invite{position:relative;z-index:1}
 @media print{.rv{opacity:1;transform:none}}
 
 /* full-colour event paintings: keep their colours, only a gentle warm wash to sit on the page */
-.ev__art.ev__art--paint{width:min(320px,100%);filter:sepia(.14) saturate(.92) brightness(1.01)}
+.ev__art.ev__art--paint{width:min(320px,100%);filter:none}
