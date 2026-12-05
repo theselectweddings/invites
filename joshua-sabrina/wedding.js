@@ -50,7 +50,7 @@ window.WEDDING = {
     countdownTitle: "Countdown to our wedding",
     eventsTitle: "Our events",
     wardrobeTitle: "Wardrobe planner",
-    wardrobeIntro: "A little colour guide for each celebration — dress up, have fun, and match the mood.",
+    wardrobeIntro: "A little style guide for each celebration — dress up, have fun, and match the mood.",
     rsvpTitle: "Kindly RSVP"
   },
 
@@ -102,17 +102,17 @@ window.WEDDING = {
      Marigold, Turmeric, Lemon, Mint, Pistachio, Emerald, Bottle Green, Powder Blue, Royal Blue, Navy, Lilac, Purple,
      Wine, Maroon, Red, Black) or any colour code like "#C2185B".
      feature: true = the illustrated models wear this event's palette (colour 1 lehenga, 2 gown, 3 sherwani, 4 blazer & turban).
-     image: "images/wardrobe-wedding.webp" = use a finished illustration for this event as it is (no recolouring).
+     image: "images/wardrobe-glam.webp" | "images/wardrobe-festive.webp" | "images/wardrobe-classic.webp" = the standard wardrobe pictures (evening / Haldi & Mehndi / wedding); palette: [] = no colour dots, picture and words only.
      Every other event shows its palette as colour swatches.                                                   */
   wardrobe: [
-    { event: "American Ceremony & Reception", when: "19th February", theme: "Evening glamour", note: "Elegant evening wear with a touch of shimmer.",
-      palette: ["Black", "Navy", "Emerald", "Gold"], image: "images/wardrobe-sangeet.webp" },
-    { event: "Watna, Haldi & Mehndi Pool Party", when: "20th February", theme: "Sunshine brights", note: "Yellows, marigold and bright florals for the day by the pool.",
-      palette: ["Lemon", "Marigold", "Turmeric", "Rani Pink"], image: "images/wardrobe-mehndi.webp" },
-    { event: "Jaago & Sangeet", when: "20th February", theme: "Festive pastels", note: "Soft pastels with plenty of sparkle for the dance floor.",
-      palette: ["Powder Blue", "Blush", "Mint", "Lilac"], image: "images/wardrobe-haldi.webp" },
-    { event: "Anand Karaj & Reception", when: "21st February", theme: "Blush, wine & ivory", note: "Traditional for the ceremony, glamorous for the evening.",
-      palette: ["Blush", "Wine", "Ivory", "Bottle Green"], image: "images/wardrobe-wedding.webp", feature: true }
+    { event: "American Ceremony & Reception", when: "19th February", theme: "Evening glamour", note: "Sequins, velvet and a touch of sparkle. Think midnight blue, wine and gold, with sharp tuxedos and velvet bandhgalas.",
+      palette: [], image: "images/wardrobe-glam.webp" },
+    { event: "Watna, Haldi & Mehndi Pool Party", when: "20th February", theme: "Sunshine & colour", note: "Bright florals in marigold, fuchsia and leaf green. Light, festive and easy to dance in.",
+      palette: [], image: "images/wardrobe-festive.webp" },
+    { event: "Jaago & Sangeet", when: "20th February", theme: "Glitz & glam", note: "Black tie with an Indian twist: embellished gowns, bold jewels and polished shoes for a night to remember.",
+      palette: [], image: "images/wardrobe-glam.webp" },
+    { event: "Anand Karaj & Reception", when: "21st February", theme: "Timeless tradition", note: "Rich embroidery in soft pastels, ivory and regal red. Classic Indian elegance for the vows.",
+      palette: [], image: "images/wardrobe-classic.webp" }
   ],
 
   /* ---------- Venue ----------

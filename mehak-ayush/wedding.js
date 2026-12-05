@@ -45,7 +45,7 @@ window.WEDDING = {
     countdownTitle: "Countdown to our wedding",
     eventsTitle: "Wedding events",
     wardrobeTitle: "Wardrobe planner",
-    wardrobeIntro: "A little colour guide for each celebration — dress up, have fun, and match the mood.",
+    wardrobeIntro: "A little style guide for each celebration — dress up, have fun, and match the mood.",
     rsvpTitle: "Kindly RSVP"
   },
 
@@ -97,17 +97,17 @@ window.WEDDING = {
      Marigold, Turmeric, Lemon, Mint, Pistachio, Emerald, Bottle Green, Powder Blue, Royal Blue, Navy, Lilac, Purple,
      Wine, Maroon, Red, Black) or any colour code like "#C2185B".
      feature: true = the illustrated models wear this event's palette (colour 1 lehenga, 2 gown, 3 sherwani, 4 blazer & turban).
-     image: "images/wardrobe-wedding.webp" = use a finished illustration for this event as it is (no recolouring).
+     image: "images/wardrobe-glam.webp" | "images/wardrobe-festive.webp" | "images/wardrobe-classic.webp" = the standard wardrobe pictures (evening / Haldi & Mehndi / wedding); palette: [] = no colour dots, picture and words only.
      Every other event shows its palette as colour swatches.                                                   */
   wardrobe: [
-    { event: "Meet & Greet Lunch", when: "14th November", theme: "Soft pastels", note: "Light, easy pastels for a sunny afternoon.",
-      palette: ["Powder Blue", "Blush", "Lemon", "Mint", "Lilac"], image: "images/wardrobe-haldi.webp" },
-    { event: "Cocktail & After Party", when: "14th November", theme: "Shimmer all the way", note: "Sequins, shine and midnight tones.",
-      palette: ["Black", "Navy", "Emerald", "Gold"], image: "images/wardrobe-sangeet.webp" },
-    { event: "Haldi", when: "15th November", theme: "A splash of yellow", note: "Sunny yellows and marigold.",
-      palette: ["Lemon", "Turmeric", "Marigold", "Coral"], image: "images/wardrobe-mehndi.webp" },
-    { event: "Sundowner Pheras & The Final Toast", when: "15th November", theme: "Golden hour", note: "Rich wine and soft blush with a touch of deep green.",
-      palette: ["Wine", "Blush", "Bottle Green", "Ivory"], image: "images/wardrobe-wedding.webp", feature: true }
+    { event: "Meet & Greet Lunch", when: "14th November", theme: "Sunshine & colour", note: "Bright florals in marigold, fuchsia and leaf green. Light, festive and easy to dance in.",
+      palette: [], image: "images/wardrobe-festive.webp" },
+    { event: "Cocktail & After Party", when: "14th November", theme: "Evening glamour", note: "Sequins, velvet and a touch of sparkle. Think midnight blue, wine and gold, with sharp tuxedos and velvet bandhgalas.",
+      palette: [], image: "images/wardrobe-glam.webp" },
+    { event: "Haldi", when: "15th November", theme: "Bright & joyful", note: "Playful prints and happy colours, finished with fresh flowers and light jewellery.",
+      palette: [], image: "images/wardrobe-festive.webp" },
+    { event: "Sundowner Pheras & The Final Toast", when: "15th November", theme: "Timeless tradition", note: "Rich embroidery in soft pastels, ivory and regal red. Classic Indian elegance for the vows.",
+      palette: [], image: "images/wardrobe-classic.webp" }
   ],
 
   /* ---------- Venue ----------

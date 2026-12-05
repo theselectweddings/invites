@@ -94,17 +94,17 @@ window.WEDDING = {
      Marigold, Turmeric, Lemon, Mint, Pistachio, Emerald, Bottle Green, Powder Blue, Royal Blue, Navy, Lilac, Purple,
      Wine, Maroon, Red, Black) or any colour code like "#C2185B".
      feature: true = the illustrated models wear this event's palette (colour 1 lehenga, 2 gown, 3 sherwani, 4 blazer & turban).
-     image: "images/wardrobe-wedding.webp" = use a finished illustration for this event as it is (no recolouring).
+     image: "images/wardrobe-glam.webp" | "images/wardrobe-festive.webp" | "images/wardrobe-classic.webp" = the standard wardrobe pictures (evening / Haldi & Mehndi / wedding); palette: [] = no colour dots, picture and words only.
      Every other event shows its palette as colour swatches.                                                   */
   wardrobe: [
-    { event: "Sangeet & Jaggo", when: "16th February", theme: "Festive Indian or Indo-western", note: "Any colour you love — the brighter the better.",
-      palette: ["Rani Pink", "Marigold", "Emerald", "Royal Blue", "Purple"], image: "images/wardrobe-mehndi.webp" },
-    { event: "Anand Karaj", when: "17th February", theme: "Traditional Indian", note: "Soft ivory, cream and pastel tones.",
-      palette: ["#FAF6EE", "#F7F2E8", "#F1E6D2", "#EDE0CC", "#EAE0D0"], image: "images/wardrobe-haldi.webp" },
-    { event: "Sufi Night", when: "17th February", theme: "Indian or Western semi-formal", note: "Elegant and relaxed for an evening of music.",
-      palette: [], image: "images/wardrobe-wedding.webp" },
-    { event: "Reception", when: "18th February", theme: "Indian or Western black tie", note: "Deep, rich evening tones.",
-      palette: ["Chocolate", "Wine", "Navy", "Bottle Green", "Black"], image: "images/wardrobe-sangeet.webp", feature: true }
+    { event: "Sangeet & Jaggo", when: "16th February", theme: "Festive Indian or Indo-western", note: "Sequins, velvet and a touch of sparkle. Think midnight blue, wine and gold, with sharp tuxedos and velvet bandhgalas.",
+      palette: [], image: "images/wardrobe-glam.webp" },
+    { event: "Anand Karaj", when: "17th February", theme: "Traditional Indian", note: "Rich embroidery in soft pastels, ivory and regal red. Classic Indian elegance for the vows.",
+      palette: [], image: "images/wardrobe-classic.webp" },
+    { event: "Sufi Night", when: "17th February", theme: "Indian or Western semi-formal", note: "Black tie with an Indian twist: embellished gowns, bold jewels and polished shoes for a night to remember.",
+      palette: [], image: "images/wardrobe-glam.webp" },
+    { event: "Reception", when: "18th February", theme: "Indian or Western black tie", note: "Rich jewel tones and soft shimmer for an evening of music, dinner and dancing.",
+      palette: [], image: "images/wardrobe-glam.webp" }
   ],
 
   /* ---------- Venue ----------

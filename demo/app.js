@@ -52,7 +52,7 @@
   function bgScheme(name) {
     var e = BACKGROUNDS[name] || (/^#[0-9a-f]{6}$/i.test(name || '') ? [name, lumOf(name) < .45 ? '#D8B56A' : '#9C7642'] : null);
     if (!e) return null;
-    var bg = e[0].toUpperCase(), ac = e[1], dark = lumOf(bg) < .45;
+    var bg = e[0].toUpperCase(), ac = ((W.theme || {}).accent) || e[1], dark = lumOf(bg) < .45;
     if (dark) return { label: name, dark: true, paper: bg, paper2: mixHex(bg, ac, .07), gold: ac, line: mixHex(bg, ac, .42), sage: '#A9BF86',
       ink: '#F7EEDF', muted: mixHex('#F7EEDF', bg, .3), btnInk: bg, hi: mixHex(bg, '#FFFFFF', .07) };
     var ink = mixHex('#211A18', ac, .18);
@@ -67,6 +67,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var afterOpen = [];   // things that start once the guest has opened the invite
   var show = W.show || {};
   function get(path) { return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, W); }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -136,6 +137,35 @@
     buildGarden();
     var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(buildGarden, 250); });
   }
+  /* cover: the couple's printed cover as the opening card (split down the middle into the two doors) */
+  if (art.cover) { document.documentElement.classList.add('gf--cover'); document.documentElement.style.setProperty('--cover', 'url("' + art.cover + '")'); if (art.coverRatio) document.documentElement.style.setProperty('--cover-ratio', art.coverRatio); }
+  /* sides: plants that gently wave on both sides of the page — { left: { leaves, base, origin }, right: { … } }
+     leaves = the moving part, base = an optional still part in front (e.g. a dome), origin = where the stem bends ("20% 62%") */
+  if (art.sidesScale) document.documentElement.style.setProperty('--sway-k', art.sidesScale);
+  if (art.sidesScaleMobile) document.documentElement.style.setProperty('--sway-k-m', art.sidesScaleMobile);
+  if (art.sides) ['left', 'right'].forEach(function (k) {
+    var sd = art.sides[k]; if (!sd || !sd.leaves) return;
+    var box = el('div', 'sway sway--' + k); box.setAttribute('aria-hidden', 'true');
+    var lv = el('img', 'sway__leaves'); lv.src = sd.leaves; lv.alt = ''; if (sd.origin) lv.style.transformOrigin = sd.origin; box.appendChild(lv);
+    if (sd.base) { var bs = el('img', 'sway__base'); bs.src = sd.base; bs.alt = ''; box.appendChild(bs); } else lv.classList.add('sway__leaves--solo');
+    document.body.insertBefore(box, document.body.firstChild); document.documentElement.classList.add('has-sway');
+  });
+  /* flyers: birds from the couple's artwork that now and then fly across the screen
+     [{ src, width: "90px", dir: "ltr" | "rtl", every: 22, delay: 4, top: "18%" }] */
+  if (art.flyers && !reduce) art.flyers.forEach(function (f, i) {
+    var b = el('div', 'flyer flyer--' + (f.dir || 'ltr')); b.setAttribute('aria-hidden', 'true');
+    b.style.top = f.top || (14 + i * 22) + '%'; b.style.width = f.width || '90px';
+    b.style.animationDuration = (f.every || 24) + 's'; b.style.animationDelay = (f.delay != null ? f.delay : 3 + i * 9) + 's';
+    if (f.parts) b.appendChild(makeParts(f.parts, 'flyer__parts'));
+    else { var im = el('img', 'flyer__b'); im.src = f.src; im.alt = ''; b.appendChild(im); }
+    document.body.appendChild(b);
+  });
+  /* topBloom: the same kind of border hanging from the top of the page, edge to edge; it grows down once the invite opens.
+     flip: true (default) turns a ground border upside down so it hangs */
+  if (art.topBloom) { var tb = makeBloom(art.topBloom, 'bloom--top' + (art.topBloomFlip === false ? '' : ' bloom--flip'), true); var inv = $('#invite'); inv.insertBefore(tb, inv.firstChild); }
+  if (art.footerBloom) { var ft = $('.foot'); ft.classList.add('foot--bloom'); ft.appendChild(makeBloom(art.footerBloom, 'bloom--foot')); }
+  if (art.logo) { var hl = $('#heroLogo'); hl.src = art.logo; hl.alt = W.couple.first + ' & ' + W.couple.second; hl.hidden = false; }
+  if (art.venue && art.venueMax) { $('#art').style.maxWidth = art.venueMax; $('#art').classList.add('art--fit'); }
   if (art.venue) { $('#artImg').src = art.venue; $('#artImg').alt = 'Watercolour of ' + (W.venue && W.venue.name || 'the venue'); }
   else $('#art').hidden = true;
   $$('[data-floral]').forEach(function (img) {
@@ -220,6 +250,7 @@
     }
     // faint background pattern and the ornament between rules
     var bt = TH && TH.hasTile(packName) && art.pattern !== false ? TH.tile(packName, PACK.patInk || '#888', .9) : '';
+    if (art.patternImage && art.pattern !== false) { bt = 'url("' + art.patternImage + '")'; if (art.patternOpacity) r.setProperty('--pat-op', art.patternOpacity); }
     r.setProperty('--bg-pat', bt || 'none');
     document.documentElement.classList.toggle('has-pat', !!bt);
     var orn = document.getElementById('orn');
@@ -234,6 +265,7 @@
   drawSeal();
   $('#seal').addEventListener('click', function () {
     if (opening.classList.contains('open')) return;
+    setTimeout(function () { afterOpen.forEach(function (f) { f(); }); }, reduce ? 0 : 1500);
     if (FX && W.petals !== false) setTimeout(function () { FX.petalShower(TH ? TH.petals(packName) : {}); }, reduce ? 0 : 1100);
     var gdn = document.querySelector('.garden'); if (gdn) setTimeout(function () { gdn.classList.add('grow'); }, reduce ? 0 : 1600);
     opening.classList.add('open');
@@ -348,25 +380,159 @@
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(ev.name + ' · ' + W.couple.first + ' & ' + W.couple.second) +
       '&dates=' + a + '/' + b + '&location=' + encodeURIComponent(ev.address || ((ev.venue || W.venue.name) + ', ' + W.venue.city));
   }
+  /* An event drawn as its own illustrated card (artwork from the couple's printed invite):
+     card: { image, top: "30%" (where the text starts), width: "70%", ink, accent, title: "script title (default: the event name)", kicker: "line above the title", line: "line under the date", foot: "closing line" } */
+  function posterCard(ev) {
+    var c = ev.card, e = el('div', 'ev--card');
+    e.style.backgroundImage = 'url("' + c.image + '")';
+    if (c.ink) e.style.setProperty('--card-ink', c.ink);
+    if (c.accent) e.style.setProperty('--card-accent', c.accent);
+    if (c.bg) e.style.backgroundColor = c.bg;
+    var inn = el('div', 'ev__in'); inn.style.top = c.top || '30%'; if (c.width) inn.style.width = c.width;
+    if (c.kicker) inn.appendChild(el('p', 'ev__kick', c.kicker));
+    inn.appendChild(el('h3', 'ev__script', c.title || ev.name));
+    var d = ev.start ? new Date(ev.start.slice(0, 19)) : null;
+    if (d && !isNaN(d)) {
+      var bar = el('div', 'ev__datebar');
+      bar.appendChild(el('span', 'ev__wd', d.toLocaleDateString('en-GB', { weekday: 'long' })));
+      var mid = el('span', 'ev__dmid');
+      mid.appendChild(el('small', '', d.toLocaleDateString('en-GB', { month: 'short' }).toUpperCase()));
+      mid.appendChild(el('b', '', String(d.getDate())));
+      mid.appendChild(el('small', '', String(d.getFullYear())));
+      bar.appendChild(mid);
+      bar.appendChild(el('span', 'ev__tm', ev.time));
+      inn.appendChild(bar);
+    } else inn.appendChild(el('p', 'ev__time', ev.time));
+    if (c.line) inn.appendChild(el('p', 'ev__line', c.line));
+    if (c.foot) inn.appendChild(el('p', 'ev__line ev__foot', c.foot));
+    (ev.moments || []).forEach(function (m) { inn.appendChild(el('p', 'ev__mom', m[0] + ' · ' + m[1])); });
+    if (ev.venue && ev.venue !== W.venue.name) inn.appendChild(el('p', 'ev__ven', ev.venue));
+    if (ev.dress) inn.appendChild(el('p', 'ev__ven', 'Dress code · ' + ev.dress));
+    var links = el('div', 'ev__links'), link = gcal(ev);
+    if (ev.map) { var m = el('a', 'cal', '📍 Get directions'); m.href = ev.map; m.target = '_blank'; m.rel = 'noopener'; links.appendChild(m); }
+    if (link) { var a = el('a', 'cal', '+ Add to calendar'); a.href = link; a.target = '_blank'; a.rel = 'noopener'; links.appendChild(a); }
+    e.appendChild(inn);
+    var wrap = el('div', 'ev ev--cardwrap'); wrap.appendChild(e);
+    if (links.children.length) wrap.appendChild(links);
+    return wrap;
+  }
+  /* the wardrobe figures dance a little: each person is a soft-edged slice of the picture that sways on its own beat.
+     FIGURES = where one person ends and the next begins (fraction of the picture width). Off by default; set danceWardrobe: true to turn it on. */
+  var FIGURES = {
+    'wardrobe-mehndi.png': [.15, .262, .386, .514, .622, .735, .853],
+    'wardrobe-sangeet.png': [.148, .261, .38, .489, .593, .709, .828],
+    'wardrobe-haldi.png': [.142, .252, .364, .473, .578, .673, .762, .856]
+  };
+  function dancers(pic, src) {
+    var cuts = FIGURES[(src || '').split('/').pop()];
+    if (!cuts || reduce) return pic;
+    var box = el('div', 'dance'); box.setAttribute('role', 'img'); box.setAttribute('aria-label', pic.alt); pic.classList.add('dance__ghost'); box.appendChild(pic);
+    var edges = [0].concat(cuts, [1]), f = 1.6;   // feather, % of width
+    for (var i = 0; i < edges.length - 1; i++) {
+      var a = edges[i] * 100, b = edges[i + 1] * 100, im = el('img', 'dance__f'); im.src = pic.src; im.alt = '';
+      var m = 'linear-gradient(90deg,transparent ' + (i ? a - f : 0) + '%,#000 ' + (i ? a + f : 0) + '%,#000 ' + (i < edges.length - 2 ? b - f : 100) + '%,transparent ' + (i < edges.length - 2 ? b + f : 100) + '%)';
+      im.style.webkitMaskImage = m; im.style.maskImage = m;
+      im.style.transformOrigin = ((a + b) / 2) + '% 100%';
+      im.style.animationDelay = (-(i * .53) % 1.9).toFixed(2) + 's';
+      im.style.animationDuration = (1.7 + (i % 3) * .25) + 's';
+      if (i % 2) im.style.animationDirection = 'alternate-reverse';
+      box.appendChild(im);
+    }
+    return box;
+  }
+  /* a strip of greenery that grows and blooms each time it comes into view */
+  function makeBloom(src, cls, manual) {
+    var bl = el('div', 'bloom' + (cls ? ' ' + cls : '')), N = 9; bl.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < N; i++) {
+      var sl = el('span', 'bloom__s'); sl.style.backgroundImage = 'url("' + src + '")';
+      sl.style.clipPath = 'inset(0 ' + (100 - (i + 1) * 100 / N - (i < N - 1 ? .6 : 0)) + '% 0 ' + (i * 100 / N) + '%)';
+      sl.style.transformOrigin = ((i + .5) * 100 / N) + '% 100%';
+      sl.style.animationDelay = (Math.abs(i - (N - 1) / 2) * .16 + (i % 2) * .07) + 's';
+      bl.appendChild(sl);
+    }
+    var full = el('span', 'bloom__full'); full.style.backgroundImage = 'url("' + src + '")'; bl.appendChild(full);
+    var tm;
+    if (manual) { afterOpen.push(function () { bl.classList.add('in'); setTimeout(function () { bl.classList.add('done'); }, 2700); }); return bl; }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { en.forEach(function (x) {
+      clearTimeout(tm); x.target.classList.toggle('in', x.isIntersecting);
+      if (x.isIntersecting) tm = setTimeout(function () { x.target.classList.add('done'); }, 2700); else x.target.classList.remove('done');
+    }); }, { threshold: .2 }).observe(bl);
+    else bl.classList.add('in', 'done');
+    return bl;
+  }
+  /* an event scene built from pieces of the couple's own artwork, each with a gentle movement:
+     scene: { ratio: "2/1", width: "340px", lights: true, petals: true,
+              layers: [{ src, at: "left:0;bottom:0;width:46%", anim: "bob" | "nod" | "sway" | "swing" | "breathe" | "glow", delay: 0.4, cls: "vignette" }] } */
+  /* a figure made of layered parts (body, wings, head…), each with its own movement:
+     parts: [{ src, anim: "flap" | "flap-slow" | "head" | "breathe", origin: "50% 42%", swing: 50 }] */
+  function makeParts(parts, cls) {
+    var box = el('div', 'parts' + (cls ? ' ' + cls : ''));
+    parts.forEach(function (pt, i) {
+      var im = el('img', 'parts__p' + (i ? ' parts__p--abs' : '') + (pt.anim ? ' p-' + pt.anim : '')); im.src = pt.src; im.alt = ''; im.loading = 'lazy';
+      if (pt.origin) im.style.transformOrigin = pt.origin;
+      if (pt.swing != null) im.style.setProperty('--fa', pt.swing + 'deg');
+      if (pt.delay) im.style.animationDelay = pt.delay + 's';
+      box.appendChild(im);
+    });
+    return box;
+  }
+  function makeScene(sc) {
+    var box = el('div', 'scene'); box.setAttribute('aria-hidden', 'true');
+    if (sc.style) box.style.cssText = sc.style;
+    if (sc.ratio) box.style.aspectRatio = sc.ratio; if (sc.width) box.style.width = 'min(' + sc.width + ',100%)';
+    if (sc.lights) {
+      var n = 11, svg = '<svg class="scene__lights" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 6 Q100 52 200 14 Q300 52 400 6" fill="none" stroke="currentColor" stroke-width="1.4"/>';
+      for (var i = 0; i < n; i++) {
+        var t = (i + .5) / n, x = t * 400, seg = t < .5 ? t * 2 : (t - .5) * 2, x0 = t < .5 ? 0 : 200;
+        var y = (1 - seg) * (1 - seg) * (t < .5 ? 6 : 14) + 2 * (1 - seg) * seg * 52 + seg * seg * (t < .5 ? 14 : 6);
+        svg += '<circle class="scene__bulb" cx="' + x.toFixed(1) + '" cy="' + (y + 5).toFixed(1) + '" r="6" style="animation-delay:' + ((i * .37) % 2.2).toFixed(2) + 's"/>';
+      }
+      box.insertAdjacentHTML('beforeend', svg + '</svg>');
+    }
+    (sc.layers || []).forEach(function (L) {
+      var im = L.parts ? makeParts(L.parts, 'scene__l' + (L.anim ? ' an-' + L.anim : '') + (L.cls ? ' ' + L.cls : '')) : el('img', 'scene__l' + (L.anim ? ' an-' + L.anim : '') + (L.cls ? ' ' + L.cls : ''));
+      if (!L.parts) { im.src = L.src; im.alt = ''; im.loading = 'lazy'; }
+      im.setAttribute('style', (L.at || '') + (L.delay ? ';animation-delay:' + L.delay + 's' : '')); box.appendChild(im);
+    });
+    if (sc.petals) for (var k = 0; k < 9; k++) { var pt = el('span', 'scene__petal'); pt.style.left = (8 + k * 10.5) + '%'; pt.style.animationDelay = (k * .83 % 5).toFixed(2) + 's'; pt.style.animationDuration = (5.5 + (k % 3)) + 's'; box.appendChild(pt); }
+    return box;
+  }
   (W.days || []).forEach(function (day) {
     var col = el('div', 'day');
     col.appendChild(withOrdinals(el('p', 'day__date'), day.date));
+    if (day.scene) col.appendChild(makeScene(day.scene));
     (day.events || []).forEach(function (ev) {
       var e = el('div', 'ev');
-      var artSrc = FX && art.events !== false ? FX.eventArt(ev) : '';
-      if (artSrc) { var ai = el('img', 'ev__art'); ai.src = artSrc; ai.alt = ''; e.appendChild(ai); }
-      else if (FX) { var ic = el('div', 'ev__icon'); ic.innerHTML = FX.eventIcon(ev); e.appendChild(ic); }
+      if (ev.card && ev.card.image) { col.appendChild(posterCard(ev)); return; }
+      var sc = ev.scene || {};
+      if (sc.cheers) {   // two glasses that clink, with a little splash
+        var ch = el('div', 'cheers'); ch.setAttribute('role', 'img'); ch.setAttribute('aria-label', 'Two glasses raised in a toast');
+        ['l', 'r', 'pop'].forEach(function (k) { var g = el('span', 'cheers__' + k); g.style.backgroundImage = 'url("' + sc.cheers + '")'; ch.appendChild(g); });
+        e.appendChild(ch);
+      }
+      if (sc.layers) e.appendChild(makeScene(sc));
+      var artSrc = FX && art.events !== false && !sc.cheers && !sc.layers ? FX.eventArt(ev) : '';
+      if (sc.cheers || sc.layers) {} else if (artSrc) { var ai = el('img', 'ev__art'); ai.src = artSrc; ai.alt = ''; e.appendChild(ai); }
+      else if (FX && art.eventIcons !== false) { var ic = el('div', 'ev__icon'); ic.innerHTML = FX.eventIcon(ev); e.appendChild(ic); }
       e.appendChild(el('h3', '', ev.name));
       e.appendChild(el('p', 'ev__time', ev.time));
       if (ev.venue && ev.venue !== W.venue.name) e.appendChild(el('p', 'ev__dress', ev.venue));
       if (ev.dress) e.appendChild(el('p', 'ev__dress', 'Dress code · ' + ev.dress));
       if (ev.note) e.appendChild(el('p', 'ev__note', ev.note));
+      /* timeline: an event made of several moments (e.g. Baraat 10 AM, Anand Karaj 11 AM) shows them in one list
+         and keeps a single "Add to calendar" for the whole event */
+      if ((ev.moments || []).length) {
+        var tl = el('ol', 'tl');
+        ev.moments.forEach(function (m) { var li = el('li'); li.appendChild(el('b', 'tl__t', m[0])); li.appendChild(el('span', 'tl__w', m[1])); tl.appendChild(li); });
+        e.appendChild(tl);
+      }
       var link = gcal(ev);
       var links = el('div', 'ev__links');
       // directions for events at a different venue: map = a Google Maps link to the exact place
       if (ev.map) { var m = el('a', 'cal', '📍 Get directions'); m.href = ev.map; m.target = '_blank'; m.rel = 'noopener'; links.appendChild(m); }
       if (link) { var a = el('a', 'cal', '+ Add to calendar'); a.href = link; a.target = '_blank'; a.rel = 'noopener'; links.appendChild(a); }
       if (links.children.length) e.appendChild(links);
+      if (sc.bloom) e.appendChild(makeBloom(sc.bloom));
       col.appendChild(e);
     });
     $('#dayCols').appendChild(col);
@@ -432,13 +598,12 @@
         var r = el('div', 'wpal' + (idx === featured && !artMode ? ' wpal--feat' : ''));
         r.appendChild(el('p', 'wcard__event', [wd.event, wd.when].filter(Boolean).join(' · ')));
         if (wd.theme) r.appendChild(el('h3', 'wcard__theme', wd.theme));
-        if (wd.image && (idx !== featured || artMode)) { var pic = el('img', 'wpal__img'); pic.src = wd.image; pic.alt = 'Outfit inspiration for ' + (wd.event || 'this event'); pic.loading = 'lazy'; r.appendChild(pic); }
+        if (wd.image && (idx !== featured || artMode)) { var pic = el('img', 'wpal__img'); pic.src = wd.image; pic.alt = 'Outfit inspiration for ' + (wd.event || 'this event'); pic.loading = 'lazy'; r.appendChild(W.danceWardrobe === true ? dancers(pic, wd.image) : pic); }
         var big = el('div', 'wpal__dots');
         pals[idx].forEach(function (c) { if (!c) return; var d = el('span'); d.style.background = FX.hexOf(c); d.title = c; big.appendChild(d); });
-        r.appendChild(big);
-        r.appendChild(swatchList(pals[idx]));
+        if (pals[idx].length) { r.appendChild(big); r.appendChild(swatchList(pals[idx])); }   // no palette = picture and words only
         if (wd.note) r.appendChild(el('p', 'wcard__note', wd.note));
-        if (W.preview) r.appendChild(editor(idx));
+        if (W.preview && pals[idx].length) r.appendChild(editor(idx));
         rows.appendChild(r);
       });
     }

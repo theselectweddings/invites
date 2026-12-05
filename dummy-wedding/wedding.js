@@ -44,7 +44,7 @@ window.WEDDING = {
     countdownTitle: "Countdown to our wedding",
     eventsTitle: "Wedding events",
     wardrobeTitle: "Wardrobe planner",
-    wardrobeIntro: "A little colour guide for each celebration — dress up, have fun, and match the mood.",
+    wardrobeIntro: "A little style guide for each celebration — dress up, have fun, and match the mood.",
     rsvpTitle: "Kindly RSVP"
   },
 
@@ -87,17 +87,17 @@ window.WEDDING = {
      Marigold, Turmeric, Lemon, Mint, Pistachio, Emerald, Bottle Green, Powder Blue, Royal Blue, Navy, Lilac, Purple,
      Wine, Maroon, Red, Black) or any colour code like "#C2185B".
      feature: true = the illustrated models wear this event's palette (colour 1 lehenga, 2 gown, 3 sherwani, 4 blazer & turban).
-     image: "images/wardrobe-wedding.png" = use a finished illustration for this event as it is (no recolouring).
+     image: "images/wardrobe-glam.webp" | "images/wardrobe-festive.webp" | "images/wardrobe-classic.webp" = the standard wardrobe pictures (evening / Haldi & Mehndi / wedding); palette: [] = no colour dots, picture and words only.
      Every other event shows its palette as colour swatches.                                                   */
   wardrobe: [
-    { event: "Mehndi Lunch", when: "14th February", theme: "Shades of orange and red", note: "Warm reds, rust and marigold.",
-      palette: ["Red", "Marigold", "Coral", "Maroon"] },
-    { event: "Sangeet", when: "14th February", theme: "Shimmer all the way", note: "Sequins, shine and midnight tones.",
-      palette: ["Black", "Navy", "Emerald", "Gold"], feature: true },
-    { event: "Haldi Brunch", when: "15th February", theme: "Pastels", note: "Soft pastels: powder blue, blush, lemon, mint and lilac.",
-      palette: ["Powder Blue", "Blush", "Lemon", "Mint", "Lilac"] },
-    { event: "Wedding Ceremony", when: "15th February", theme: "Wine, blush & emerald", note: "Rich wine and soft blush with a touch of deep green.",
-      palette: ["Maroon", "Blush", "Bottle Green", "Ivory"] }
+    { event: "Mehndi Lunch", when: "14th February", theme: "Sunshine & colour", note: "Bright florals in marigold, fuchsia and leaf green. Light, festive and easy to dance in.",
+      palette: [], image: "/_master/images/wardrobe-festive.webp" },
+    { event: "Sangeet", when: "14th February", theme: "Evening glamour", note: "Sequins, velvet and a touch of sparkle. Think midnight blue, wine and gold, with sharp tuxedos and velvet bandhgalas.",
+      palette: [], image: "/_master/images/wardrobe-glam.webp" },
+    { event: "Haldi Brunch", when: "15th February", theme: "Bright & joyful", note: "Playful prints and happy colours, finished with fresh flowers and light jewellery.",
+      palette: [], image: "/_master/images/wardrobe-festive.webp" },
+    { event: "Wedding Ceremony", when: "15th February", theme: "Timeless tradition", note: "Rich embroidery in soft pastels, ivory and regal red. Classic Indian elegance for the vows.",
+      palette: [], image: "/_master/images/wardrobe-classic.webp" }
   ],
 
   /* ---------- Venue ----------

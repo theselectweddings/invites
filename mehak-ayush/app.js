@@ -601,10 +601,9 @@
         if (wd.image && (idx !== featured || artMode)) { var pic = el('img', 'wpal__img'); pic.src = wd.image; pic.alt = 'Outfit inspiration for ' + (wd.event || 'this event'); pic.loading = 'lazy'; r.appendChild(W.danceWardrobe === true ? dancers(pic, wd.image) : pic); }
         var big = el('div', 'wpal__dots');
         pals[idx].forEach(function (c) { if (!c) return; var d = el('span'); d.style.background = FX.hexOf(c); d.title = c; big.appendChild(d); });
-        r.appendChild(big);
-        r.appendChild(swatchList(pals[idx]));
+        if (pals[idx].length) { r.appendChild(big); r.appendChild(swatchList(pals[idx])); }   // no palette = picture and words only
         if (wd.note) r.appendChild(el('p', 'wcard__note', wd.note));
-        if (W.preview) r.appendChild(editor(idx));
+        if (W.preview && pals[idx].length) r.appendChild(editor(idx));
         rows.appendChild(r);
       });
     }
