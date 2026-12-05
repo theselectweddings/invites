@@ -35,17 +35,18 @@ def page_intro():
     L.append((text_layer(CFG['region'], SER(48), INK, 1), y + 210))
     return L
 def page_event(e):
-    L = [(text_layer(e['day'].upper(), CIN(36), INK, 8), 440), (line, 505)]
-    art = load(e['art']); k = 500 / art.width; art = art.resize((500, int(art.height * k)), Image.LANCZOS)
-    L.append((art, 545))
-    y = 545 + art.height + 5
-    sz = 110
-    while ImageDraw.Draw(Image.new('L',(1,1))).textlength(e['name'], font=SCR(sz)) > 820: sz -= 4
-    L.append((text_layer(e['name'], SCR(sz), GOLD), y)); y += int(sz * 1.3)
-    L.append((text_layer(e['time'].upper(), COR(46), INK, 6), y)); y += 80
+    # day, picture, name and time as one block, centred in the open paper between the leaves and the birds
+    L = [(text_layer(e['day'].upper(), CIN(36), INK, 8), 0), (line, 65)]
+    art = load(e['art']); k = 600 / art.width; art = art.resize((600, int(art.height * k)), Image.LANCZOS)
+    L.append((art, 110)); y = 110 + art.height + 10
+    sz = 120
+    while ImageDraw.Draw(Image.new('L', (1, 1))).textlength(e['name'], font=SCR(sz)) > 820: sz -= 4
+    L.append((text_layer(e['name'], SCR(sz), GOLD), y)); y += int(sz * 1.35)
+    L.append((text_layer(e['time'].upper(), COR(48), INK, 6), y)); y += 70
     for tm, what in (e.get('moments', [])[:5] if CFG.get('showMoments') else []):   # standard: start time only
         L.append((text_layer(tm + '  ·  ' + what, SER(42), INK, 1), y)); y += 50
-    return L
+    top = int(CFG.get('centerY', 910) - y / 2)
+    return [(lay, top + yy) for lay, yy in L]
 def page_end():
     L = [(text_layer(CFG.get('rsvp', 'Kindly RSVP').upper(), CIN(44), INK, 10), 560), (line, 650)]
     L.append((text_layer('Everything for the celebrations', SER(48), INK), 720))
