@@ -71,15 +71,15 @@ window.WEDDING = {
     {
       date: "20th February, 2027",
       events: [
-        { name: "Welcome Lunch & Haldi", time: "11 AM onwards", venue: "", dress: "", note: "", art: "images/event-haldi-urli-w.webp", moments: [["11:00 AM", "Check-in & welcome"], ["12:00 PM", "Welcome lunch"], ["2:00 PM", "Haldi by the pool"], ["4:30 PM", "Hi-tea"]], start: "2027-02-20T11:00:00+05:30", end: "2027-02-20T17:30:00+05:30" },
-        { name: "Engagement & Sangeet", time: "7 PM onwards", venue: "", dress: "", note: "", art: "images/event-sangeet-couple-w.webp", moments: [["7:00 PM", "Cocktails"], ["8:00 PM", "Couple entry & engagement"], ["8:50 PM", "Sangeet performances"], ["10:30 PM", "Dinner & after party"]], start: "2027-02-20T19:00:00+05:30", end: "2027-02-21T01:00:00+05:30" }
+        { name: "Welcome Lunch & Haldi", time: "11 AM onwards", venue: "", dress: "", note: "", art: "images/event-haldi-urli-line.webp", moments: [["11:00 AM", "Check-in & welcome"], ["12:00 PM", "Welcome lunch"], ["2:00 PM", "Haldi by the pool"], ["4:30 PM", "Hi-tea"]], start: "2027-02-20T11:00:00+05:30", end: "2027-02-20T17:30:00+05:30" },
+        { name: "Engagement & Sangeet", time: "7 PM onwards", venue: "", dress: "", note: "", art: "images/event-sangeet-couple-line.webp", moments: [["7:00 PM", "Cocktails"], ["8:00 PM", "Couple entry & engagement"], ["8:50 PM", "Sangeet performances"], ["10:30 PM", "Dinner & after party"]], start: "2027-02-20T19:00:00+05:30", end: "2027-02-21T01:00:00+05:30" }
       ]
     },
     {
       date: "21st February, 2027",
       events: [
-        { name: "Wedding", time: "12 Noon onwards", venue: "", dress: "", note: "", art: "images/event-wedding-mandap-w.webp", moments: [["12:00 PM", "Sehra Bandi"], ["1:00 PM", "Baraat"], ["1:40 PM", "Milni"], ["2:05 PM", "Varmala & lunch"], ["4:30 PM", "Pheras at Pine-o-Rama"]], start: "2027-02-21T12:00:00+05:30", end: "2027-02-21T18:30:00+05:30" },
-        { name: "Reception", time: "8 PM onwards", venue: "", dress: "", note: "", art: "images/event-reception-dance-w.webp", moments: [], start: "2027-02-21T20:00:00+05:30", end: "2027-02-22T01:00:00+05:30" }
+        { name: "Wedding", time: "12 Noon onwards", venue: "", dress: "", note: "", art: "images/event-wedding-mandap-line.webp", moments: [["12:00 PM", "Sehra Bandi"], ["1:00 PM", "Baraat"], ["1:40 PM", "Milni"], ["2:05 PM", "Varmala & lunch"], ["4:30 PM", "Pheras at Pine-o-Rama"]], start: "2027-02-21T12:00:00+05:30", end: "2027-02-21T18:30:00+05:30" },
+        { name: "Reception", time: "8 PM onwards", venue: "", dress: "", note: "", art: "images/event-reception-dance-line.webp", moments: [], start: "2027-02-21T20:00:00+05:30", end: "2027-02-22T01:00:00+05:30" }
       ]
     }
   ],
