@@ -679,3 +679,5 @@ main#invite{position:relative;z-index:1}
 .rv{opacity:0;transform:perspective(900px) rotateX(9deg) translateY(26px);transform-origin:50% 0;transition:opacity .95s ease,transform 1.15s cubic-bezier(.2,.7,.2,1)}
 .rv.rv-in{opacity:1;transform:none}
 @media print{.rv{opacity:1;transform:none}}
+
+.ev__art[src*="images/icons/"]{width:min(230px,80%);max-height:220px;object-fit:contain;filter:none}

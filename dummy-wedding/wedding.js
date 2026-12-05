@@ -66,16 +66,16 @@ window.WEDDING = {
     {
       date: "14th February, 2027",
       events: [
-        { name: "Mehndi", art: "/_master/images/event-mehndi.png", time: "4 PM onwards", venue: "", dress: "", note: "", moments: [],
+        { name: "Mehndi", art: "/_master/images/icons/08-dhols.webp", time: "4 PM onwards", venue: "", dress: "", note: "", moments: [],
           start: "2027-02-14T16:00:00+05:30", end: "2027-02-14T19:00:00+05:30" },
-        { name: "Sangeet", art: "/_master/images/event-sangeet.png", time: "8 PM onwards", venue: "", dress: "", note: "", moments: [],
+        { name: "Sangeet", art: "/_master/images/icons/06-baithak-tabla.webp", time: "8 PM onwards", venue: "", dress: "", note: "", moments: [],
           start: "2027-02-14T20:00:00+05:30", end: "2027-02-15T01:00:00+05:30" }
       ]
     },
     {
       date: "15th February, 2027",
       events: [
-        { name: "Wedding Ceremony", art: "/_master/images/event-pheras.png", time: "5 PM onwards", venue: "", dress: "", note: "",
+        { name: "Wedding Ceremony", art: "/_master/images/icons/02-umbrellas-green.webp", time: "5 PM onwards", venue: "", dress: "", note: "",
           moments: [["5:00 PM", "Baraat"], ["7:00 PM", "Varmala"], ["8:00 PM", "Pheras"], ["10:00 PM", "Dinner"]],
           start: "2027-02-15T17:00:00+05:30", end: "2027-02-16T00:30:00+05:30" }
       ]

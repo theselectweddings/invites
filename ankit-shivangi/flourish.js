@@ -278,8 +278,28 @@
     [/after|party|cocktail|reception/i, 'afterparty'],
     [/sangeet|engagement|ring|music|dance|garba/i, 'sangeet']
   ];
+  /* The Select's licensed icon set (images/icons/, see README there): the default; art.icons = "classic" brings back the old drawings */
+  var SEASON = [
+    [/ja+g+o+/i, ['07-umbrella-dholak-flowers']],
+    [/mehndi|mehendi|henna/i, ['08-dhols', '19-jharokha-doors']],
+    [/mayra|mayara|bhaat|\bbhat\b/i, ['14-tulsi-mandap-marigold']],
+    [/sufi/i, ['16-brass-vases-leaf']],
+    [/haldi|pithi|ubtan|watna/i, ['11-haldi-pots-marigold', '09-marigold-vase-sweets']],
+    [/reception|after ?party/i, ['01-peacocks-tree']],
+    [/sangeet|engagement|ring|cocktail|music|dance|garba/i, ['06-baithak-tabla']],
+    [/anand karaj|wedding|phera|baraat|mandap|vivah|shaadi|ceremony/i, ['02-umbrellas-green']]
+  ];
+  var seasonUsed = {};
+  function seasonArt(ev) {
+    for (var i = 0; i < SEASON.length; i++) if (SEASON[i][0].test(ev.name || '')) {
+      var k = seasonUsed[i] || 0; seasonUsed[i] = k + 1;
+      var list = SEASON[i][1]; return 'images/icons/' + list[k % list.length] + '.webp';
+    }
+    return '';
+  }
   function eventArt(ev) {
     if (ev.art === 'none') return '';
+    if (!ev.art && ((window.WEDDING || {}).art || {}).icons !== 'classic') { var sa = seasonArt(ev); if (sa) return sa; }
     if (ev.art) return ev.art.indexOf('/') > -1 ? ev.art : 'images/event-' + ev.art + '.png';
     for (var i = 0; i < ART.length; i++) if (ART[i][0].test(ev.name || '')) return 'images/event-' + ART[i][1] + '.png';
     return '';

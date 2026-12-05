@@ -65,14 +65,14 @@ window.WEDDING = {
     {
       date: "16th February, 2027",
       events: [
-        { name: "Sangeet & Jaggo", time: "6 PM – 10 PM", venue: "Woods Courtyard", dress: "Festive Indian or Indo-western", note: "", moments: [], art: "sangeet",
+        { name: "Sangeet & Jaggo", time: "6 PM – 10 PM", venue: "Woods Courtyard", dress: "Festive Indian or Indo-western", note: "", moments: [],
           start: "2027-02-16T18:00:00+05:30", end: "2027-02-16T22:00:00+05:30" }
       ]
     },
     {
       date: "17th February, 2027",
       events: [
-        { name: "Anand Karaj", time: "9 AM – 2 PM", venue: "Kosi Riverside Lawn", dress: "Traditional Indian", note: "", moments: [], art: "anandkaraj",
+        { name: "Anand Karaj", time: "9 AM – 2 PM", venue: "Kosi Riverside Lawn", dress: "Traditional Indian", note: "", moments: [],
           start: "2027-02-17T09:00:00+05:30", end: "2027-02-17T14:00:00+05:30" },
         { name: "Sufi Night", time: "6 PM – 10 PM", venue: "Reception Lawn", dress: "Indian or Western semi-formal", note: "", moments: [],
           start: "2027-02-17T18:00:00+05:30", end: "2027-02-17T22:00:00+05:30" }
@@ -83,7 +83,7 @@ window.WEDDING = {
       events: [
         { name: "Reception", time: "6 PM – 10 PM", venue: "Kosi Riverside Lawn", dress: "Indian or Western black tie", note: "", moments: [],
           start: "2027-02-18T18:00:00+05:30", end: "2027-02-18T22:00:00+05:30" },
-        { name: "After Party", time: "10 PM onwards", venue: "Woods Banquet Hall", dress: "", note: "", moments: [], art: "afterparty",
+        { name: "After Party", time: "10 PM onwards", venue: "Woods Banquet Hall", dress: "", note: "", moments: [],
           start: "2027-02-18T22:00:00+05:30", end: "2027-02-19T02:00:00+05:30" }
       ]
     }
