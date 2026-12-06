@@ -8,7 +8,7 @@ side birds rise → SAVE THE DATE, names in large script, date, venue (Cinzel ca
 "Formal invitation to follow" (gold script) → hummingbirds with beating wings → music fades over the last 1.8 s.
 
 Needs in COUPLE-SLUG/images/: seal.png (tools/make_seal.py), paisley.png, gold-leaves.webp, side-l/r-leaves/base.webp,
-bird-coral-body/wing1.webp, bird-ruby-body/wing1.webp (copy from joshua-sabrina or the couple's own artwork).
+bird-coral-body/wing1.webp, bird-ruby-body/wing1.webp (copy from master/images or the couple's own artwork).
 
     cat > /tmp/std.json <<'J'
     { "slug": "pihoo-krishna", "first": "Pihoo", "second": "Krishna",
