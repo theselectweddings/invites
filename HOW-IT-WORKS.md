@@ -6,12 +6,16 @@ One master template, and one folder per wedding. Every invitation opens like a c
 
 | Folder | What it is |
 |---|---|
-| `master-template-birds/` | The master template (Dec 2026), based on the Joshua & Sabrina invitation. Copy it for every new wedding. |
-| `_master/` | The earlier template, kept for reference. Not used for new weddings. |
+| `master/` | **The master.** Holds everything every wedding needs (events, RSVP, countdown, venue, wardrobe, calendar, save the date, WhatsApp thumbnail). Its current look is the **Birds of Paradise** design (from the Joshua & Sabrina invitation). Copy it for every new wedding. |
+| `_archive-lotus-master/` | The earlier lotus template, kept for reference only. Not used for new weddings. |
 
 Each wedding folder is self-contained. Changing one wedding never affects another.
 
-## Look
+## Designs
+
+The master is the engine; each design pack only changes the look (artwork, colours, fonts, opening card, matching save the date and thumbnail). Designs so far: **Birds of Paradise** (the master's current look). More designs (e.g. Hills) to be added as packs.
+
+## Look (earlier lotus template)
 
 The design follows The Select's watercolour reference: cream paper, gold script names, engraved-style capitals and sage floral corners. Each wedding has two choices:
 
@@ -28,7 +32,7 @@ The design follows The Select's watercolour reference: cream paper, gold script 
 ## Making a new wedding
 
 1. Answer the questions below. Claude fills in everything else from that wedding's tracker (events, timings, venue, dates).
-2. Claude copies `master-template-birds` to a new folder such as `niharika-akshay/` and publishes it.
+2. Claude copies `master` to a new folder such as `niharika-akshay/` and publishes it.
 3. You get the guest link: `https://invite.selectindia.co/niharika-akshay`
 
 **Taken from the wedding tracker automatically:** couple's names, venue, dates, events and start times.

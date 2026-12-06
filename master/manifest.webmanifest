@@ -1,7 +1,7 @@
 {
  "name": "Joshua & Sabrina · Wedding",
  "short_name": "J & S Wedding",
- "id": "/master-template-birds/",
+ "id": "/master/",
  "start_url": "./?source=homescreen",
  "scope": "./",
  "display": "standalone",
