@@ -56,7 +56,7 @@ DJ = {
 TRAVEL = 'Travel to Kasauli is charged extra.'
 HERO = {'h': 'hero.jpg', 's': 'hero_s.jpg'}
 HEROPOS = {'h': 'center 40%', 's': 'center 35%'}
-SHARE = {'h': 'share_h.jpg', 's': 'share_s.jpg'}
+SHARE = {'h': 'share_h2.jpg', 's': 'share_s2.jpg'}
 
 def page(v):
     flow = ''.join(
@@ -81,7 +81,7 @@ def page(v):
             'RSVP &amp; guest communication: every guest question and RSVP handled for you',
             'Signature moments: grand entrances, fireworks, petal showers, dry ice and more <span>(products on actuals)</span>',
             'Social media coordination: key moments captured beautifully <span>(The Select may feature content for promotion)</span>']) +
-        '</div>' + note('Our team: 1 room at Forest Hill Resort and 3 rooms at a nearby hotel, with all meals at the venue · 4 shadows and 6 operations staff.'))
+        '</div>' + note('Our team: 1 room at the wedding resort and 3 rooms at a nearby hotel, with all meals at the venue · 4 shadows and 6 operations staff.'))
 
     decor = (
         '<div class="price"><b>Approx. ₹10,00,000</b><span>Design specific</span></div>'
@@ -147,11 +147,11 @@ def page(v):
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>The FHR Package · Forest Hill Resort, Kasauli · The Select™</title>
-<meta name="description" content="A two-day celebration at Forest Hill Resort, Kasauli, planned and looked after by The Select.">
+<title>The Hills Edition · Kasauli · The Select™</title>
+<meta name="description" content="A two-day celebration in Kasauli, planned and looked after by The Select.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Select™ · Destination Weddings">
-<meta property="og:title" content="The FHR Package · Forest Hill Resort, Kasauli">
+<meta property="og:title" content="The Hills Edition · A two-day celebration in Kasauli">
 <meta property="og:description" content="A two-day celebration in the hills, planned and looked after by one dedicated team.">
 <meta property="og:url" content="https://invite.selectindia.co/fhr-{v}/">
 <meta property="og:image" content="https://invite.selectindia.co/fhr-h/img/{SHARE[v]}">
@@ -189,9 +189,9 @@ def page(v):
 <body><div class="wrap">
 <header class="top">
   <span class="toplogo"><img class="logo" src="../explore/img/logo-dark.png" alt="The Select – Destination Weddings"><sup class="tm">™</sup></span>
-  <span class="eyebrow">Forest Hill Resort · Kasauli</span>
-  <h1>The FHR <em>Package</em></h1>
-  <p>A two-day celebration in the hills, planned and looked after by one dedicated team.</p>
+  <span class="eyebrow">Kasauli · A two-day celebration</span>
+  <h1>The Hills <em>Edition</em></h1>
+  <p>Four beautiful events in the hills, planned and looked after by one dedicated team.</p>
 </header>
 <div class="herophoto"></div>
 
@@ -215,7 +215,7 @@ def page(v):
 </div>
 
 <nav class="links cta">
-  <a class="btn primary" href="https://wa.me/919888292868?text=Hello%20The%20Select%2C%20we%20would%20love%20to%20book%20a%20discovery%20call%20about%20the%20FHR%20package." target="_blank" rel="noopener">
+  <a class="btn primary" href="https://wa.me/919888292868?text=Hello%20The%20Select%2C%20we%20would%20love%20to%20book%20a%20discovery%20call%20about%20the%20Hills%20Edition." target="_blank" rel="noopener">
     <i><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.5l1.2-1.2 1.8.8-.4 1.6c-3.6.4-7.6-3.6-7.2-7.2l1.6-.4.8 1.8z"/></svg></i>
     <div><b>Book a discovery call</b><span>Chat with us on WhatsApp</span></div><em class="arr">&rsaquo;</em></a>
   <a class="btn" href="../explore/">
