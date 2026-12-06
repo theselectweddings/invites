@@ -24,8 +24,8 @@ def ctl(cfg):
     CATALOG[cfg['id']] = cfg
     return f'<div class="ctl" data-id="{cfg["id"]}"></div>'
 
-def cards(items, slide):
-    out = '<div class="cards">'
+def cards(items, slide, tall=False):
+    out = '<div class="cards tall">' if tall else '<div class="cards">'
     for i, it in enumerate(items):
         name, detail, price = it[:3]
         c = ctl(it[3]) if len(it) > 3 else ''
@@ -114,12 +114,13 @@ def page(v):
         + '</div>')
 
     sfx = cards([
-        ('Cold pyros', '10 shots', '₹8,000', dict(id='pyro', name='Cold pyros (10 shots)', price=8000, unit='set')), ('Dry ice', '10 units', '₹8,000', dict(id='dryice', name='Dry ice (10 units)', price=8000, unit='set')),
-        ('Colour bombs', '10 handheld smoke bombs', '₹7,500', dict(id='cbomb', name='Colour bombs (10)', price=7500, unit='set')), ('Flower shower', '2 units with petals', '₹16,000', dict(id='flower', name='Flower shower (2 units)', price=16000, unit='set')),
-        ('Colour sky shots', 'Premium · minimum 5 colours', '₹60,000', dict(id='sky', name='Colour sky shots', price=60000, unit='show')),
-        ('Fireworks', 'Multi-colour fire shots', '60 sec ₹21,000 · 90 sec ₹31,000', dict(id='fire', name='Fireworks', unit='show', opts=[['60 seconds',21000],['90 seconds',31000]])),
+        ('Pyros', '10 cold pyro shots', '₹8,000', dict(id='pyro', name='Pyros (10 shots)', price=8000, unit='set')), ('Dry ice', '10 units', '₹8,000', dict(id='dryice', name='Dry ice (10 units)', price=8000, unit='set')),
+        ('Coloured smoke', '10 smoke bombs', '₹7,500', dict(id='cbomb', name='Coloured smoke (10)', price=7500, unit='set')), ('Flower shower', '2 units', '₹16,000', dict(id='flower', name='Flower shower (2 units)', price=16000, unit='set')),
+        ('Coloured sky shots', 'One show', '₹60,000', dict(id='sky', name='Coloured sky shots', price=60000, unit='show')),
+        ('Electric fireworks', '60 or 90 seconds', '60 sec ₹21,000 · 90 sec ₹31,000', dict(id='fire', name='Electric fireworks', unit='show', opts=[['60 seconds',21000],['90 seconds',31000]])),
+        ('Confetti guns', 'Per gun', '₹6,000', dict(id='confetti', name='Confetti guns', price=6000, unit='gun')),
         ('Victoria carriage', 'Including décor', '₹30,000', dict(id='carriage', name='Victoria carriage', price=30000, unit='booking')),
-        ('Bubbles', 'Automated bubble machine', '₹15,000', dict(id='bubbles', name='Bubble machine', price=15000, unit='event')), ('Vintage car', 'Pearl white or cherry red', '₹40,000', dict(id='vcar', name='Vintage car', price=40000, unit='booking'))], 's05') \
+        ('Transparent bubble effect', 'Per event', '₹15,000', dict(id='bubbles', name='Transparent bubble effect', price=15000, unit='event')), ('Vintage car', 'Pearl white or cherry red', '₹40,000', dict(id='vcar', name='Vintage car', price=40000, unit='booking'))], 'fx', tall=True) \
         + note('A travel charge of ₹4,000 is added once for special effects · hotel approval required for fireworks · a designated area is needed for other effects')
 
     ent = cards([
@@ -182,6 +183,7 @@ def page(v):
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="theme-color" content="#F8F5F0">
 <style>{CSS}
+.cards.tall .card .ph{{aspect-ratio:4/5;background-position:center top}}
 .herophoto{{margin:28px 24px 0;aspect-ratio:3/2;border-radius:6px;background:url({IMG}{HERO[v]}) {HEROPOS[v]}/cover}}
 .days{{margin:16px 24px 0;display:grid;gap:12px}}
 .day{{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 20px}}
@@ -285,7 +287,7 @@ def page(v):
 
 <section class="sec"><span class="eyebrow">Tailored to you</span><h2>Make it your own</h2><p class="lead">Add any extras to your package, and choose how many you need.</p></section>
 <div class="chaps">
-{ceremony}{chap('Special effects', 'Leave a sparkle wherever you go', '9 options', sfx)}
+{ceremony}{chap('Special effects', 'Leave a sparkle wherever you go', '10 options', sfx)}
 {chap('Entertainment', 'Performances &amp; experiences', '9 options', ent)}
 {chap('Speciality counters', 'Where every bite tells a story', '9 options', counters)}
 {chap('Welcome hampers', 'Curated with love · from ₹550 per hamper', '2 options', hampers)}
