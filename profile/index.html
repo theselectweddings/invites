@@ -58,7 +58,10 @@ a{color:inherit;text-decoration:none}
 .sec .eyebrow{color:var(--gold-d);text-align:center;display:block}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
 .gal div{aspect-ratio:4/5;background-size:cover;background-position:center;border-radius:4px}
-.gal div:first-child{grid-column:span 2;aspect-ratio:16/10}
+.gal div:nth-child(1){grid-column:span 2;aspect-ratio:3/2}
+.gal div:nth-child(2){grid-row:span 2;aspect-ratio:auto}
+.gal div:nth-child(3),.gal div:nth-child(4){aspect-ratio:4/3}
+
 .hotels{margin-top:16px;text-align:center;font-size:15px;color:var(--soft)}
 .hotels em{font-family:Cor;font-style:italic;font-size:20px;color:var(--ink)}
 .award{margin:26px 0 0;padding:22px;border:1px solid var(--line);border-radius:6px;text-align:center;background:#fff}
@@ -112,11 +115,10 @@ footer p{margin-top:8px}
     <span class="eyebrow">A glimpse of our work</span>
     <h2>Beaches, palaces and hills</h2>
     <div class="gal">
-      <div style="background-image:url(img/g1.jpg)"></div>
-      <div style="background-image:url(img/g2.jpg)"></div>
-      <div style="background-image:url(img/g3.jpg)"></div>
-      <div style="background-image:url(img/g6.jpg)"></div>
-      <div style="background-image:url(img/g5.jpg)"></div>
+      <div style="background-image:url(img/s1.jpg);background-position:center 30%"></div>
+      <div style="background-image:url(img/s3.jpg);background-position:center 30%"></div>
+      <div style="background-image:url(img/s2.jpg)"></div>
+      <div style="background-image:url(img/s4.jpg)"></div>
     </div>
     <p class="hotels">Celebrated at hotels such as<br><em>The Ritz-Carlton · Raffles · Fairmont · JW Marriott · Taj · ITC</em></p>
     <div class="award"><b>Best Wedding Planner, five years in a row</b><span>WedMeGood Users' Choice Award · Member of the International Association of Destination Wedding Professionals</span></div>
