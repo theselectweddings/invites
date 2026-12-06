@@ -23,7 +23,6 @@ The design follows The Select's watercolour reference: cream paper, gold script 
   - `arabian` Arabian Luxe – white roses on gold and sage eucalyptus, eight-point star lattice, pearl-petal shower (Dubai, Abu Dhabi, RAK)
   Switch a wedding's theme any time: change `theme.pack` and republish; the guest link stays the same.
 - **Colour palette** (`theme.palette`): leave `""` to use the theme's own, or pick any of the 21 palettes. While `preview: true` is set, a **Theme & colours** button lets you flip through all themes and palettes live, and replay the opening.
-- **Demo of every theme:** https://invite.selectindia.co/demo (add `?theme=palace`, `beach`, `hillside` or `arabian`).
 
 ## Making a new wedding
 
