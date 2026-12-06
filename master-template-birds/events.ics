@@ -1,0 +1,126 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//The Select//Wedding Invite//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Joshua & Sabrina · Wedding
+BEGIN:VEVENT
+UID:master-template-birds-1@invite.selectindia.co
+DTSTAMP:20261129T123024Z
+DTSTART:20270219T080000Z
+DTEND:20270219T110000Z
+SUMMARY:Check-in · Joshua & Sabrina
+LOCATION:Avani+ Hua Hin Resort\, Hua Hin\, Thailand
+DESCRIPTION:Check-in · Joshua & Sabrina's wedding\nDirections: https://ww
+ w.google.com/maps/search/?api=1&query=Avani%2B+Hua+Hin+Resort\nInvitation
+ : https://invite.selectindia.co/master-template-birds/
+URL:https://invite.selectindia.co/master-template-birds/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Check-in starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:master-template-birds-2@invite.selectindia.co
+DTSTAMP:20261129T123024Z
+DTSTART:20270219T113000Z
+DTEND:20270219T163000Z
+SUMMARY:American Wedding · Joshua & Sabrina
+LOCATION:Avani+ Hua Hin Resort\, Hua Hin\, Thailand
+DESCRIPTION:American Wedding · Joshua & Sabrina's wedding\nDirections: ht
+ tps://www.google.com/maps/search/?api=1&query=Avani%2B+Hua+Hin+Resort\nIn
+ vitation: https://invite.selectindia.co/master-template-birds/
+URL:https://invite.selectindia.co/master-template-birds/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:American Wedding starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:master-template-birds-3@invite.selectindia.co
+DTSTAMP:20261129T123024Z
+DTSTART:20270220T020000Z
+DTEND:20270220T040000Z
+SUMMARY:Watna & Haldi · Joshua & Sabrina
+LOCATION:Avani+ Hua Hin Resort\, Hua Hin\, Thailand
+DESCRIPTION:Watna & Haldi · Joshua & Sabrina's wedding\nDirections: https
+ ://www.google.com/maps/search/?api=1&query=Avani%2B+Hua+Hin+Resort\nInvit
+ ation: https://invite.selectindia.co/master-template-birds/
+URL:https://invite.selectindia.co/master-template-birds/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Watna & Haldi starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:master-template-birds-4@invite.selectindia.co
+DTSTAMP:20261129T123024Z
+DTSTART:20270220T050000Z
+DTEND:20270220T090000Z
+SUMMARY:Mehndi & Pool Party · Joshua & Sabrina
+LOCATION:Avani+ Hua Hin Resort\, Hua Hin\, Thailand
+DESCRIPTION:Mehndi & Pool Party · Joshua & Sabrina's wedding\nDirections:
+  https://www.google.com/maps/search/?api=1&query=Avani%2B+Hua+Hin+Resort\
+ nInvitation: https://invite.selectindia.co/master-template-birds/
+URL:https://invite.selectindia.co/master-template-birds/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Mehndi & Pool Party starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:master-template-birds-5@invite.selectindia.co
+DTSTAMP:20261129T123024Z
+DTSTART:20270220T110000Z
+DTEND:20270220T150000Z
+SUMMARY:Jaago & Sangeet · Joshua & Sabrina
+LOCATION:Avani+ Hua Hin Resort\, Hua Hin\, Thailand
+DESCRIPTION:Jaago & Sangeet · Joshua & Sabrina's wedding\nDirections: htt
+ ps://www.google.com/maps/search/?api=1&query=Avani%2B+Hua+Hin+Resort\nInv
+ itation: https://invite.selectindia.co/master-template-birds/
+URL:https://invite.selectindia.co/master-template-birds/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Jaago & Sangeet starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:master-template-birds-6@invite.selectindia.co
+DTSTAMP:20261129T123024Z
+DTSTART:20270221T030000Z
+DTEND:20270221T090000Z
+SUMMARY:The Wedding · Joshua & Sabrina
+LOCATION:Avani+ Hua Hin Resort\, Hua Hin\, Thailand
+DESCRIPTION:The Wedding · Joshua & Sabrina's wedding\nDirections: https:/
+ /www.google.com/maps/search/?api=1&query=Avani%2B+Hua+Hin+Resort\nInvitat
+ ion: https://invite.selectindia.co/master-template-birds/
+URL:https://invite.selectindia.co/master-template-birds/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:The Wedding starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:master-template-birds-7@invite.selectindia.co
+DTSTAMP:20261129T123024Z
+DTSTART:20270221T113000Z
+DTEND:20270221T163000Z
+SUMMARY:Cocktail & Reception · Joshua & Sabrina
+LOCATION:Avani+ Hua Hin Resort\, Hua Hin\, Thailand
+DESCRIPTION:Cocktail & Reception · Joshua & Sabrina's wedding\nDirections
+ : https://www.google.com/maps/search/?api=1&query=Avani%2B+Hua+Hin+Resort
+ \nInvitation: https://invite.selectindia.co/master-template-birds/
+URL:https://invite.selectindia.co/master-template-birds/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Cocktail & Reception starts in 2 hours
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -6,7 +6,8 @@ One master template, and one folder per wedding. Every invitation opens like a c
 
 | Folder | What it is |
 |---|---|
-| `_master/` | The blank template. Copy it for every new wedding. |
+| `master-template-birds/` | The master template (Dec 2026), based on the Joshua & Sabrina invitation. Copy it for every new wedding. |
+| `_master/` | The earlier template, kept for reference. Not used for new weddings. |
 
 Each wedding folder is self-contained. Changing one wedding never affects another.
 
@@ -27,7 +28,7 @@ The design follows The Select's watercolour reference: cream paper, gold script 
 ## Making a new wedding
 
 1. Answer the questions below. Claude fills in everything else from that wedding's tracker (events, timings, venue, dates).
-2. Claude copies `_master` to a new folder such as `niharika-akshay/` and publishes it.
+2. Claude copies `master-template-birds` to a new folder such as `niharika-akshay/` and publishes it.
 3. You get the guest link: `https://invite.selectindia.co/niharika-akshay`
 
 **Taken from the wedding tracker automatically:** couple's names, venue, dates, events and start times.
