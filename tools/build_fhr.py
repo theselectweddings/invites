@@ -131,8 +131,7 @@ def page(v):
         ('Safa tying', 'With fabric from ₹300 · tying only ₹100 · groom’s safa ₹2,100 and team travel ₹4,000 added', 'Per turban', dict(id='safa', name='Safa tying', unit='turban', min=1, opts=[['Single colour',300],['Single colour, golden border',350],['Printed',400],['Printed, golden border',450],['Tying only (own fabric)',100]])),
         ('Baraat band', '11 pieces with horse', '₹35,000', dict(id='band', name='Baraat band with horse', price=35000, unit='booking')),
         ('Interactive painting', 'Live painting activity for guests', '₹12,000', dict(id='ipaint', name='Interactive painting', price=12000, unit='session')),
-        ('Live event painting', '2–3 hour session · single frame', '₹45,000 onwards', dict(id='lpaint', name='Live event painting (from)', price=45000, unit='frame')),
-        ('Brass band for the baraat', '11 pieces: 7 brass band musicians, 4 umbrella men · 1 horse · 1 chhatar', '₹31,000', dict(id='brass', name='Brass band for the baraat (11 pieces, horse &amp; chhatar)', price=31000, unit='booking', max=1))], 's06') + note(TRAVEL)
+        ('Live event painting', '2–3 hour session · single frame', '₹45,000 onwards', dict(id='lpaint', name='Live event painting (from)', price=45000, unit='frame'))], 's06') + note(TRAVEL)
 
     counters = cards([
         ('Anil Chat, Ambala', 'Minimum 4 stalls', '₹15,000 per stall', dict(id='anil', name='Anil Chat, Ambala', price=15000, unit='stall', min=4)), ('Chandigarh chaat', 'Minimum 4 stalls', '₹14,000 per stall', dict(id='chdchaat', name='Chandigarh chaat', price=14000, unit='stall', min=4)),
@@ -287,7 +286,7 @@ def page(v):
 <section class="sec"><span class="eyebrow">Tailored to you</span><h2>Make it your own</h2><p class="lead">Add any extras to your package, and choose how many you need.</p></section>
 <div class="chaps">
 {ceremony}{chap('Special effects', 'Leave a sparkle wherever you go', '9 options', sfx)}
-{chap('Entertainment', 'Performances &amp; experiences', '10 options', ent)}
+{chap('Entertainment', 'Performances &amp; experiences', '9 options', ent)}
 {chap('Speciality counters', 'Where every bite tells a story', '9 options', counters)}
 {chap('Welcome hampers', 'Curated with love · from ₹550 per hamper', '2 options', hampers)}
 {chap('Signature molecular bar', 'From ₹90,000', '4 packages', bar)}
