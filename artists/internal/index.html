@@ -44,6 +44,11 @@ input[type=text]{width:100%;max-width:520px;font:16px Jost,sans-serif;min-height
 .pick label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;break-inside:avoid;font-size:15px;cursor:pointer}
 .pick input{accent-color:#d3a63b;width:18px;height:18px;margin-top:3px;flex:none}
 .pick small{color:var(--soft)}
+.dock{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:60;flex-direction:column;align-items:stretch;margin:0!important;padding:12px;width:210px;background:rgba(32,27,11,.96);border:1px solid rgba(211,166,59,.55);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.dock .btn{justify-content:center;text-align:center}
+.dock .dn{text-align:center;font-size:13px;color:#e7c57a;letter-spacing:.04em}
+@media(max-width:1180px){.dock{top:auto;bottom:16px;transform:none}}
+@media(max-width:760px){.dock{left:0;right:0;bottom:0;width:auto;flex-direction:row;flex-wrap:nowrap;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-radius:0;border-width:1px 0 0}.dock .btn{flex:1;min-width:0;padding:0 8px;font-size:13px}.dock .dn{display:none}body{padding-bottom:84px}}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
 .btn{font:500 15px Jost,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .sel{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.sel:empty{display:none}
@@ -113,7 +118,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #e7c57a;outline-offse
     <div class="sel" id="sel"></div>
     <div class="pick" id="pick"></div>
   </fieldset>
-  <div class="tools"><button type="button" class="btn main" id="pdf">Create PDF</button><a class="btn" id="shareSel" target="_blank" rel="noopener" href="https://wa.me/">Share ticked on WhatsApp</a></div>
+  <div class="tools dock"><span class="dn" id="dockN">0 selected</span><button type="button" class="btn main" id="pdf">Create PDF</button><a class="btn" id="shareSel" target="_blank" rel="noopener" href="https://wa.me/">Share ticked on WhatsApp</a></div>
   <p class="how">On iPhone: tap Create PDF, then the Share button and Save to Files or WhatsApp. On a Mac or PC: choose "Save as PDF" as the printer. Instagram and YouTube links stay clickable in the PDF.</p>
 </div>
 <p class="previewlabel">Preview</p>
@@ -346,7 +351,7 @@ function list(){const p=pool();
  pick.innerHTML=p.length?p.map(({c,items})=>`<h4>${esc(c.name)}</h4>`+items.map(it=>`<div class="item"><label><input type="checkbox" data-k="${esc(key(c,it))}" ${chosen.has(key(c,it))?'checked':''}><span>${esc(it.n)}<br><small>${esc(it.p||'Rate on request')}</small></span></label>${acts(it)}</div>`).join('')).join(''):'<p class="count">No artists match.</p>';
  render()}
 function render(){const p=cats.map(c=>({c,items:c.items.filter(it=>chosen.has(key(c,it)))})).filter(x=>x.items.length);
- const n=p.reduce((a,x)=>a+x.items.length,0);count.textContent=n+' selected';document.getElementById('shareSel').classList.toggle('off',!n);
+ const n=p.reduce((a,x)=>a+x.items.length,0);count.textContent=n+' selected';document.getElementById('shareSel').classList.toggle('off',!n);document.getElementById('dockN').textContent=n+' selected';
  document.getElementById('sel').innerHTML=p.map(({c,items})=>items.map(it=>`<button type="button" data-k="${esc(key(c,it))}" title="Remove">${esc(it.n)}<span aria-hidden="true">×</span></button>`).join('')).join('');
  const single=p.length===1;
  const links=it=>it.l.length?it.l.map(([l,u])=>`<a href="${esc(u)}">${esc(l)} ↗</a>`).join(' '):'<span class="muted">Videos on request</span>';
