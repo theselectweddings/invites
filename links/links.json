@@ -28,6 +28,17 @@
    ]
   },
   {
+   "id": "website",
+   "name": "New website (demo)",
+   "links": [
+    {
+     "id": "demo",
+     "title": "New selectindia.co — demo for review",
+     "url": "https://invite.selectindia.co/demo/"
+    }
+   ]
+  },
+  {
    "id": "packages",
    "name": "Packages",
    "links": [
