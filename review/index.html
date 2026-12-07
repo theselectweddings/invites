@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Share your review · The Select™</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Select™ · Destination Weddings">
+<meta property="og:title" content="Share your review on Google">
+<meta property="og:description" content="One tap copies your review and opens Google for you.">
+<meta property="og:image" content="https://invite.selectindia.co/explore/share.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#F8F5F0;color:#1F1B18;font:17px/1.55 Jost,system-ui,sans-serif;padding:calc(28px + env(safe-area-inset-top)) 20px calc(36px + env(safe-area-inset-bottom))}
+.w{max-width:520px;margin:0 auto;text-align:center}
+.logo{height:58px}
+.tm{font-size:10px;vertical-align:top;color:#7A5F36}
+h1{font:500 34px/1.1 "Cormorant Garamond",serif;margin:22px 0 8px}
+h1 em{color:#B08D57}
+.lead{color:#6f655c;margin:0 0 20px}
+.go{display:block;width:100%;border:0;border-radius:10px;background:#1F1B18;color:#E2C894;font:500 18px Jost,sans-serif;padding:18px 16px;cursor:pointer;box-shadow:0 6px 18px rgba(31,27,24,.18)}
+.go small{display:block;color:#c9bfb2;font-size:13px;font-weight:400;margin-top:2px}
+.steps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 22px;font-size:14px;color:#6f655c}
+.steps span{background:#fff;border:1px solid #e8e0d4;border-radius:99px;padding:4px 12px}
+.card{background:#fff;border:1px solid #e8e0d4;border-radius:10px;padding:18px 18px 14px;text-align:left;white-space:pre-line;font-size:15.5px;color:#3a332c}
+.card b{display:block;font:500 13px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7A5F36;margin-bottom:8px;white-space:normal}
+.copy{margin-top:10px;background:none;border:0;color:#7A5F36;font:15px Jost,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+.note{margin-top:22px;font-size:13px;color:#8f8476}
+.msg{color:#6f655c;padding:30px 0}
+</style>
+</head>
+<body>
+<div class="w">
+  <img class="logo" src="../explore/img/logo-dark.png" alt="The Select – Destination Weddings"><sup class="tm">™</sup>
+  <div id="app"><p class="msg">Loading…</p></div>
+  <p class="note">Your review stays exactly as you wrote it. You can change anything before posting.</p>
+</div>
+<script>
+{
+const GOOGLE = 'https://search.google.com/local/writereview?placeid=ChIJnTrD8vLsDzkRH4d3J6YemMs';
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function copy(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {
+    const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length);
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} ta.remove(); return ok;
+  }
+}
+const id = location.hash.replace('#', '').trim();
+fetch('reviews.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).then(all => {
+  const r = all[id];
+  if (!r) { app.innerHTML = '<h1>Thank <em>you</em></h1><p class="lead">Please open the link we sent you on WhatsApp.</p><a class="go" href="' + GOOGLE + '">Write a review on Google</a>'; return; }
+  app.innerHTML = `<h1>Thank you, <em>${esc(r.name)}</em></h1>
+    <p class="lead">Your words on WedMeGood meant the world to us. Sharing them on Google takes just a moment.</p>
+    <button class="go" id="go" type="button">Copy my review &amp; open Google<small>Your review is copied for you</small></button>
+    <div class="steps"><span>1 · Tap your stars</span><span>2 · Paste</span><span>3 · Post</span></div>
+    <div class="card"><b>Your review</b>${esc(r.text)}</div>
+    <button class="copy" id="cp" type="button">Copy review only</button>`;
+  document.getElementById('go').onclick = async () => { await copy(r.text); location.href = GOOGLE; };
+  document.getElementById('cp').onclick = async e => { e.target.textContent = (await copy(r.text)) ? 'Copied ✓' : 'Please press and hold the text to copy'; };
+}).catch(() => { app.innerHTML = '<p class="msg">Please check your connection and try again.</p>'; });
+}
+</script>
+</body>
+</html>
