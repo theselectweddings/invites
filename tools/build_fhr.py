@@ -162,18 +162,23 @@ def page(v):
            + addrow('Coconut counters', dict(id='coconut', name='Fresh coconut counter', price=25000, unit='event')) + '</div>'
            + note('Red Bull, tonic water and ginger ale charged on actuals'))
 
-    ceremony = ''
-    if v == 's':
-        ceremony = chap('Anand Karaj at the resort', 'With a team of 5 Granthis', '1 option',
+    akaraj_chap = chap('Anand Karaj at the resort', 'With a team of 5 Granthis', '1 option',
             '<div class="grp inc"><h4>Includes</h4>' + ul(['A team of 5 Granthis', 'Anand Karaj', 'Kirtan', 'Prashad']) + '</div>'
             + addrow('Anand Karaj at the resort <em>₹31,000</em>', dict(id='akaraj', name='Anand Karaj at the resort (5 Granthis, Kirtan &amp; Prashad)', price=31000, unit='ceremony', max=1)))
-    else:
-        ceremony = chap('Panditji for your wedding', 'Sehrabandi &amp; Pheras, with travel and samagri included', '3 options',
+    pandit_chap = chap('Panditji for your wedding', 'Sehrabandi &amp; Pheras, with travel and samagri included', '3 options',
             '<div class="grp inc"><h4>Includes</h4>' + ul(['Panditji for Sehrabandi and Pheras', 'Travel charges', 'All samagri required for the wedding']) + '</div>'
             + addrow('Panditji for Sehrabandi &amp; Pheras <em>₹21,000</em>', dict(id='pandit', name='Panditji for Sehrabandi &amp; Pheras (travel &amp; samagri included)', price=21000, unit='ceremony', max=1))
             + addrow('Morning rituals on the wedding day, such as Havan and Chooda ceremony <em>₹3,100</em>', dict(id='pmorning', name='Panditji · morning rituals on the wedding day (Havan, Chooda ceremony)', price=3100, unit='booking', max=1, requires='pandit', reqText='Add Panditji for Sehrabandi &amp; Pheras first'))
             + addrow('Panditji on day 1, for Shagun or another evening ritual <em>₹3,100</em>', dict(id='pday1', name='Panditji · day 1 evening ritual (accommodation &amp; meals provided by the family)', price=3100, unit='booking', max=1, requires='pandit', reqText='Add Panditji for Sehrabandi &amp; Pheras first'))
             + note('When Panditji joins on day 1 as well, his accommodation and meals are to be provided by the family.'))
+    ceremony = akaraj_chap if v == 's' else pandit_chap
+    if v == 'h':
+        addons_page([('pandit', 'Panditji', pandit_chap), ('akaraj', 'Anand Karaj', akaraj_chap),
+                     ('fx', 'special effects', chap('Special effects', 'Leave a sparkle wherever you go', '10 options', sfx)),
+                     ('ent', 'entertainment', chap('Entertainment', 'Performances &amp; experiences', '9 options', ent)),
+                     ('counters', 'speciality counters', chap('Speciality counters', 'Where every bite tells a story', '9 options', counters)),
+                     ('hampers', 'welcome hampers', chap('Welcome hampers', 'Curated with love · from ₹550 per hamper', '2 options', hampers)),
+                     ('bar', 'the molecular bar', chap('Signature molecular bar', 'From ₹90,000', '4 packages', bar))])
     roman = ['I', 'II', 'III']
     html = f'''<!DOCTYPE html>
 <html lang="en"><head>
@@ -330,6 +335,24 @@ def page(v):
 </body></html>'''
     (ROOT / f'fhr-{v}' / 'index.html').write_text(html)
 
+ADDON_SECS = []
+def addons_page(secs):
+    ADDON_SECS[:] = secs
+
+def write_addons():
+    h = (ROOT / 'fhr-h' / 'index.html').read_text()
+    css = h[h.index('<style>') + 7:h.index('</style>')]
+    blocks = ''
+    for sid, label, html in ADDON_SECS:
+        html = re.sub(r'<div class="ctl" data-id="[^"]*"></div>', '', html)
+        html = html.replace('<details class="chap">', '<details class="chap" open>', 1)
+        blocks += f'<div class="asec" data-sec="{sid}" data-label="{label}"><label class="pick"><input type="checkbox" value="{sid}"> Include</label>{html}</div>\n'
+    (ROOT / 'addons').mkdir(exist_ok=True)
+    (ROOT / 'addons' / 'index.html').write_text(ADDONS.replace('/*CSS*/', css).replace('<!--SECS-->', blocks))
+
+ADDONS = (ROOT / 'tools' / 'addons_template.html').read_text()
+
 for v in ('h', 's'):
     page(v)
-print('built fhr-h and fhr-s')
+write_addons()
+print('built fhr-h, fhr-s and addons')

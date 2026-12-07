@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>The Hills Edition · Add-ons · The Select™</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Select™ · Destination Weddings">
+<meta property="og:title" content="The Hills Edition · Add-ons">
+<meta property="og:description" content="The details and prices you asked about, for your celebration in Kasauli.">
+<meta property="og:image" content="https://invite.selectindia.co/fhr-h/img/share_h2.jpg">
+<style>/*CSS*/
+.cartbar,.cartpanel{display:none!important}
+.asec{display:none}
+body.picking .asec,.asec.show{display:block}
+.pick{display:none}
+body.picking .pick{display:flex;align-items:center;gap:10px;margin:14px 24px 4px;font-size:15px;color:var(--gold-d)}
+.pick input{width:24px;height:24px;accent-color:#7A5F36}
+body.picking .asec.chosen .chap{outline:2px solid var(--gold);outline-offset:-2px}
+.toplogo{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.empty{margin:30px 24px;text-align:center;color:var(--soft)}
+.fineline{margin:22px 24px 0;font-size:13px;color:var(--soft);font-style:italic;text-align:center}
+.adminbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#1F1B18;color:#F3EDE4;display:none;align-items:center;gap:10px;padding:14px 18px calc(14px + env(safe-area-inset-bottom))}
+body.picking .adminbar{display:flex}
+.adminbar span{flex:1;font-size:15px}
+.adminbar button,.adminbar a{height:44px;padding:0 16px;border-radius:6px;border:1px solid #E2C894;font:500 15px Jost,sans-serif;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap;cursor:pointer}
+.adminbar a{background:#E2C894;color:#1F1B18}
+.adminbar a.off{opacity:.45;pointer-events:none}
+.adminbar button{background:transparent;color:#E2C894}
+#pinbox{position:fixed;inset:0;z-index:50;background:rgba(22,18,15,.92);display:none;align-items:center;justify-content:center;text-align:center;color:#F3EDE4;padding:24px}
+#pinbox.show{display:flex}
+#pinbox p{margin:0 0 14px}
+#pin{width:170px;height:54px;text-align:center;font-size:26px;letter-spacing:.4em;border-radius:8px;border:1px solid #3a332c;background:#221e1a;color:#F3EDE4}
+#perr{min-height:22px;margin-top:10px;color:#e08a73;font-size:14px}
+#pinbox button{margin-top:6px;background:none;border:0;color:#c9bfb2;font:15px Jost,sans-serif;text-decoration:underline;cursor:pointer}
+body.picking .cartspace{height:90px}
+</style></head>
+<body><div class="wrap">
+<header class="top">
+  <span class="toplogo" id="logo"><img class="logo" src="../explore/img/logo-dark.png" alt="The Select – Destination Weddings"><sup class="tm">™</sup></span>
+  <span class="eyebrow">Kasauli · The Hills Edition</span>
+  <h1>Add-<em>ons</em></h1>
+  <p>The details and prices you asked about, for your celebration in the hills.</p>
+</header>
+
+<div class="chaps">
+<!--SECS-->
+</div>
+<p class="empty" id="empty" hidden>Please ask us on WhatsApp for the details you would like to see.</p>
+<p class="fineline">Prices for The Hills Edition in Kasauli · GST as applicable</p>
+
+<nav class="links cta">
+  <a class="btn primary" href="https://wa.me/919888292868?text=Hello%20The%20Select%2C%20we%20have%20a%20question%20about%20the%20add-ons." target="_blank" rel="noopener">
+    <i><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.5l1.2-1.2 1.8.8-.4 1.6c-3.6.4-7.6-3.6-7.2-7.2l1.6-.4.8 1.8z"/></svg></i>
+    <div><b>Questions? Chat with us</b><span>We reply on WhatsApp</span></div><em class="arr">&rsaquo;</em></a>
+</nav>
+<div class="cartspace"></div>
+<footer>
+  <div class="n"><img src="../explore/img/logo-dark.png" alt="The Select – Destination Weddings" class="logo"><sup class="tm">™</sup></div>
+  <p>Best Wedding Planner, five years in a row<br>Michael G. Singh &amp; Shikha Sharma<br>+91 98882 92868 · +91 98882 78120<br>weddings@selectindia.co</p>
+</footer>
+</div>
+
+<div class="adminbar"><span id="acount">Tick the sections to send</span><button id="aexit" type="button">Close</button><a id="asend" class="off" href="#" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+<div id="pinbox"><div><p>Enter your PIN</p><input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="PIN"><div id="perr"></div><button id="pcancel" type="button">Cancel</button></div></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const secs = [...document.querySelectorAll('.asec')];
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+const PIN_HASH = '0ffe1abd1a08215353c233d6e009613e95eec4253832a761af28ff37ac5a150c';
+
+/* Guest view: show only the sections named in the link (#show=pandit,fx) */
+function guestView() {
+  const m = location.hash.match(/show=([a-z,]+)/);
+  const want = m ? m[1].split(',') : [];
+  let any = false;
+  secs.forEach(s => { const on = want.includes(s.dataset.sec); s.classList.toggle('show', on); any = any || on; });
+  $('#empty').hidden = any;
+}
+guestView();
+window.addEventListener('hashchange', guestView);
+
+/* Staff: tap the logo 3 times, then the PIN (remembered on this device) */
+let taps = 0, tapTimer = null;
+$('#logo').addEventListener('click', () => {
+  taps++; clearTimeout(tapTimer); tapTimer = setTimeout(() => taps = 0, 1200);
+  if (taps < 3) return;
+  taps = 0;
+  if (store.get('sl-ok') === PIN_HASH) startPicking();
+  else { $('#pinbox').classList.add('show'); $('#pin').value = ''; $('#perr').textContent = ''; setTimeout(() => $('#pin').focus(), 50); }
+});
+async function sha(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+$('#pin').addEventListener('input', async e => {
+  const v = e.target.value.replace(/\D/g, ''); e.target.value = v;
+  if (v.length < 4) return;
+  if (await sha(v) === PIN_HASH) { store.set('sl-ok', PIN_HASH); $('#pinbox').classList.remove('show'); startPicking(); }
+  else { $('#perr').textContent = 'That PIN is not right.'; e.target.value = ''; }
+});
+$('#pcancel').onclick = () => $('#pinbox').classList.remove('show');
+
+function startPicking() { document.body.classList.add('picking'); document.querySelectorAll('.asec details').forEach(d => d.open = false); update(); }
+$('#aexit').onclick = () => { document.body.classList.remove('picking'); document.querySelectorAll('.asec details').forEach(d => d.open = true); guestView(); };
+document.addEventListener('change', e => { if (e.target.closest('.pick')) { e.target.closest('.asec').classList.toggle('chosen', e.target.checked); update(); } });
+
+function greet() {
+  let h = new Date().getHours();
+  try { h = +new Intl.DateTimeFormat('en-GB', {hour: 'numeric', hourCycle: 'h23', timeZone: 'Asia/Kolkata'}).format(new Date()); } catch (e) {}
+  return h >= 5 && h < 12 ? 'Good Morning,' : h >= 12 && h < 17 ? 'Good Afternoon,' : 'Good Evening,';
+}
+function list(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+function update() {
+  const chosen = secs.filter(s => s.querySelector('.pick input').checked);
+  $('#acount').textContent = chosen.length ? chosen.length + (chosen.length === 1 ? ' section ticked' : ' sections ticked') : 'Tick the sections to send';
+  $('#asend').classList.toggle('off', !chosen.length);
+  if (!chosen.length) return;
+  const link = location.origin + location.pathname + '#show=' + chosen.map(s => s.dataset.sec).join(',');
+  const what = list(chosen.map(s => s.dataset.label));
+  const text = greet() + '\n\nAs requested, here are the details and prices for ' + what + ' for your celebration in Kasauli:\n\n' + link +
+    '\n\nDo let us know if you have any questions. We would be happy to help.\n\nWarm regards,\nMichael & Shikha\nThe Select – Destination Weddings';
+  $('#asend').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+}
+$('#asend').addEventListener('click', update);
+}
+</script>
+</body></html>
