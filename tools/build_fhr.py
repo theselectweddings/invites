@@ -97,7 +97,7 @@ def page(v):
         '</div>' + note('Our team: 1 room at the wedding resort and 3 rooms at a nearby hotel, with all meals at the venue · 4 shadows and 6 operations staff.'))
 
     decor = (
-        '<div class="price"><b>Approx. ₹10,00,000</b><span>Design specific</span></div>'
+        '<div class="price"><b>From ₹9,00,000</b><span>Design specific</span></div>'
         '<p class="body">We get to the heart of who you are and turn it into an experience true to you. We develop a concept grounded in your values, then build a blueprint for everything, from space design and lighting to florals, textiles and centrepieces.</p>'
         '<div class="tiles">' + ''.join(f'<div class="tile"><b>{t}</b><span>{d}</span></div>' for t, d in DECOR[v]) + '</div>'
         + note('Each design is custom tailored, so your celebration is as unique as you are.'))
@@ -274,14 +274,14 @@ def page(v):
 <section class="sec"><span class="eyebrow">The package</span><h2>Planning, décor &amp; sound</h2><p class="lead">Tap a chapter to see it in full.</p></section>
 <div class="chaps">
 {chap('Wedding planning', 'Planning fee ₹3,25,000 · team of 10', '', planning, 'I')}
-{chap('Décor', 'Approx. ₹10,00,000 · design specific', '', decor, 'II')}
+{chap('Décor', 'From ₹9,00,000 · design specific', '', decor, 'II')}
 {chap('DJ, light &amp; sound', '₹1,75,000 for both days', '', dj, 'III')}
 </div>
 <div class="build">
   <h3>Build your package</h3>
   <p class="body">Tick what you would like. Your estimated total updates as you go.</p>
   <div class="tog locked"><span class="box">✓</span><b>Wedding planning</b><em>₹3,25,000</em><small>Always included</small></div>
-  {ctl(dict(id='decor', name='Décor (approx., design specific)', price=1000000, toggle=True, label='Décor', shown='Approx. ₹10,00,000', on=True))}
+  {ctl(dict(id='decor', name='Décor (design specific)', price=900000, toggle=True, label='Décor', shown='From ₹9,00,000', on=True))}
   {ctl(dict(id='dj', name='DJ, light &amp; sound (2 days)', price=175000, toggle=True, label='DJ, light &amp; sound', shown='₹1,75,000', on=True))}
 </div>
 
