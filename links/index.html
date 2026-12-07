@@ -6,40 +6,148 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Direct Links</title>
 <meta name="apple-mobile-web-app-title" content="Direct Links">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F8F5F0">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="favicon.png">
-<script>
-// Opened from the Home Screen icon (saved with ?go=1): go straight to Direct Links.
-var DEST = "https://claude.ai/artifact/NcqvcsYpDPvTa7NtmPdxLT";
-if (/[?&]go=1/.test(location.search)) { location.replace(DEST); }
-else { try { history.replaceState(null, "", location.pathname + "?go=1"); } catch (e) {} }
-</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
-body{margin:0;min-height:100vh;background:#16120f;color:#F3EDE4;font:17px/1.5 -apple-system,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:32px 24px calc(32px + env(safe-area-inset-bottom));box-sizing:border-box;text-align:center}
-.w{max-width:360px}
-img{width:112px;height:112px;border-radius:25px;box-shadow:0 8px 30px rgba(0,0,0,.45)}
-h1{font:600 32px/1.1 Georgia,serif;margin:22px 0 6px;color:#E2C894}
-p{color:#c9bfb2;margin:0 0 22px}
-ol{text-align:left;background:#221e1a;border:1px solid #3a332c;border-radius:12px;padding:16px 16px 16px 40px;margin:0 0 22px}
-li{margin:6px 0}
-b{color:#F3EDE4}
-svg{vertical-align:-4px}
-a{display:inline-block;color:#1F1B18;background:#E2C894;border-radius:8px;padding:12px 22px;text-decoration:none;font-weight:600}
-small{display:block;margin-top:14px;color:#8f8476;font-size:13px}
+:root{--bg:#F8F5F0;--card:#fff;--ink:#1F1B18;--soft:#6f655c;--line:#e8e0d4;--gold:#B08D57;--goldd:#7A5F36;--sel:#f6eedf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(18px + env(safe-area-inset-top)) max(4vw,16px) 14px}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font:600 34px/1.05 "Cormorant Garamond",serif;margin:0}
+.brand small{color:var(--soft);font-size:14px}
+#q{width:100%;height:44px;margin-top:12px;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:0 14px;font-size:16px}
+main{max-width:860px;margin:0 auto;padding:12px max(4vw,16px) calc(130px + env(safe-area-inset-bottom))}
+.sec h2{font:600 24px/1.1 "Cormorant Garamond",serif;margin:24px 0 10px;display:flex;align-items:center;gap:10px}
+.sec h2 span{font:400 13px Jost,sans-serif;color:var(--soft)}
+.fold{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:1px solid var(--gold);border-radius:8px;padding:16px;margin:24px 0 10px}
+.fold b{font:600 24px/1.1 "Cormorant Garamond",serif;flex:1}.fold small{color:var(--soft);font-size:13px}.fold i{font-style:normal;color:var(--goldd);font-size:20px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.row.on{background:var(--sel);border-color:var(--gold)}
+.row input{width:22px;height:22px;accent-color:#7A5F36;flex:none}
+.row .tx{flex:1}
+.row a.t{display:block;color:var(--ink);text-decoration:none;font-weight:500}
+.row .u{display:block;color:var(--soft);font-size:13px;overflow-wrap:anywhere}
+.tag{font-size:12px;color:var(--goldd);border:1px solid var(--gold);border-radius:99px;padding:1px 8px;margin-left:6px;white-space:nowrap;font-weight:400}
+.ic{width:44px;height:44px;border-radius:6px;color:var(--soft);flex:none;display:grid;place-items:center;text-decoration:none;font-size:18px}
+.msg{color:var(--soft);padding:40px 0;text-align:center}
+.send{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);padding:14px max(4vw,16px) calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;transform:translateY(110%);transition:transform .2s}
+.send.show{transform:none}.send span{flex:1}
+.btn{height:44px;padding:0 16px;border-radius:6px;border:1px solid #E2C894;background:#E2C894;color:#1F1B18;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;text-decoration:none}
+.btn.clear{background:transparent;color:#E2C894}
+.tip{background:#1F1B18;color:#F3EDE4;border-radius:8px;padding:12px 14px;margin-top:14px;font-size:14px;display:none}
+.tip b{color:#E2C894}
+#gate{position:fixed;inset:0;z-index:30;background:#16120f;color:#F3EDE4;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+#gate img{width:96px;height:96px;border-radius:22px}
+#gate h1{color:#E2C894;margin:18px 0 6px}
+#gate p{color:#c9bfb2;margin:0 0 18px}
+#pin{width:180px;height:56px;text-align:center;font-size:28px;letter-spacing:.4em;border-radius:8px;border:1px solid #3a332c;background:#221e1a;color:#F3EDE4}
+#perr{color:#e08a73;min-height:22px;margin-top:10px;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="w">
+<div id="gate"><div>
   <img src="apple-touch-icon.png" alt="">
   <h1>Direct Links</h1>
-  <p>The Select™ · your links, one tap away</p>
-  <ol>
-    <li>Tap <b>Share</b> <svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="#E2C894" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14V2M6 6l4-4 4 4"/><path d="M6 9H3v11h14V9h-3"/></svg> at the bottom of Safari.</li>
-    <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
-    <li>Tap <b>Add</b>. Done!</li>
-  </ol>
-  <a href="https://claude.ai/artifact/NcqvcsYpDPvTa7NtmPdxLT">Open Direct Links now</a>
-  <small>Please open this page in Safari. The icon then always opens your Direct Links.</small>
+  <p>Please enter your PIN</p>
+  <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="PIN">
+  <div id="perr"></div>
+</div></div>
+
+<header class="top">
+  <div class="brand"><h1>Direct Links</h1><small>The Select™ · tick links to send, or tap a name to open it</small></div>
+  <input id="q" type="search" placeholder="Search links" aria-label="Search links">
+  <div class="tip" id="tip">To keep this on your iPhone: tap <b>Share</b>, then <b>Add to Home Screen</b>.</div>
+</header>
+<main id="list"><p class="msg">Loading your links…</p></main>
+<div class="send" id="send">
+  <span id="count">1 link selected</span>
+  <button class="btn clear" id="clr">Clear</button>
+  <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
 </div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+let data = null, sel = new Set(), opened = new Set();
+
+/* PIN (a simple lock to keep casual visitors out; remembered on this device) */
+const PIN_HASH = '0ffe1abd1a08215353c233d6e009613e95eec4253832a761af28ff37ac5a150c';
+async function sha(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+if (store.get('dl-ok') === PIN_HASH) $('#gate').remove(); else setTimeout(() => $('#pin').focus(), 100);
+$('#pin')?.addEventListener('input', async e => {
+  const v = e.target.value.replace(/\D/g, ''); e.target.value = v;
+  if (v.length < 4) { $('#perr').textContent = ''; return; }
+  if (await sha(v) === PIN_HASH) { store.set('dl-ok', PIN_HASH); $('#gate').remove(); }
+  else { $('#perr').textContent = 'That PIN is not right. Please try again.'; e.target.value = ''; }
+});
+
+/* Home Screen tip on iPhone Safari */
+const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+if (/iPhone|iPad/.test(navigator.userAgent) && !standalone) $('#tip').style.display = 'block';
+
+function greet() {
+  let h = new Date().getHours();
+  try { h = +new Intl.DateTimeFormat('en-GB', {hour: 'numeric', hourCycle: 'h23', timeZone: 'Asia/Kolkata'}).format(new Date()); } catch (e) {}
+  return h >= 5 && h < 12 ? 'Good Morning,' : h >= 12 && h < 17 ? 'Good Afternoon,' : 'Good Evening,';
+}
+const all = () => data ? data.sections.flatMap(s => s.links) : [];
+
+function render() {
+  if (!data) return;
+  const q = $('#q').value.trim().toLowerCase();
+  const secs = data.sections.map(s => ({...s, links: s.links.filter(l => !q || (l.title + ' ' + l.url + ' ' + s.name).toLowerCase().includes(q))})).filter(s => s.links.length);
+  $('#list').innerHTML = !secs.length ? '<p class="msg">No links match your search.</p>' : secs.map(s => {
+    const shut = s.fold && !q && !opened.has(s.id);
+    const head = s.fold ? `<button class="fold" data-fold="${esc(s.id)}" aria-expanded="${!shut}"><b>${esc(s.name)}</b><small>${s.links.length} links</small><i>${shut ? '+' : '−'}</i></button>` : `<h2>${esc(s.name)} <span>${s.links.length}</span></h2>`;
+    return '<section class="sec">' + head + (shut ? '' : s.links.map(l => {
+      const u = /^https:\/\//.test(l.url) ? l.url : '#';
+      return `<div class="row${sel.has(l.id) ? ' on' : ''}"><input type="checkbox" data-sel="${esc(l.id)}" ${sel.has(l.id) ? 'checked' : ''} aria-label="Select ${esc(l.title)}">
+        <div class="tx"><a class="t" href="${esc(u)}" target="_blank" rel="noopener">${esc(l.title)}${l.auto ? '<span class="tag">updates weekly</span>' : ''}${l.msg ? '<span class="tag">message ready</span>' : ''}</a><span class="u">${esc(l.url)}</span></div>
+        <a class="ic" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Open ${esc(l.title)}">↗</a></div>`;
+    }).join('')) + '</section>';
+  }).join('');
+  updateSend();
+}
+
+function updateSend() {
+  const picked = all().filter(l => sel.has(l.id));
+  $('#send').classList.toggle('show', picked.length > 0);
+  $('#count').textContent = picked.length === 1 ? '1 link selected' : picked.length + ' links selected';
+  const one = picked.length === 1 && picked[0].msg;
+  let text = one ? (picked[0].msg.includes('{link}') ? picked[0].msg.split('{link}').join(picked[0].url) : picked[0].msg + '\n\n' + picked[0].url)
+    : '{greeting}\n\nPlease find ' + (picked.length === 1 ? 'the link' : 'the links') + ' below:\n\n' + picked.map(l => '*' + l.title + '*\n' + l.url).join('\n\n') + '\n\nWarm regards,\nMichael & Shikha\nThe Select – Destination Weddings';
+  text = text.split('{greeting}').join(greet());
+  $('#wa').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+}
+
+$('#list').addEventListener('change', e => {
+  const id = e.target.dataset.sel; if (!id) return;
+  e.target.checked ? sel.add(id) : sel.delete(id);
+  e.target.closest('.row').classList.toggle('on', e.target.checked); updateSend();
+});
+$('#list').addEventListener('click', e => {
+  const f = e.target.closest('[data-fold]'); if (!f) return;
+  opened.has(f.dataset.fold) ? opened.delete(f.dataset.fold) : opened.add(f.dataset.fold); render();
+});
+$('#q').addEventListener('input', render);
+$('#wa').addEventListener('click', updateSend);
+$('#clr').onclick = () => { sel.clear(); render(); };
+
+fetch('links.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).then(d => { data = d; render(); })
+  .catch(() => { $('#list').innerHTML = '<p class="msg">Your links could not be loaded. Please check your connection and try again.</p>'; });
+}
+</script>
 </body>
 </html>

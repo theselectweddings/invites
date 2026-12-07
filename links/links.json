@@ -1,0 +1,105 @@
+{
+ "sections": [
+  {
+   "id": "welcome",
+   "name": "Welcome & profile",
+   "links": [
+    {
+     "id": "explore",
+     "title": "Welcome to The Select",
+     "url": "https://invite.selectindia.co/explore/",
+     "msg": "{greeting}\n\nThank you so much for reaching out to The Select, and congratulations on your upcoming celebration ✨\n\nWe have put everything about us in one place for you: our story, our company profile and the weddings we have brought to life.\n\n{link}\n\nWe would love to hear about your plans and would be delighted to set up a relaxed discovery call.\n\nWarm regards,\nMichael & Shikha\nThe Select – Destination Weddings"
+    },
+    {
+     "id": "profile",
+     "title": "Company profile (PDF)",
+     "url": "https://invite.selectindia.co/explore/The-Select-Company-Profile.pdf"
+    },
+    {
+     "id": "insta",
+     "title": "Instagram",
+     "url": "https://www.instagram.com/theselectevents"
+    },
+    {
+     "id": "web",
+     "title": "Website",
+     "url": "https://www.selectindia.co"
+    }
+   ]
+  },
+  {
+   "id": "packages",
+   "name": "Packages",
+   "links": [
+    {
+     "id": "bliss",
+     "title": "Elegant Bliss packages",
+     "url": "https://invite.selectindia.co/packages/",
+     "msg": "{greeting}\n\nIt was lovely speaking with you, and thank you for sharing your plans with us ✨\n\nAs promised, here are the details of our wedding package, the fees for each destination, everything that is included, and the services we can arrange for you.\n\n{link}\n\nPlease take your time to go through it, and do let us know if you have any questions. We would be delighted to bring your celebration to life.\n\nWarm regards,\nMichael & Shikha\nThe Select – Destination Weddings"
+    },
+    {
+     "id": "hills-h",
+     "title": "The Hills Edition (H)",
+     "url": "https://invite.selectindia.co/fhr-h/",
+     "auto": true,
+     "msg": "{greeting}\n\nIt was lovely speaking with you. As discussed, here is The Hills Edition: our two-day wedding celebration in Kasauli, planned and looked after by one dedicated team.\n\n{link}\n\nInside, you’ll find the flow of your four events, our décor concepts and the DJ package. Under “Make it your own”, you can add special effects, entertainment, speciality counters and welcome hampers, and the page will show you an estimated total as you go.\n\nYour selection stays saved on your phone, so you can come back to it anytime. When you’re ready, simply tap “Send my selection” and it will reach us on WhatsApp.\n\nWe’d love to walk you through it on a discovery call. Just let us know a time that suits you.\n\nWarm regards,\nMichael & Shikha\nThe Select – Destination Weddings"
+    },
+    {
+     "id": "hills-s",
+     "title": "The Hills Edition (S)",
+     "url": "https://invite.selectindia.co/fhr-s/",
+     "auto": true,
+     "msg": "{greeting}\n\nIt was lovely speaking with you. As discussed, here is The Hills Edition: our two-day wedding celebration in Kasauli, planned and looked after by one dedicated team.\n\n{link}\n\nInside, you’ll find the flow of your four events, including the Anand Karaj, along with our décor concepts and the DJ package. Under “Make it your own”, you can add the Anand Karaj at the resort, special effects, entertainment, speciality counters and welcome hampers, and the page will show you an estimated total as you go.\n\nYour selection stays saved on your phone, so you can come back to it anytime. When you’re ready, simply tap “Send my selection” and it will reach us on WhatsApp.\n\nWe’d love to walk you through it on a discovery call. Just let us know a time that suits you.\n\nWarm regards,\nMichael & Shikha\nThe Select – Destination Weddings"
+    }
+   ]
+  },
+  {
+   "id": "artists",
+   "name": "Artists",
+   "links": [
+    {
+     "id": "artists",
+     "title": "Artists",
+     "url": "https://invite.selectindia.co/artists/"
+    },
+    {
+     "id": "artists-int",
+     "title": "Artist report (internal)",
+     "url": "https://invite.selectindia.co/artists/internal/"
+    }
+   ]
+  },
+  {
+   "id": "weddings",
+   "name": "Wedding invites",
+   "fold": true,
+   "links": [
+    {
+     "id": "w-ankit",
+     "title": "Ankit & Shivangi",
+     "url": "https://invite.selectindia.co/ankit-shivangi/"
+    },
+    {
+     "id": "w-bani",
+     "title": "Bani & Navi",
+     "url": "https://invite.selectindia.co/bani-navi/"
+    },
+    {
+     "id": "w-cheshtha",
+     "title": "Cheshtha & Shubham",
+     "url": "https://invite.selectindia.co/cheshtha-shubham/"
+    },
+    {
+     "id": "w-mehak",
+     "title": "Mehak & Ayush",
+     "url": "https://invite.selectindia.co/mehak-ayush/"
+    },
+    {
+     "id": "w-pihoo",
+     "title": "Pihoo & Krishna",
+     "url": "https://invite.selectindia.co/pihoo-krishna/"
+    }
+   ]
+  }
+ ]
+}
