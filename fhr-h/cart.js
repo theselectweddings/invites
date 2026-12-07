@@ -34,6 +34,11 @@
         '</em><small>' + (line && line.q ? 'Added to your package · tap to remove' : 'Tap to add') + '</small>';
       return;
     }
+    if (c.requires && !cart[c.requires]) {
+      el.className = 'ctl';
+      el.innerHTML = '<small style="display:block;color:#8a8076;font-size:13px;line-height:1.4">' + (c.reqText || 'Add the main service first') + '</small>';
+      return;
+    }
     el.className = 'ctl' + (line ? ' in' : '');
     var h = '<button class="add" type="button">Add</button><div class="on">';
     if (c.opts) {
@@ -55,6 +60,7 @@
   }
 
   function refresh() {
+    Object.keys(cart).forEach(function (id) { var c = CAT[id]; if (c && c.requires && !cart[c.requires]) delete cart[id]; });
     document.querySelectorAll('[data-id]').forEach(render);
     var total = 325000, n = 1, lines = ['<div class="cl"><span>Wedding planning<small>Team of 10 · always included</small></span><b>' + inr(325000) + '</b></div>'],
         msg = ['Wedding planning: ' + inr(325000)];

@@ -167,6 +167,13 @@ def page(v):
         ceremony = chap('Anand Karaj at the resort', 'With a team of 5 Granthis', '1 option',
             '<div class="grp inc"><h4>Includes</h4>' + ul(['A team of 5 Granthis', 'Anand Karaj', 'Kirtan', 'Prashad']) + '</div>'
             + addrow('Anand Karaj at the resort <em>₹31,000</em>', dict(id='akaraj', name='Anand Karaj at the resort (5 Granthis, Kirtan &amp; Prashad)', price=31000, unit='ceremony', max=1)))
+    else:
+        ceremony = chap('Panditji for your wedding', 'Sehrabandi &amp; Pheras, with travel and samagri included', '3 options',
+            '<div class="grp inc"><h4>Includes</h4>' + ul(['Panditji for Sehrabandi and Pheras', 'Travel charges', 'All samagri required for the wedding']) + '</div>'
+            + addrow('Panditji for Sehrabandi &amp; Pheras <em>₹21,000</em>', dict(id='pandit', name='Panditji for Sehrabandi &amp; Pheras (travel &amp; samagri included)', price=21000, unit='ceremony', max=1))
+            + addrow('Morning rituals on the wedding day, such as Havan and Chooda ceremony <em>₹3,100</em>', dict(id='pmorning', name='Panditji · morning rituals on the wedding day (Havan, Chooda ceremony)', price=3100, unit='booking', max=1, requires='pandit', reqText='Add Panditji for Sehrabandi &amp; Pheras first'))
+            + addrow('Panditji on day 1, for Shagun or another evening ritual <em>₹3,100</em>', dict(id='pday1', name='Panditji · day 1 evening ritual (accommodation &amp; meals provided by the family)', price=3100, unit='booking', max=1, requires='pandit', reqText='Add Panditji for Sehrabandi &amp; Pheras first'))
+            + note('When Panditji joins on day 1 as well, his accommodation and meals are to be provided by the family.'))
     roman = ['I', 'II', 'III']
     html = f'''<!DOCTYPE html>
 <html lang="en"><head>
