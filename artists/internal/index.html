@@ -35,6 +35,9 @@ input[type=text]{width:100%;max-width:520px;font:16px Jost,sans-serif;min-height
 .item label{flex:1 1 200px}
 .acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-left:28px;width:100%}
 .acts a{font-size:13px;text-decoration:none;min-height:30px;display:inline-flex;align-items:center;padding:0 10px;border-radius:15px;border:1px solid var(--line);color:var(--ink)}
+.acts a.share{border-color:#3fbf73;color:#6fd99a}
+#shareSel{border-color:#3fbf73;color:#6fd99a}
+#shareSel.off{opacity:.45;pointer-events:none}
 .acts a.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
 .acts .via{font-size:12px;color:#e7c57a;border:1px solid var(--line);border-radius:12px;padding:3px 9px}
 .acts .nt{font-size:12px;color:var(--soft)}
@@ -110,7 +113,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #e7c57a;outline-offse
     <div class="sel" id="sel"></div>
     <div class="pick" id="pick"></div>
   </fieldset>
-  <div class="tools"><button type="button" class="btn main" id="pdf">Create PDF</button></div>
+  <div class="tools"><button type="button" class="btn main" id="pdf">Create PDF</button><a class="btn" id="shareSel" target="_blank" rel="noopener" href="https://wa.me/">Share ticked on WhatsApp</a></div>
   <p class="how">On iPhone: tap Create PDF, then the Share button and Save to Files or WhatsApp. On a Mac or PC: choose "Save as PDF" as the printer. Instagram and YouTube links stay clickable in the PDF.</p>
 </div>
 <p class="previewlabel">Preview</p>
@@ -332,7 +335,7 @@ const chosen=new Set();
 const evt=document.getElementById('evt'),dt=document.getElementById('dt'),ven=document.getElementById('ven');
 const msgFor=n=>{const l=['Hello '+n+',','','Warm greetings from The Select – Destination Weddings. We would love to check your availability and fee for an upcoming wedding we are planning.',''];if(evt.value.trim())l.push('Event: '+evt.value.trim());if(dt.value.trim())l.push('Date: '+dt.value.trim());if(ven.value.trim())l.push('Venue: '+ven.value.trim());if(evt.value.trim()||dt.value.trim()||ven.value.trim())l.push('');l.push('Could you kindly share your availability, fee and what is included? Thank you so much!','','Warm regards,','The Select – Destination Weddings');return l.join('\n').replace(/&/g,'and').replace(/#/g,'No. ')};
 const igHandle=it=>{const u=(it.l.find(x=>/instagram\.com/.test(x[1]))||[])[1];if(!u)return '';const m=u.match(/instagram\.com\/([^/?#]+)/);return m?m[1]:''};
-const acts=it=>{const c=CONTACTS[it.n]||{};const h=igHandle(it);let a=`<span class="via">Via ${esc((SOURCES[it.n]||['Select roster']).join(', '))}</span>`;if(c.wa)a+=`<a class="wa" target="_blank" rel="noopener" data-wa="${esc(c.wa)}" data-n="${esc(it.n)}" href="https://wa.me/${esc(c.wa)}">WhatsApp</a>`;if(c.email)a+=`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`;if(h)a+=`<a target="_blank" rel="noopener" href="https://ig.me/m/${esc(h)}">Instagram DM</a>`;if(c.note)a+=`<span class="nt">${esc(c.note)}</span>`;return `<div class="acts">${a}</div>`};
+const acts=it=>{const c=CONTACTS[it.n]||{};const h=igHandle(it);let a=`<span class="via">Via ${esc((SOURCES[it.n]||['Select roster']).join(', '))}</span>`;if(c.wa)a+=`<a class="wa" target="_blank" rel="noopener" data-wa="${esc(c.wa)}" data-n="${esc(it.n)}" href="https://wa.me/${esc(c.wa)}">WhatsApp artist</a>`;if(c.email)a+=`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`;if(h)a+=`<a target="_blank" rel="noopener" href="https://ig.me/m/${esc(h)}">Instagram DM</a>`;if(c.note)a+=`<span class="nt">${esc(c.note)}</span>`;a+=`<a class="share" target="_blank" rel="noopener" data-n="${esc(it.n)}" href="https://wa.me/">Share on WhatsApp</a>`;return `<div class="acts">${a}</div>`};
 const q=document.getElementById('q');
 const inBudget=(v,b)=>{if(b==='all')return true;if(v==null)return false;const r=budgets.find(x=>x[0]===b);return v>r[2]&&v<=r[3]};
 const key=(c,it)=>c.id+'|'+it.n;
@@ -343,7 +346,7 @@ function list(){const p=pool();
  pick.innerHTML=p.length?p.map(({c,items})=>`<h4>${esc(c.name)}</h4>`+items.map(it=>`<div class="item"><label><input type="checkbox" data-k="${esc(key(c,it))}" ${chosen.has(key(c,it))?'checked':''}><span>${esc(it.n)}<br><small>${esc(it.p||'Rate on request')}</small></span></label>${acts(it)}</div>`).join('')).join(''):'<p class="count">No artists match.</p>';
  render()}
 function render(){const p=cats.map(c=>({c,items:c.items.filter(it=>chosen.has(key(c,it)))})).filter(x=>x.items.length);
- const n=p.reduce((a,x)=>a+x.items.length,0);count.textContent=n+' selected';
+ const n=p.reduce((a,x)=>a+x.items.length,0);count.textContent=n+' selected';document.getElementById('shareSel').classList.toggle('off',!n);
  document.getElementById('sel').innerHTML=p.map(({c,items})=>items.map(it=>`<button type="button" data-k="${esc(key(c,it))}" title="Remove">${esc(it.n)}<span aria-hidden="true">×</span></button>`).join('')).join('');
  const single=p.length===1;
  const links=it=>it.l.length?it.l.map(([l,u])=>`<a href="${esc(u)}">${esc(l)} ↗</a>`).join(' '):'<span class="muted">Videos on request</span>';
@@ -353,6 +356,12 @@ function render(){const p=cats.map(c=>({c,items:c.items.filter(it=>chosen.has(ke
  document.getElementById('pdf').disabled=!n;
  try{document.title=(title.value||'Artist report')+' · The Select'}catch(e){}}
 q.addEventListener('input',list);
+const CATOF={};cats.forEach(c=>c.items.forEach(it=>CATOF[it.n]=[c,it]));
+const clean=t=>String(t).replace(/&/g,'and').replace(/#/g,'No. ');
+const shareBlock=n=>{const [c,it]=CATOF[n];const l=['*'+it.n+'*',c.name,'Rate: '+(it.p||'On request')];it.f.forEach(x=>l.push('• '+x));it.l.forEach(([k,u])=>l.push(k+': '+u));return l.map(clean).join('\n')};
+const shareText=names=>[names.length>1?'Artist suggestions from The Select – Destination Weddings':'Artist suggestion from The Select – Destination Weddings','',names.map(shareBlock).join('\n\n'),'','Artist rates are exclusive of Travel and Stay | Food and Beverage | Tech and Sound.'].join('\n');
+pick.addEventListener('click',e=>{const s=e.target.closest('a.share');if(s){s.href='https://wa.me/?text='+encodeURIComponent(shareText([s.dataset.n]))}});
+document.getElementById('shareSel').addEventListener('click',e=>{const names=cats.flatMap(c=>c.items.filter(it=>chosen.has(key(c,it))).map(it=>it.n));if(!names.length){e.preventDefault();return}e.currentTarget.href='https://wa.me/?text='+encodeURIComponent(shareText(names))});
 pick.addEventListener('click',e=>{const a=e.target.closest('a.wa');if(!a)return;a.href='https://wa.me/'+a.dataset.wa+'?text='+encodeURIComponent(msgFor(a.dataset.n))});
 document.getElementById('sel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chosen.delete(b.dataset.k);list()});
 catBox.addEventListener('change',list);srcBox.addEventListener('change',list);budBox.addEventListener('change',list);title.addEventListener('input',render);
