@@ -61,7 +61,7 @@ def section_html(s):
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
 <div class="hd"><img src="{U('explore/img/logo-dark.png')}"><span>The Hills Edition · Add-ons</span></div>
 <h1>{e(s['title'])}</h1><p class="sub">{sub}</p>{body}
-<div class="ft"><span>The Select™ · Destination Weddings · Best Wedding Planner, five years in a row</span><span>+91 98882 92868 · weddings@selectindia.co</span></div>
+<div class="ft"><span>+91 98882 92868 · weddings@selectindia.co</span></div>
 </body></html>"""
 
 async def main():
