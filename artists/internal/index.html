@@ -28,7 +28,8 @@ legend{padding:0 6px;color:var(--gold);font-size:13px;letter-spacing:.12em;text-
 .chip:has(input:checked){border-color:var(--gold);color:var(--ink)}
 input[type=text]{width:100%;max-width:520px;font:16px Jost,sans-serif;min-height:46px;padding:0 16px;border-radius:23px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .pick{border-top:1px solid var(--line);margin-top:10px;padding:8px 4px 4px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));column-gap:24px;align-content:start}
-.pick h4{grid-column:1/-1}
+.pick h4{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pick h4 .grp{font:500 12px Jost,sans-serif;letter-spacing:.04em;text-transform:none;color:var(--gold);background:transparent;border:1px solid var(--gold);border-radius:999px;padding:5px 12px;cursor:pointer}
 .pick h4{font:500 12px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:12px 0 4px;padding-top:8px;border-top:1px solid var(--line)}
 .pick h4:first-child{border-top:0;padding-top:0;margin-top:4px}
 .item{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 10px;padding:4px 0;break-inside:avoid}
@@ -129,7 +130,11 @@ const cats=[{"id": "dj-bands", "name": "DJ-based bands", "sub": "A DJ with live 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const budgets=[['all','All budgets',-1,1e9],['u1','Up to ₹1 lakh',-1,1],['b13','₹1–3 lakh',1,3],['b38','₹3–8 lakh',3,8],['b8','₹8 lakh and above',8,1e9]];
 const catBox=document.getElementById('cats'),budBox=document.getElementById('bud'),pick=document.getElementById('pick'),paper=document.getElementById('paper'),count=document.getElementById('count'),title=document.getElementById('title');
-catBox.innerHTML=cats.map(c=>`<label class="chip"><input type="checkbox" value="${c.id}">${esc(c.name)}</label>`).join('');
+const REC=["Bang Dudes", "Filmee", "Classico Naina", "DJ EMN", "Taishul on Percussion", "DJ Hitesh", "DJ Zaar", "Veronika × Taishul", "DJ Sukhbir", "Walter Scalzone", "Joy – The Band", "Nizami Brothers", "Storyteller", "Patiala Mehfil", "Dastaan", "Amrit Wadali", "Jasnoor Dhawan", "MC Gurjeet", "Yuvraj Hans", "Akasa Singh", "Meet Bros", "Twin Strings"];
+const GOF={};cats.forEach(c=>c.items.forEach(it=>GOF[it.n]=[c,it]));
+const RECG={id:'recommended',name:'Our recommendations',items:REC.filter(n=>GOF[n]).map(n=>GOF[n][1])};
+const allG=[RECG,...cats];
+catBox.innerHTML=allG.map(c=>`<label class="chip"><input type="checkbox" value="${c.id}">${esc(c.name)}</label>`).join('');
 budBox.innerHTML=budgets.map(([id,l],i)=>`<label class="chip"><input type="radio" name="b" value="${id}" ${i?'':'checked'}>${l}</label>`).join('');
 const CONTACTS={
 "Bang Dudes": {
@@ -343,12 +348,12 @@ const igHandle=it=>{const u=(it.l.find(x=>/instagram\.com/.test(x[1]))||[])[1];i
 const acts=it=>{const c=CONTACTS[it.n]||{};const h=igHandle(it);let a=`<span class="via">Via ${esc((SOURCES[it.n]||['Select roster']).join(', '))}</span>`;if(c.wa)a+=`<a class="wa" target="_blank" rel="noopener" data-wa="${esc(c.wa)}" data-n="${esc(it.n)}" href="https://wa.me/${esc(c.wa)}">WhatsApp artist</a>`;if(c.email)a+=`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`;if(h)a+=`<a target="_blank" rel="noopener" href="https://ig.me/m/${esc(h)}">Instagram DM</a>`;if(c.note)a+=`<span class="nt">${esc(c.note)}</span>`;a+=`<a class="share" target="_blank" rel="noopener" data-n="${esc(it.n)}" href="https://wa.me/">Share on WhatsApp</a>`;return `<div class="acts">${a}</div>`};
 const q=document.getElementById('q');
 const inBudget=(v,b)=>{if(b==='all')return true;if(v==null)return false;const r=budgets.find(x=>x[0]===b);return v>r[2]&&v<=r[3]};
-const key=(c,it)=>c.id+'|'+it.n;
+const key=(c,it)=>it.n;
 const pool=()=>{const on=[...catBox.querySelectorAll('input:checked')].map(i=>i.value);const b=budBox.querySelector('input:checked').value;const t=q.value.trim().toLowerCase();
  const so=[...srcBox.querySelectorAll('input:checked')].map(i=>i.value);
- return cats.filter(c=>!on.length||on.includes(c.id)).map(c=>({c,items:c.items.filter(it=>inBudget(it.v,b)&&(!so.length||(SOURCES[it.n]||['Select roster']).some(x=>so.includes(x)))&&(!t||(it.n+' '+it.f.join(' ')).toLowerCase().includes(t)))})).filter(x=>x.items.length)};
+ return allG.filter(c=>!on.length||on.includes(c.id)).map(c=>({c,items:c.items.filter(it=>inBudget(it.v,b)&&(!so.length||(SOURCES[it.n]||['Select roster']).some(x=>so.includes(x)))&&(!t||(it.n+' '+it.f.join(' ')).toLowerCase().includes(t)))})).filter(x=>x.items.length)};
 function list(){const p=pool();
- pick.innerHTML=p.length?p.map(({c,items})=>`<h4>${esc(c.name)}</h4>`+items.map(it=>`<div class="item"><label><input type="checkbox" data-k="${esc(key(c,it))}" ${chosen.has(key(c,it))?'checked':''}><span>${esc(it.n)}<br><small>${esc(it.p||'Rate on request')}</small></span></label>${acts(it)}</div>`).join('')).join(''):'<p class="count">No artists match.</p>';
+ pick.innerHTML=p.length?p.map(({c,items})=>{const all=items.every(it=>chosen.has(key(c,it)));return `<h4><span>${esc(c.name)}</span><button type="button" class="grp" data-g="${c.id}">${all?'Clear group':'Select all '+items.length}</button></h4>`+items.map(it=>`<div class="item"><label><input type="checkbox" data-k="${esc(key(c,it))}" ${chosen.has(key(c,it))?'checked':''}><span>${esc(it.n)}<br><small>${esc(it.p||'Rate on request')}${c.id==='recommended'?' · '+esc(GOF[it.n][0].name):''}</small></span></label>${acts(it)}</div>`).join('')}).join(''):'<p class="count">No artists match.</p>';
  render()}
 function render(){const p=cats.map(c=>({c,items:c.items.filter(it=>chosen.has(key(c,it)))})).filter(x=>x.items.length);
  const n=p.reduce((a,x)=>a+x.items.length,0);count.textContent=n+' selected';document.getElementById('shareSel').classList.toggle('off',!n);document.getElementById('dockN').textContent=n+' selected';
@@ -370,7 +375,8 @@ document.getElementById('shareSel').addEventListener('click',e=>{const names=cat
 pick.addEventListener('click',e=>{const a=e.target.closest('a.wa');if(!a)return;a.href='https://wa.me/'+a.dataset.wa+'?text='+encodeURIComponent(msgFor(a.dataset.n))});
 document.getElementById('sel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chosen.delete(b.dataset.k);list()});
 catBox.addEventListener('change',list);srcBox.addEventListener('change',list);budBox.addEventListener('change',list);title.addEventListener('input',render);
-pick.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;e.target.checked?chosen.add(k):chosen.delete(k);render()});
+pick.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;e.target.checked?chosen.add(k):chosen.delete(k);list()});
+pick.addEventListener('click',e=>{const b=e.target.closest('button.grp');if(!b)return;const g=pool().find(x=>x.c.id===b.dataset.g);if(!g)return;const all=g.items.every(it=>chosen.has(key(g.c,it)));g.items.forEach(it=>all?chosen.delete(key(g.c,it)):chosen.add(key(g.c,it)));list()});
 document.getElementById('all').addEventListener('click',()=>{pick.querySelectorAll('input[data-k]').forEach(i=>{i.checked=true;chosen.add(i.dataset.k)});render()});
 document.getElementById('none').addEventListener('click',()=>{pick.querySelectorAll('input[data-k]').forEach(i=>{i.checked=false});chosen.clear();render()});
 document.getElementById('pdf').addEventListener('click',()=>window.print());
