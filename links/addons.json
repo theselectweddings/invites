@@ -1,0 +1,301 @@
+[
+ {
+  "id": "pandit",
+  "title": "Panditji for your wedding",
+  "label": "Panditji",
+  "items": [
+   {
+    "name": "Panditji for Sehrabandi & Pheras",
+    "detail": "Includes travel and all samagri for the wedding",
+    "price": "₹21,000"
+   },
+   {
+    "name": "Morning rituals on the wedding day",
+    "detail": "Such as Havan and Chooda ceremony",
+    "price": "₹3,100"
+   },
+   {
+    "name": "Panditji on day 1",
+    "detail": "For Shagun or another evening ritual",
+    "price": "₹3,100"
+   }
+  ],
+  "notes": [
+   "When Panditji joins on day 1 as well, his accommodation and meals are to be provided by the family."
+  ]
+ },
+ {
+  "id": "akaraj",
+  "title": "Anand Karaj at the resort",
+  "label": "Anand Karaj",
+  "items": [
+   {
+    "name": "Anand Karaj at the resort",
+    "detail": "A team of 5 Granthis, Anand Karaj, Kirtan and Prashad",
+    "price": "₹31,000"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "fx",
+  "title": "Special effects",
+  "label": "special effects",
+  "items": [
+   {
+    "name": "Pyros",
+    "detail": "10 cold pyro shots",
+    "price": "₹8,000",
+    "img": "fhr-h/img/fx_0.jpg"
+   },
+   {
+    "name": "Dry ice",
+    "detail": "10 units",
+    "price": "₹8,000",
+    "img": "fhr-h/img/fx_1.jpg"
+   },
+   {
+    "name": "Coloured smoke",
+    "detail": "10 smoke bombs",
+    "price": "₹7,500",
+    "img": "fhr-h/img/fx_2.jpg"
+   },
+   {
+    "name": "Flower shower",
+    "detail": "2 units",
+    "price": "₹16,000",
+    "img": "fhr-h/img/fx_3.jpg"
+   },
+   {
+    "name": "Coloured sky shots",
+    "detail": "One show",
+    "price": "₹60,000",
+    "img": "fhr-h/img/fx_4.jpg"
+   },
+   {
+    "name": "Electric fireworks",
+    "detail": "60 or 90 seconds",
+    "price": "60 sec ₹21,000 · 90 sec ₹31,000",
+    "img": "fhr-h/img/fx_5.jpg"
+   },
+   {
+    "name": "Confetti guns",
+    "detail": "Per gun",
+    "price": "₹6,000",
+    "img": "fhr-h/img/fx_6.jpg"
+   },
+   {
+    "name": "Victoria carriage",
+    "detail": "Including décor",
+    "price": "₹30,000",
+    "img": "fhr-h/img/fx_7.jpg"
+   },
+   {
+    "name": "Transparent bubble effect",
+    "detail": "Per event",
+    "price": "₹15,000",
+    "img": "fhr-h/img/fx_8.jpg"
+   },
+   {
+    "name": "Vintage car",
+    "detail": "Pearl white or cherry red",
+    "price": "₹40,000",
+    "img": "fhr-h/img/fx_9.jpg"
+   }
+  ],
+  "notes": [
+   "A travel charge of ₹4,000 is added once for special effects",
+   "Hotel approval required for fireworks",
+   "A designated area is needed for other effects"
+  ]
+ },
+ {
+  "id": "ent",
+  "title": "Entertainment",
+  "label": "entertainment",
+  "items": [
+   {
+    "name": "Female dhol players",
+    "detail": "Minimum 4 players · 4 hours",
+    "price": "₹10,000 per player",
+    "img": "fhr-h/img/s06_0.jpg"
+   },
+   {
+    "name": "Celebrity dhol players",
+    "detail": "Minimum 4 players · 4 hours",
+    "price": "₹5,000 per player",
+    "img": "fhr-h/img/s06_1.jpg"
+   },
+   {
+    "name": "Traditional dhol players",
+    "detail": "1–2 players · 8 hours",
+    "price": "₹2,500 per player",
+    "img": "fhr-h/img/s06_2.jpg"
+   },
+   {
+    "name": "Malwai Gidda group",
+    "detail": "6 artists with sound · 2–3 hours",
+    "price": "₹40,000",
+    "img": "fhr-h/img/s06_3.jpg"
+   },
+   {
+    "name": "Punjabi folk singers",
+    "detail": "Group of 4–5 · 2–3 hours",
+    "price": "₹40,000",
+    "img": "fhr-h/img/s06_4.jpg"
+   },
+   {
+    "name": "Safa tying",
+    "detail": "Tying only ₹100 · groom’s safa ₹2,100 and turban team travel ₹4,000 added",
+    "price": "From ₹300 per turban, with fabric",
+    "img": "fhr-h/img/s06_5.jpg"
+   },
+   {
+    "name": "Baraat band",
+    "detail": "11 pieces with horse",
+    "price": "₹35,000",
+    "img": "fhr-h/img/s06_6.jpg"
+   },
+   {
+    "name": "Interactive painting",
+    "detail": "Live painting activity for guests",
+    "price": "₹12,000",
+    "img": "fhr-h/img/s06_7.jpg"
+   },
+   {
+    "name": "Live event painting",
+    "detail": "2–3 hour session · single frame",
+    "price": "₹45,000 onwards",
+    "img": "fhr-h/img/s06_8.jpg"
+   }
+  ],
+  "notes": [
+   "Travel to Kasauli is charged extra."
+  ]
+ },
+ {
+  "id": "counters",
+  "title": "Speciality counters",
+  "label": "speciality counters",
+  "items": [
+   {
+    "name": "Anil Chat, Ambala",
+    "detail": "Minimum 4 stalls",
+    "price": "₹15,000 per stall",
+    "img": "fhr-h/img/s07_0.jpg"
+   },
+   {
+    "name": "Chandigarh chaat",
+    "detail": "Minimum 4 stalls",
+    "price": "₹14,000 per stall",
+    "img": "fhr-h/img/s07_1.jpg"
+   },
+   {
+    "name": "Sagar Ratna South Indian",
+    "detail": "Selection of 7 dishes",
+    "price": "₹50,000",
+    "img": "fhr-h/img/s07_2.jpg"
+   },
+   {
+    "name": "Wadera Fruits",
+    "detail": "Selection of 12 fruits",
+    "price": "On request",
+    "img": "fhr-h/img/s07_3.jpg"
+   },
+   {
+    "name": "Fruits by Samual",
+    "detail": "Selection of 12 fruits",
+    "price": "On request",
+    "img": "fhr-h/img/s07_4.jpg"
+   },
+   {
+    "name": "Shahtoot",
+    "detail": "Priced by set-up and serving style",
+    "price": "On request",
+    "img": "fhr-h/img/s07_5.jpg"
+   },
+   {
+    "name": "Fun food",
+    "detail": "Popcorn, gola, cotton candy, sugarcane",
+    "price": "₹12,000 – ₹15,000 per stall",
+    "img": "fhr-h/img/s07_6.jpg"
+   },
+   {
+    "name": "Tea stall",
+    "detail": "12 hours",
+    "price": "₹15,000",
+    "img": "fhr-h/img/s07_7.jpg"
+   },
+   {
+    "name": "Gourmet culinary",
+    "detail": "Pan-Asian, Mediterranean, Arabic",
+    "price": "On request",
+    "img": "fhr-h/img/s07_8.jpg"
+   }
+  ],
+  "notes": [
+   "All prices for 150 guests",
+   "Transport of ₹10,000 is added for each priced counter"
+  ]
+ },
+ {
+  "id": "hampers",
+  "title": "Welcome hampers",
+  "label": "welcome hampers",
+  "items": [
+   {
+    "name": "Paper bag hamper",
+    "detail": "",
+    "price": "₹550 per hamper",
+    "img": "fhr-h/img/s08_0.jpg"
+   },
+   {
+    "name": "Jute bag hamper",
+    "detail": "",
+    "price": "₹650 per hamper",
+    "img": "fhr-h/img/s08_1.jpg"
+   }
+  ],
+  "notes": [
+   "Each hamper includes 1 welcome card, 2 soft drinks, 2 fruit juices, 3 kinds of biscuits, 2 kinds of chocolates, 1 Polo mint, 1 chips and 1 nachos",
+   "Upgrades priced on actuals · customisation available"
+  ]
+ },
+ {
+  "id": "bar",
+  "title": "Signature molecular bar",
+  "label": "the molecular bar",
+  "img": "fhr-h/img/s09_0.jpg",
+  "items": [
+   {
+    "name": "Single event",
+    "detail": "",
+    "price": "₹90,000"
+   },
+   {
+    "name": "Two events, same day",
+    "detail": "",
+    "price": "₹1,25,000"
+   },
+   {
+    "name": "Three events over 2 days",
+    "detail": "",
+    "price": "₹1,75,000"
+   },
+   {
+    "name": "Four events over 2 days",
+    "detail": "",
+    "price": "₹2,10,000"
+   },
+   {
+    "name": "Fresh coconut counter",
+    "detail": "Per event, including travel, accommodation and meals",
+    "price": "₹25,000"
+   }
+  ],
+  "notes": [
+   "Theme-based bar with 3 bartenders and 1 bar manager",
+   "Red Bull, tonic water and ginger ale charged on actuals"
+  ]
+ }
+]

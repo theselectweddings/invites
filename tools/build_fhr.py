@@ -24,7 +24,9 @@ def ctl(cfg):
     CATALOG[cfg['id']] = cfg
     return f'<div class="ctl" data-id="{cfg["id"]}"></div>'
 
+REC = {}
 def cards(items, slide, tall=False):
+    REC[slide] = [(it[0], it[1], it[2], f'fhr-h/img/{slide}_{i}.jpg') for i, it in enumerate(items)]
     out = '<div class="cards tall">' if tall else '<div class="cards">'
     for i, it in enumerate(items):
         name, detail, price = it[:3]
@@ -340,19 +342,35 @@ def addons_page(secs):
     ADDON_SECS[:] = secs
 
 def write_addons():
-    h = (ROOT / 'fhr-h' / 'index.html').read_text()
-    css = h[h.index('<style>') + 7:h.index('</style>')]
-    blocks = ''
-    for sid, label, html in ADDON_SECS:
-        html = re.sub(r'<div class="ctl" data-id="[^"]*"></div>', '', html)
-        html = html.replace('<details class="chap">', '<details class="chap" open>', 1)
-        blocks += f'<div class="asec" data-sec="{sid}" data-label="{label}"><label class="pick"><input type="checkbox" value="{sid}"> Include</label>{html}</div>\n'
-    (ROOT / 'addons').mkdir(exist_ok=True)
-    (ROOT / 'addons' / 'index.html').write_text(ADDONS.replace('/*CSS*/', css).replace('<!--SECS-->', blocks))
+    """Data for the Add-ons sender in Select Links (links/addons.json): text and PDF."""
+    FIX = {'Safa tying': ('Tying only ₹100 · groom’s safa ₹2,100 and turban team travel ₹4,000 added', 'From ₹300 per turban, with fabric')}
+    it = lambda rec: [dict(name=n, detail=FIX.get(n, (d, p))[0], price=FIX.get(n, (d, p))[1], img=im) for n, d, p, im in rec]
+    data = [
+      dict(id='pandit', title='Panditji for your wedding', label='Panditji', items=[
+        dict(name='Panditji for Sehrabandi & Pheras', detail='Includes travel and all samagri for the wedding', price='₹21,000'),
+        dict(name='Morning rituals on the wedding day', detail='Such as Havan and Chooda ceremony', price='₹3,100'),
+        dict(name='Panditji on day 1', detail='For Shagun or another evening ritual', price='₹3,100')],
+        notes=['When Panditji joins on day 1 as well, his accommodation and meals are to be provided by the family.']),
+      dict(id='akaraj', title='Anand Karaj at the resort', label='Anand Karaj', items=[
+        dict(name='Anand Karaj at the resort', detail='A team of 5 Granthis, Anand Karaj, Kirtan and Prashad', price='₹31,000')], notes=[]),
+      dict(id='fx', title='Special effects', label='special effects', items=it(REC['fx']),
+        notes=['A travel charge of ₹4,000 is added once for special effects', 'Hotel approval required for fireworks', 'A designated area is needed for other effects']),
+      dict(id='ent', title='Entertainment', label='entertainment', items=it(REC['s06']), notes=[TRAVEL]),
+      dict(id='counters', title='Speciality counters', label='speciality counters', items=it(REC['s07']),
+        notes=['All prices for 150 guests', 'Transport of ₹10,000 is added for each priced counter']),
+      dict(id='hampers', title='Welcome hampers', label='welcome hampers', items=[
+        dict(name='Paper bag hamper', detail='', price='₹550 per hamper', img='fhr-h/img/s08_0.jpg'),
+        dict(name='Jute bag hamper', detail='', price='₹650 per hamper', img='fhr-h/img/s08_1.jpg')],
+        notes=['Each hamper includes 1 welcome card, 2 soft drinks, 2 fruit juices, 3 kinds of biscuits, 2 kinds of chocolates, 1 Polo mint, 1 chips and 1 nachos', 'Upgrades priced on actuals · customisation available']),
+      dict(id='bar', title='Signature molecular bar', label='the molecular bar', img='fhr-h/img/s09_0.jpg', items=[
+        dict(name='Single event', detail='', price='₹90,000'), dict(name='Two events, same day', detail='', price='₹1,25,000'),
+        dict(name='Three events over 2 days', detail='', price='₹1,75,000'), dict(name='Four events over 2 days', detail='', price='₹2,10,000'),
+        dict(name='Fresh coconut counter', detail='Per event, including travel, accommodation and meals', price='₹25,000')],
+        notes=['Theme-based bar with 3 bartenders and 1 bar manager', 'Red Bull, tonic water and ginger ale charged on actuals'])]
+    (ROOT / 'links' / 'addons.json').write_text(_json.dumps(data, ensure_ascii=False, indent=1))
 
-ADDONS = (ROOT / 'tools' / 'addons_template.html').read_text()
 
 for v in ('h', 's'):
     page(v)
 write_addons()
-print('built fhr-h, fhr-s and addons')
+print('built fhr-h, fhr-s and links/addons.json')

@@ -51,6 +51,23 @@ main{max-width:860px;margin:0 auto;padding:12px max(4vw,16px) calc(130px + env(s
 #gate p{color:#c9bfb2;margin:0 0 18px}
 #pin{width:180px;height:56px;text-align:center;font-size:28px;letter-spacing:.4em;border-radius:8px;border:1px solid #3a332c;background:#221e1a;color:#F3EDE4}
 #perr{color:#e08a73;min-height:22px;margin-top:10px;font-size:14px}
+
+.addbtn{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:#1F1B18;color:#F3EDE4;border:0;border-radius:8px;padding:16px;margin:20px 0 4px}
+.addbtn b{font:600 24px/1.1 "Cormorant Garamond",serif;color:#E2C894;flex:1}.addbtn small{color:#c9bfb2;font-size:13px}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(20,16,12,.55);display:none;align-items:flex-end;justify-content:center}
+.ov.show{display:flex}
+.panel{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:14px 14px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
+.panel h3{font:600 26px/1.1 "Cormorant Garamond",serif;margin:0 0 4px;display:flex;justify-content:space-between;align-items:center}
+.panel h3 button{background:none;border:0;font-size:28px;color:var(--soft)}
+.panel p{color:var(--soft);font-size:14px;margin:0 0 12px}
+.opt{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:8px}
+.opt input{width:22px;height:22px;accent-color:#7A5F36}
+.opt b{font-weight:500;flex:1}.opt small{color:var(--soft);font-size:13px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.acts a,.acts button{height:48px;border-radius:8px;border:1px solid #7A5F36;font:500 15px Jost,sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.acts a{background:#1F1B18;color:#E2C894;border-color:#1F1B18}.acts button{background:transparent;color:#7A5F36}
+.acts .off{opacity:.4;pointer-events:none}
+#astatus{font-size:13px;color:var(--soft);min-height:20px;margin-top:10px;text-align:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -68,7 +85,14 @@ main{max-width:860px;margin:0 auto;padding:12px max(4vw,16px) calc(130px + env(s
   <input id="q" type="search" placeholder="Search links" aria-label="Search links">
   <div class="tip" id="tip">To keep this on your iPhone: tap <b>Share</b>, then <b>Add to Home Screen</b>.</div>
 </header>
-<main id="list"><p class="msg">Loading your links…</p></main>
+<main><button class="addbtn" id="aopen" type="button"><b>Hills Edition add-ons</b><small>Send prices as text or PDF</small></button><div id="list"><p class="msg">Loading your links…</p></div></main>
+<div class="ov" id="aov"><div class="panel">
+  <h3>Hills Edition add-ons <button id="aclose" aria-label="Close">×</button></h3>
+  <p>Tick what the couple asked about, then send it as a WhatsApp message or a PDF.</p>
+  <div id="aopts"></div>
+  <div class="acts"><a id="atext" class="off" href="#" target="_blank" rel="noopener">Send as text</a><button id="apdf" class="off" type="button">Send as PDF</button></div>
+  <div id="astatus"></div>
+</div></div>
 <div class="send" id="send">
   <span id="count">1 link selected</span>
   <button class="btn clear" id="clr">Clear</button>
@@ -144,6 +168,67 @@ $('#list').addEventListener('click', e => {
 $('#q').addEventListener('input', render);
 $('#wa').addEventListener('click', updateSend);
 $('#clr').onclick = () => { sel.clear(); render(); };
+
+
+/* Hills Edition add-ons: send chosen sections as WhatsApp text or as one PDF */
+let ADD = [];
+fetch('addons.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).then(d => {
+  ADD = d;
+  $('#aopts').innerHTML = d.map(s => `<label class="opt"><input type="checkbox" value="${esc(s.id)}"><b>${esc(s.title)}</b><small>${s.items.length} ${s.items.length === 1 ? 'item' : 'items'}</small></label>`).join('');
+}).catch(() => { $('#aopts').innerHTML = '<p>The add-ons could not be loaded. Please try again.</p>'; });
+$('#aopen').onclick = () => { $('#aov').classList.add('show'); aUpdate(); };
+$('#aclose').onclick = () => $('#aov').classList.remove('show');
+$('#aov').addEventListener('click', e => { if (e.target.id === 'aov') $('#aov').classList.remove('show'); });
+$('#aopts').addEventListener('change', aUpdate);
+const SIGN = '\n\nWarm regards,\nMichael & Shikha\nThe Select – Destination Weddings';
+const listOf = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+function aChosen() { const ids = [...document.querySelectorAll('#aopts input:checked')].map(i => i.value); return ADD.filter(s => ids.includes(s.id)); }
+function aUpdate() {
+  const ch = aChosen();
+  $('#atext').classList.toggle('off', !ch.length); $('#apdf').classList.toggle('off', !ch.length); $('#astatus').textContent = '';
+  if (!ch.length) return;
+  let t = greet() + '\n\nAs requested, here are the details and prices for your celebration in Kasauli:';
+  ch.forEach(s => {
+    t += '\n\n*' + s.title + '*\n' + s.items.map(i => '• ' + i.name + (i.detail ? ' (' + i.detail.charAt(0).toLowerCase() + i.detail.slice(1) + ')' : '') + ': ' + i.price).join('\n');
+    if (s.notes.length) t += '\n' + s.notes.map(n => '_' + n + '_').join('\n');
+  });
+  t += '\n\n_Prices for The Hills Edition in Kasauli · GST as applicable_\n\nDo let us know if you have any questions. We would be happy to help.' + SIGN;
+  $('#atext').href = 'https://wa.me/?text=' + encodeURIComponent(t);
+}
+$('#atext').addEventListener('click', aUpdate);
+let PDFLib = null;
+function loadPdfLib() {
+  return PDFLib ? Promise.resolve(PDFLib) : new Promise((ok, no) => {
+    const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';
+    sc.onload = () => ok(PDFLib = window.PDFLib); sc.onerror = no; document.head.appendChild(sc);
+  });
+}
+$('#apdf').onclick = async () => {
+  const ch = aChosen(); if (!ch.length) return;
+  $('#astatus').textContent = 'Preparing your PDF…';
+  try {
+    const lib = await loadPdfLib();
+    const out = await lib.PDFDocument.create();
+    for (const s of ch) {
+      const bytes = await fetch('pdf/' + s.id + '.pdf?t=' + Date.now()).then(r => r.arrayBuffer());
+      const src = await lib.PDFDocument.load(bytes);
+      (await out.copyPages(src, src.getPageIndices())).forEach(p => out.addPage(p));
+    }
+    out.setTitle('The Hills Edition · Add-ons · The Select');
+    const blob = new Blob([await out.save()], {type: 'application/pdf'});
+    const name = 'The Select - Hills Edition Add-ons.pdf';
+    const file = new File([blob], name, {type: 'application/pdf'});
+    const text = greet() + '\n\nAs requested, please find attached the details and prices for ' + listOf(ch.map(s => s.label)) + ' for your celebration in Kasauli.\n\nDo let us know if you have any questions. We would be happy to help.' + SIGN;
+    if (navigator.canShare && navigator.canShare({files: [file]})) {
+      try { await navigator.share({files: [file], text}); $('#astatus').textContent = 'Choose WhatsApp to send it.'; }
+      catch (e) { $('#astatus').textContent = e.name === 'AbortError' ? '' : 'Sharing did not work. Please try again.'; }
+    } else {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      try { await navigator.clipboard.writeText(text); } catch (e) {}
+      $('#astatus').textContent = 'PDF saved to your Downloads. The message is copied, so you can paste it in WhatsApp and attach the PDF.';
+    }
+  } catch (e) { $('#astatus').textContent = 'The PDF could not be made. Please check your connection and try again.'; }
+};
 
 fetch('links.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).then(d => { data = d; render(); })
   .catch(() => { $('#list').innerHTML = '<p class="msg">Your links could not be loaded. Please check your connection and try again.</p>'; });
