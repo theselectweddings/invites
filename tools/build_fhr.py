@@ -98,6 +98,7 @@ def page(v):
 
     decor = (
         '<div class="price"><b>From ₹9,00,000</b><span>Design specific</span></div>'
+        + note('An indicative price to help you plan. We’ll design your décor together, and the final quote will follow the concepts you select.') +
         '<p class="body">We get to the heart of who you are and turn it into an experience true to you. We develop a concept grounded in your values, then build a blueprint for everything, from space design and lighting to florals, textiles and centrepieces.</p>'
         '<div class="tiles">' + ''.join(f'<div class="tile"><b>{t}</b><span>{d}</span></div>' for t, d in DECOR[v]) + '</div>'
         + note('Each design is custom tailored, so your celebration is as unique as you are.'))
