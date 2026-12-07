@@ -24,13 +24,112 @@
  [style*="font-size: 52px"],[style*="font-size: 48px"],[style*="font-size: 44px"]{font-size:30px!important}
 }
 .demo-flag{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:50;background:#7A5F36;color:#fff;font:500 11px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:99px;opacity:.9}
+
+.m-only{display:none}
+@media (max-width:820px){
+ body{padding-bottom:64px}
+ .m-only{display:flex}
+ .m-hide{display:none!important}
+ /* header: logo + menu button */
+ header.m-hdr{flex-direction:row!important;justify-content:space-between!important;align-items:center!important;padding:10px 16px!important;gap:0!important;position:sticky;top:0;z-index:40;background:#F8F5F0}
+ header.m-hdr img{height:40px!important}
+ header.m-hdr nav{display:none!important}
+ header.m-hdr.open nav{display:flex!important;position:fixed;inset:60px 0 0 0;z-index:60;background:#F8F5F0;flex-direction:column;align-items:center;justify-content:flex-start;gap:26px!important;padding-top:44px;font-size:14px!important}
+ header.m-hdr.open nav a{font-size:14px!important}
+ .m-burger{width:44px;height:44px;align-items:center;justify-content:center;background:none;border:0;color:#1F1B18;cursor:pointer;padding:0}
+ .demo-flag{top:auto!important;bottom:72px;font-size:9px!important;padding:5px 9px!important}
+ /* bottom bar */
+ .m-bar{position:fixed;left:0;right:0;bottom:0;z-index:45;height:56px;box-shadow:0 -1px 0 #D9CFC2}
+ .m-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font:500 12px Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
+ .m-bar .wa{background:#1F1B18;color:#F8F5F0} .m-bar .eq{background:#B08D57;color:#1F1B18}
+ /* type */
+ h1{font-size:30px!important;line-height:1.15!important}
+ h2{font-size:26px!important;line-height:1.2!important}
+ h3{font-size:22px!important}
+ p[style*="font-size: 18px"],p[style*="font-size: 17px"],div[style*="font-size: 18px"]{font-size:15px!important;line-height:1.7!important}
+ [style*="font-size: 52px"],[style*="font-size: 50px"],[style*="font-size: 48px"],[style*="font-size: 46px"],[style*="font-size: 44px"],[style*="font-size: 40px"]{font-size:26px!important}
+ [style*="font-size: 36px"],[style*="font-size: 34px"],[style*="font-size: 32px"]{font-size:22px!important}
+ [style*="font-size: 30px"],[style*="font-size: 28px"]{font-size:20px!important}
+ p[style*="font-style: italic"]{font-size:19px!important;line-height:1.5!important}
+ /* spacing */
+ [style*="padding: 130px"],[style*="padding: 120px"],[style*="padding: 110px"],[style*="padding: 96px"],[style*="padding: 90px"]{padding-top:44px!important;padding-bottom:44px!important}
+ [style*="px 120px"],[style*="px 110px"],[style*="px 100px"],[style*="px 90px"]{padding-bottom:40px!important}
+ [style*="margin-bottom: 72px"],[style*="margin-bottom: 64px"],[style*="margin-bottom: 60px"],[style*="margin-bottom: 56px"],[style*="margin-bottom: 48px"]{margin-bottom:24px!important}
+ [style*="margin: 28px auto 0"],[style*="margin: 36px auto 0"],[style*="margin: 44px auto 0"]{margin-top:18px!important}
+ [style*="margin-top: 40px"],[style*="margin-top: 36px"],[style*="margin-top: 34px"]{margin-top:22px!important}
+ [style*="gap: 120px"],[style*="gap: 100px"],[style*="gap: 80px"]{gap:36px!important}
+ /* heroes */
+ .m-hero > div{height:60vh!important;min-height:380px}
+ [style*="height: 520px"]{height:260px!important}
+ /* stats 2x2 */
+ .m-stats{grid-template-columns:1fr 1fr!important}
+ .m-stats > div{padding:16px 6px!important}
+ .m-stats [style*="font-size"]{font-size:26px!important}
+ .m-stats > div > div:last-child{font-size:10px!important}
+ /* service cards 2x2 */
+ .m-cards{grid-template-columns:1fr 1fr!important}
+ .m-cards > div{padding:18px 14px!important}
+ .m-cards p{font-size:13px!important;line-height:1.55!important}
+ /* swipe rows */
+ .m-swipe{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;margin-left:-18px!important;margin-right:-18px!important;padding:0 18px 6px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .m-swipe::-webkit-scrollbar{display:none}
+ .m-swipe > *{flex:0 0 80%;scroll-snap-align:center;min-width:0}
+ .m-feat > div{display:flex!important;flex-direction:column;gap:0!important;justify-content:flex-start!important}
+ .m-feat > div > .m-media{order:-1}
+ .m-feat > div > *:not(.m-media){padding:14px 0 0!important}
+ .m-feat [style*="letter-spacing"]{font-size:11px!important}
+ .m-feat a[style*="padding"],.m-feat span[style*="padding"]{padding:9px 12px!important;font-size:10px!important}
+ .m-feat > div > *{margin:0!important}
+ .m-feat img{height:230px!important;width:100%!important;object-fit:cover}
+ .m-feat p{font-size:14px!important;line-height:1.6!important;margin-top:10px!important}
+ .m-feat h3{margin-top:6px!important}
+ .m-dest > *{flex-basis:68%;height:300px!important}
+ .m-dest [style*="left: 28px"]{left:16px!important;right:16px!important;bottom:16px!important}
+ .m-rev > figure{flex-basis:78%}
+ .m-hint{display:block!important;text-align:center;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8A7F74;margin-top:10px}
+ .m-press [style*="font-size: 26px"]{font-size:18px!important;line-height:1.5!important}
+ .m-press{margin-top:36px!important}
+ /* FAQ */
+ details{padding:16px 0!important}
+ details summary{font-size:19px!important}
+ details p{font-size:14px!important;line-height:1.7!important}
+ /* Instagram */
+ .m-ig > div{padding:36px 18px!important}
+ .m-circles{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;gap:14px!important;scrollbar-width:none;margin:22px -18px 0!important;padding:0 18px!important}
+ .m-circles > a{flex:0 0 auto}
+ .m-circles span{width:64px!important;height:64px!important}
+ /* closing call-to-action */
+ .m-cta{padding:0 18px 36px!important}
+ .m-cta > div{padding:44px 22px!important}
+ .m-cta a{padding:14px 22px!important}
+ /* services chapters: picture first, shorter */
+ .m-chap{display:flex!important;flex-direction:column;gap:18px!important}
+ .m-chap > .m-media{order:-1}
+ .m-chap img{aspect-ratio:4/3!important}
+ .m-chap video{aspect-ratio:1/1!important}
+ .m-chap span[style*="text-transform: uppercase"]{font-size:10px!important;padding:7px 10px!important;margin:0 6px 8px 0!important}
+ .m-chap p[style*="margin: 24px 0 30px"]{margin:14px 0 18px!important}
+ /* about */
+ article[style*="grid-template-columns: 300px"]{display:flex!important;flex-direction:column;gap:18px!important}
+ article [style*="height: 380px"]{height:220px!important;width:100%}
+ .m-diff > div{padding:22px 18px!important}
+ /* real weddings: two small columns */
+ .m-grid2{grid-template-columns:1fr 1fr!important;gap:22px 10px!important}
+ .m-grid2 img,.m-grid2 > a > div[style*="height: 440px"]{height:190px!important}
+ .m-grid2 p{margin:10px 0 2px!important;font-size:9px!important;letter-spacing:.14em!important}
+ .m-grid2 h3{font-size:18px!important}
+ .m-chips{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;scrollbar-width:none;margin-left:-18px!important;margin-right:-18px!important;padding:0 18px!important}
+ .m-chips a{flex:0 0 auto;padding:8px 14px!important;font-size:11px!important}
+ /* footer */
+ footer > div{grid-template-columns:1fr 1fr!important;gap:22px 16px!important;padding:36px 18px 30px!important;font-size:13px}
+ footer > div > div:first-child{grid-column:1 / -1}
+}
 </style>
 </head><body>
 <div style="font-family: Jost, system-ui, sans-serif; font-weight: 300; color: #1F1B18; background: #F8F5F0; width: 100%">
-
-<header style="max-width: 1360px; margin: 0 auto; padding: 26px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
-<a href="index.html" aria-label="The Select Weddings home"><img src="img/81012fd357bb02c7a152d9b63a60f5a3.png" alt="The Select Weddings" style="height: 58px; width: auto"></a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 34px; font-size: 13px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; align-items: center">
+<header class="m-hdr" style="max-width: 1360px; margin: 0 auto; padding: 26px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a aria-label="The Select Weddings home" href="index.html"><img alt="The Select Weddings" src="img/81012fd357bb02c7a152d9b63a60f5a3.png" style="height: 58px; width: auto"/></a>
+<button aria-expanded="false" aria-label="Open menu" class="m-only m-burger" type="button"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24" width="24"><path class="l1" d="M3 7h18"></path><path class="l2" d="M3 12h18"></path><path class="l3" d="M3 17h18"></path></svg></button><nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 34px; font-size: 13px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; align-items: center">
 <a href="weddings.html" style="color: #1F1B18; text-decoration: none">Weddings</a>
 <a href="index.html#destinations" style="color: #1F1B18; text-decoration: none">Destinations</a>
 <a href="services.html" style="color: #1F1B18; text-decoration: none">Services</a>
@@ -41,12 +140,12 @@
 </header>
 <section style="padding: 0 40px">
 <div style="position: relative; max-width: 1360px; margin: 0 auto; height: 520px; border-radius: 6px; overflow: hidden; background: #1C1917">
-<img src="img/723d5c7fdc5da0072c8285c5d41450c7.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<img alt="" src="img/723d5c7fdc5da0072c8285c5d41450c7.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/>
 <div style="position: absolute; inset: 0; background: rgba(18,15,13,0.42)"></div>
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #FFFFFF; padding: 0 32px">
 <p style="margin: 0 0 22px; font-size: 13px; font-weight: 400; letter-spacing: 0.36em; text-transform: uppercase">About us</p>
 <div aria-hidden="true" style="width: 56px; height: 1px; background: #D8BF8F; margin-bottom: 26px"></div>
-<h1 style="margin: 0; max-width: 1200px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: 58px; line-height: 1.12">The art of extraordinary celebrations,<br>The magic of memories that last forever</h1>
+<h1 style="margin: 0; max-width: 1200px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: 58px; line-height: 1.12">The art of extraordinary celebrations,<br/>The magic of memories that last forever</h1>
 <p style="margin: 22px 0 0; max-width: 620px; font-size: 18px; line-height: 1.7">Luxury destination wedding planners in Chandigarh and Dubai since 2015.</p>
 </div></div></section>
 <section style="max-width: 980px; margin: 0 auto; padding: 120px 32px 100px; text-align: center"><p style="margin: 0 0 18px; font-size: 12px; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; color: #7A5F36">Our story</p><h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: 50px; line-height: 1.12">Who we are</h2><p style="margin: 22px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 24px; color: #7A5F36">Passion in every detail. Emotion in every moment. And a celebration that feels entirely yours.</p><p style="margin: 22px 0 0; font-size: 18px; line-height: 1.85; color: #4D4540">The Select is an international wedding and event management company with offices in Chandigarh and Dubai. Over the past decade, we have brought more than 500 destination celebrations to life across India, Southeast Asia, the Middle East and Europe — from intimate family gatherings to spectacular multi-day weddings.</p><p style="margin: 22px 0 0; font-size: 18px; line-height: 1.85; color: #4D4540">With our roots in luxury hospitality, we bring the standards of five-star hotels to the art of wedding planning. Every detail is thoughtfully considered, every moment carefully orchestrated, and every celebration approached with genuine warmth.</p><p style="margin: 22px 0 0; font-size: 18px; line-height: 1.85; color: #4D4540">So while we take care of everything behind the scenes, you and your family can be right where you belong, making memories together.</p></section>
@@ -61,27 +160,32 @@
 </div></section>
 <section style="max-width: 1360px; margin: 0 auto; padding: 120px 40px">
 <div style="text-align: center; margin-bottom: 60px"><p style="margin: 0 0 18px; font-size: 12px; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; color: #7A5F36">Why couples choose us</p><h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: 50px; line-height: 1.12">The Select difference</h2></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1px; background: #D9CFC2; border: 1px solid #D9CFC2"><div style="background: #F8F5F0; padding: 40px 34px"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; color: #7A5F36">01</div><h3 style="margin: 12px 0 10px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 26px">A style that is distinctly yours</h3><p style="margin: 0; line-height: 1.75; color: #4D4540">We don’t believe in formula weddings. Every celebration begins with understanding your personalities, preferences and story, and is designed around what makes you unique.</p></div><div style="background: #F8F5F0; padding: 40px 34px"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; color: #7A5F36">02</div><h3 style="margin: 12px 0 10px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 26px">We understand families, not just weddings</h3><p style="margin: 0; line-height: 1.75; color: #4D4540">A destination wedding brings together different generations, personalities and expectations. We know how to bring everyone together, manage the little complexities and make every family feel looked after.</p></div><div style="background: #F8F5F0; padding: 40px 34px"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; color: #7A5F36">03</div><h3 style="margin: 12px 0 10px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 26px">Planning is our strongest foundation</h3><p style="margin: 0; line-height: 1.75; color: #4D4540">Behind every beautiful celebration is an extraordinary amount of planning. From budgets and timelines to vendors, logistics and guest management, everything comes together under one carefully coordinated plan.</p></div><div style="background: #F8F5F0; padding: 40px 34px"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; color: #7A5F36">04</div><h3 style="margin: 12px 0 10px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 26px">Creativity with a finger on the pulse</h3><p style="margin: 0; line-height: 1.75; color: #4D4540">We keep ourselves inspired by the latest in décor, design, food and entertainment, bringing fresh ideas and thoughtful details to every celebration without losing sight of timeless elegance.</p></div><div style="background: #F8F5F0; padding: 40px 34px"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; color: #7A5F36">05</div><h3 style="margin: 12px 0 10px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 26px">Relationships built over the years</h3><p style="margin: 0; line-height: 1.75; color: #4D4540">Our long-standing relationships with leading hotels, venues and trusted vendors across the world allow us to bring together the right people, negotiate better and deliver with confidence.</p></div><div style="background: #F8F5F0; padding: 40px 34px"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; color: #7A5F36">06</div><h3 style="margin: 12px 0 10px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 26px">We arrive as planners and leave as family</h3><p style="margin: 0; line-height: 1.75; color: #4D4540">The best relationships don’t end with the wedding. Over the years, many of our couples have become lifelong friends, and we consider that one of the greatest compliments we can receive.</p></div></div>
+<div class="m-diff" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1px; background: #D9CFC2; border: 1px solid #D9CFC2"><div style="background: #F8F5F0; padding: 40px 34px"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; color: #7A5F36">01</div><h3 style="margin: 12px 0 10px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 26px">A style that is distinctly yours</h3><p style="margin: 0; line-height: 1.75; color: #4D4540">We don’t believe in formula weddings. Every celebration begins with understanding your personalities, preferences and story, and is designed around what makes you unique.</p></div><div style="background: #F8F5F0; padding: 40px 34px"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; color: #7A5F36">02</div><h3 style="margin: 12px 0 10px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 26px">We understand families, not just weddings</h3><p style="margin: 0; line-height: 1.75; color: #4D4540">A destination wedding brings together different generations, personalities and expectations. We know how to bring everyone together, manage the little complexities and make every family feel looked after.</p></div><div style="background: #F8F5F0; padding: 40px 34px"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; color: #7A5F36">03</div><h3 style="margin: 12px 0 10px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 26px">Planning is our strongest foundation</h3><p style="margin: 0; line-height: 1.75; color: #4D4540">Behind every beautiful celebration is an extraordinary amount of planning. From budgets and timelines to vendors, logistics and guest management, everything comes together under one carefully coordinated plan.</p></div><div style="background: #F8F5F0; padding: 40px 34px"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; color: #7A5F36">04</div><h3 style="margin: 12px 0 10px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 26px">Creativity with a finger on the pulse</h3><p style="margin: 0; line-height: 1.75; color: #4D4540">We keep ourselves inspired by the latest in décor, design, food and entertainment, bringing fresh ideas and thoughtful details to every celebration without losing sight of timeless elegance.</p></div><div style="background: #F8F5F0; padding: 40px 34px"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; color: #7A5F36">05</div><h3 style="margin: 12px 0 10px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 26px">Relationships built over the years</h3><p style="margin: 0; line-height: 1.75; color: #4D4540">Our long-standing relationships with leading hotels, venues and trusted vendors across the world allow us to bring together the right people, negotiate better and deliver with confidence.</p></div><div style="background: #F8F5F0; padding: 40px 34px"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; color: #7A5F36">06</div><h3 style="margin: 12px 0 10px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 26px">We arrive as planners and leave as family</h3><p style="margin: 0; line-height: 1.75; color: #4D4540">The best relationships don’t end with the wedding. Over the years, many of our couples have become lifelong friends, and we consider that one of the greatest compliments we can receive.</p></div></div>
 <p style="margin: 60px 0 0; text-align: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px">WedMeGood Users' Choice Award, five years in a row</p>
 <p style="margin: 14px 0 0; text-align: center; font-size: 15px; color: #4D4540">Featured in Forbes India, Bloomberg Hong Kong (Asia Pacific edition), WedMeGood and WeddingSutra · Proud member of the International Association of Destination Wedding Professionals</p>
 </section>
-<section style="padding: 0 40px 100px">
+<section class="m-cta" style="padding: 0 40px 100px">
 <div style="max-width: 1360px; margin: 0 auto; background: #1F1B18; color: #F8F5F0; border-radius: 6px; padding: 90px 40px; text-align: center">
 <div aria-hidden="true" style="width: 56px; height: 1px; background: #B08D57; margin: 0 auto 32px"></div>
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: 50px; line-height: 1.12">Every celebration begins with a discovery call</h2>
 <div style="margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px">
 <a href="contact.html" style="background: #F8F5F0; color: #1F1B18; text-decoration: none; padding: 17px 34px; font-size: 13px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase">Book a discovery call</a>
-<a href="https://wa.me/919888292868?text=Hello%20The%20Select%2C%20we%20would%20love%20to%20plan%20our%20wedding%20with%20you." target="_blank" rel="noopener" style="border: 1px solid #B08D57; color: #F8F5F0; text-decoration: none; padding: 16px 34px; font-size: 13px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase">WhatsApp us</a>
+<a href="https://wa.me/919888292868?text=Hello%20The%20Select%2C%20we%20would%20love%20to%20plan%20our%20wedding%20with%20you." rel="noopener" style="border: 1px solid #B08D57; color: #F8F5F0; text-decoration: none; padding: 16px 34px; font-size: 13px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase" target="_blank">WhatsApp us</a>
 </div></div></section>
 <footer style="background: #16130F; color: #CFC6BB">
 <div style="max-width: 1360px; margin: 0 auto; padding: 72px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px; font-size: 15px; line-height: 1.85">
 <div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; color: #F8F5F0">The Select Weddings</div><div>Luxury destination weddings since 2015</div><div>Chandigarh · Dubai</div></div>
-<div><div style="color: #D8BF8F; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; font-size: 12px; margin-bottom: 8px">Office</div><div>Suite 104 D, Global Business Park<br>Chandigarh 140603, India</div></div>
+<div><div style="color: #D8BF8F; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; font-size: 12px; margin-bottom: 8px">Office</div><div>Suite 104 D, Global Business Park<br/>Chandigarh 140603, India</div></div>
 <div><div style="color: #D8BF8F; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; font-size: 12px; margin-bottom: 8px">Call or WhatsApp</div><div>+91 98882 92868</div><div>+91 98882 78120</div></div>
 <div><div style="color: #D8BF8F; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; font-size: 12px; margin-bottom: 8px">Write to us</div><div>weddings@selectindia.co</div><div>Instagram @theselectevents</div></div>
 </div>
 </footer>
 </div>
+<div class="m-only m-bar"><a class="wa" href="https://wa.me/919888292868?text=Hello%20The%20Select%2C%20we%20would%20love%20to%20plan%20our%20wedding%20with%20you." target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.6 11.6 0 0 1-4.6-4c-.4-.5-1-1.5-1-2.8s.7-2 1-2.3a1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>WhatsApp</a><a class="eq" href="contact.html">Enquire</a></div>
 <div class="demo-flag">Demo · not live</div>
-
+<script>(function(){var h=document.querySelector('header.m-hdr'),b=h&&h.querySelector('.m-burger');
+if(b){b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.style.overflow=o?'hidden':'';});
+h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');document.body.style.overflow='';})});}
+if(window.matchMedia('(max-width:820px)').matches){document.querySelectorAll('details[open]').forEach(function(d){d.removeAttribute('open')});}
+})();</script>
 </body></html>
