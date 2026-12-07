@@ -57,9 +57,7 @@ def section_html(s):
             f'<div class="r"><span><b>{e(i["name"])}</b>' + (f'<small>{e(i["detail"])}</small>' if i['detail'] else '')
             + f'</span><em>{e(i["price"])}</em></div>' for i in s['items']) + '</div>'
     if s['notes']:
-        body += '<div class="notes">' + ''.join(f'<p>· {e(n)}</p>' for n in s['notes'] + ['GST as applicable']) + '</div>'
-    else:
-        body += '<div class="notes"><p>· GST as applicable</p></div>'
+        body += '<div class="notes">' + ''.join(f'<p>· {e(n)}</p>' for n in s['notes']) + '</div>'
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
 <div class="hd"><img src="{U('explore/img/logo-dark.png')}"><span>The Hills Edition · Add-ons</span></div>
 <h1>{e(s['title'])}</h1><p class="sub">{sub}</p>{body}

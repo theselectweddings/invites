@@ -63,7 +63,7 @@ main{max-width:860px;margin:0 auto;padding:12px max(4vw,16px) calc(130px + env(s
 .opt{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:8px}
 .opt input{width:22px;height:22px;accent-color:#7A5F36}
 .opt b{font-weight:500;flex:1}.opt small{color:var(--soft);font-size:13px}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
 .acts a,.acts button{height:48px;border-radius:8px;border:1px solid #7A5F36;font:500 15px Jost,sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
 .acts a{background:#1F1B18;color:#E2C894;border-color:#1F1B18}.acts button{background:transparent;color:#7A5F36}
 .acts .off{opacity:.4;pointer-events:none}
@@ -90,7 +90,7 @@ main{max-width:860px;margin:0 auto;padding:12px max(4vw,16px) calc(130px + env(s
   <h3>Hills Edition add-ons <button id="aclose" aria-label="Close">×</button></h3>
   <p>Tick what the couple asked about, then send it as a WhatsApp message or a PDF.</p>
   <div id="aopts"></div>
-  <div class="acts"><a id="atext" class="off" href="#" target="_blank" rel="noopener">Send as text</a><button id="apdf" class="off" type="button">Send as PDF</button></div>
+  <div class="acts"><a id="atext" class="off" href="#" target="_blank" rel="noopener">Send as text</a><button id="asave" class="off" type="button">Save PDF</button><button id="apdf" class="off" type="button">Share PDF</button></div>
   <div id="astatus"></div>
 </div></div>
 <div class="send" id="send">
@@ -185,14 +185,14 @@ const listOf = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' an
 function aChosen() { const ids = [...document.querySelectorAll('#aopts input:checked')].map(i => i.value); return ADD.filter(s => ids.includes(s.id)); }
 function aUpdate() {
   const ch = aChosen();
-  $('#atext').classList.toggle('off', !ch.length); $('#apdf').classList.toggle('off', !ch.length); $('#astatus').textContent = '';
+  $('#atext').classList.toggle('off', !ch.length); $('#apdf').classList.toggle('off', !ch.length); $('#asave').classList.toggle('off', !ch.length); $('#astatus').textContent = '';
   if (!ch.length) return;
   let t = greet() + '\n\nAs requested, here are the details and prices for your celebration in Kasauli:';
   ch.forEach(s => {
     t += '\n\n*' + s.title + '*\n' + s.items.map(i => '• ' + i.name + (i.detail ? ' (' + i.detail.charAt(0).toLowerCase() + i.detail.slice(1) + ')' : '') + ': ' + i.price).join('\n');
     if (s.notes.length) t += '\n' + s.notes.map(n => '_' + n + '_').join('\n');
   });
-  t += '\n\n_Prices for The Hills Edition in Kasauli · GST as applicable_\n\nDo let us know if you have any questions. We would be happy to help.' + SIGN;
+  t += '\n\n_Prices for The Hills Edition in Kasauli_\n\nDo let us know if you have any questions. We would be happy to help.' + SIGN;
   $('#atext').href = 'https://wa.me/?text=' + encodeURIComponent(t);
 }
 $('#atext').addEventListener('click', aUpdate);
@@ -203,29 +203,39 @@ function loadPdfLib() {
     sc.onload = () => ok(PDFLib = window.PDFLib); sc.onerror = no; document.head.appendChild(sc);
   });
 }
-$('#apdf').onclick = async () => {
-  const ch = aChosen(); if (!ch.length) return;
+async function makePdf() {
+  const ch = aChosen(); if (!ch.length) return null;
   $('#astatus').textContent = 'Preparing your PDF…';
+  const lib = await loadPdfLib();
+  const out = await lib.PDFDocument.create();
+  for (const s of ch) {
+    const bytes = await fetch('pdf/' + s.id + '.pdf?t=' + Date.now()).then(r => r.arrayBuffer());
+    const src = await lib.PDFDocument.load(bytes);
+    (await out.copyPages(src, src.getPageIndices())).forEach(p => out.addPage(p));
+  }
+  out.setTitle('The Hills Edition · Add-ons · The Select');
+  const blob = new Blob([await out.save()], {type: 'application/pdf'});
+  const text = greet() + '\n\nAs requested, please find attached the details and prices for ' + listOf(ch.map(s => s.label)) + ' for your celebration in Kasauli.\n\nDo let us know if you have any questions. We would be happy to help.' + SIGN;
+  return {blob, text, name: 'The Select - Hills Edition Add-ons.pdf'};
+}
+function savePdf(p) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(p.blob); a.download = p.name; document.body.appendChild(a); a.click(); a.remove();
+}
+$('#asave').onclick = async () => {
+  try { const p = await makePdf(); if (!p) return; savePdf(p); $('#astatus').textContent = 'PDF saved.'; }
+  catch (e) { $('#astatus').textContent = 'The PDF could not be made. Please check your connection and try again.'; }
+};
+$('#apdf').onclick = async () => {
   try {
-    const lib = await loadPdfLib();
-    const out = await lib.PDFDocument.create();
-    for (const s of ch) {
-      const bytes = await fetch('pdf/' + s.id + '.pdf?t=' + Date.now()).then(r => r.arrayBuffer());
-      const src = await lib.PDFDocument.load(bytes);
-      (await out.copyPages(src, src.getPageIndices())).forEach(p => out.addPage(p));
-    }
-    out.setTitle('The Hills Edition · Add-ons · The Select');
-    const blob = new Blob([await out.save()], {type: 'application/pdf'});
-    const name = 'The Select - Hills Edition Add-ons.pdf';
-    const file = new File([blob], name, {type: 'application/pdf'});
-    const text = greet() + '\n\nAs requested, please find attached the details and prices for ' + listOf(ch.map(s => s.label)) + ' for your celebration in Kasauli.\n\nDo let us know if you have any questions. We would be happy to help.' + SIGN;
+    const p = await makePdf(); if (!p) return;
+    const file = new File([p.blob], p.name, {type: 'application/pdf'});
     if (navigator.canShare && navigator.canShare({files: [file]})) {
-      try { await navigator.share({files: [file], text}); $('#astatus').textContent = 'Choose WhatsApp to send it.'; }
-      catch (e) { $('#astatus').textContent = e.name === 'AbortError' ? '' : 'Sharing did not work. Please try again.'; }
+      try { await navigator.share({files: [file], text: p.text}); $('#astatus').textContent = ''; }
+      catch (e) { $('#astatus').textContent = e.name === 'AbortError' ? '' : 'Sharing did not work. Please try Save PDF instead.'; }
     } else {
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
-      try { await navigator.clipboard.writeText(text); } catch (e) {}
-      $('#astatus').textContent = 'PDF saved to your Downloads. The message is copied, so you can paste it in WhatsApp and attach the PDF.';
+      savePdf(p);
+      try { await navigator.clipboard.writeText(p.text); } catch (e) {}
+      $('#astatus').textContent = 'Sharing is not available on this device, so the PDF was saved and the message copied. Paste the message in WhatsApp and attach the PDF.';
     }
   } catch (e) { $('#astatus').textContent = 'The PDF could not be made. Please check your connection and try again.'; }
 };
