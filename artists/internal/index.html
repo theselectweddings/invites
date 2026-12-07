@@ -50,6 +50,9 @@ input[type=text]{width:100%;max-width:520px;font:16px Jost,sans-serif;min-height
 .dock .dn{text-align:center;font-size:13px;color:#e7c57a;letter-spacing:.04em}
 @media(max-width:1180px){.dock{top:auto;bottom:16px;transform:none}}
 @media(max-width:760px){.dock{left:0;right:0;bottom:0;width:auto;flex-direction:row;flex-wrap:nowrap;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-radius:0;border-width:1px 0 0}.dock .btn{flex:1;min-width:0;padding:0 8px;font-size:13px}.dock .dn{display:none}body{padding-bottom:84px}}
+.searchbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;margin:0 -4px 14px;padding:10px 4px;background:#211c0c}
+.searchbar input{flex:1;height:48px;font-size:17px;padding:0 16px;border-radius:999px;border:1.5px solid #d3a63b}
+.searchbar #qn{font-size:13px;color:#d3a63b;white-space:nowrap}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
 .btn{font:500 15px Jost,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .sel{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.sel:empty{display:none}
@@ -105,6 +108,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #e7c57a;outline-offse
 <div class="panel">
   <div class="upd"><h1>Artist report</h1><a class="btn main" href="https://claude.ai/code/session_01TUqdhKvu6BksyzNkd8GaxW" target="_blank" rel="noopener">Update artists – chat with Claude ↗</a></div>
   <p class="how" style="margin-top:0">To change a rate, add or remove an artist or change the recommendations, tap Update artists and type the change. The website updates within a few minutes.</p>
+  <div class="searchbar"><input type="search" id="q" placeholder="Search any artist by name, group or city…" aria-label="Search artists" autocomplete="off"><span id="qn"></span></div>
   <p class="hint">Tick the artists you want, from any group. Use the categories, budget and search only to find artists faster; your ticks stay when you switch. Check the preview below, then tap Create PDF.</p>
   <fieldset><legend>Title</legend><input type="text" id="title" value="Entertainment curated for your celebrations" aria-label="Report title"></fieldset>
   <fieldset><legend>Enquiry details for WhatsApp</legend>
@@ -115,7 +119,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #e7c57a;outline-offse
   <fieldset><legend>Budget per event</legend><div class="row" id="bud"></div></fieldset>
   <fieldset><legend>Source (who shared the artist)</legend><div class="row" id="srcs"></div></fieldset>
   <fieldset><legend>Artists</legend>
-    <div class="tools"><input type="text" id="q" placeholder="Search artist or city" aria-label="Search artists" style="max-width:300px"><button type="button" class="btn" id="all">Tick all shown</button><button type="button" class="btn" id="none">Clear all ticks</button><span class="count" id="count"></span></div>
+    <div class="tools"><button type="button" class="btn" id="all">Tick all shown</button><button type="button" class="btn" id="none">Clear all ticks</button><span class="count" id="count"></span></div>
     <div class="sel" id="sel"></div>
     <div class="pick" id="pick"></div>
   </fieldset>
@@ -355,6 +359,11 @@ const inBudget=(v,b)=>{if(b==='all')return true;if(v==null)return false;const r=
 const key=(c,it)=>it.n;
 const pool=()=>{const on=[...catBox.querySelectorAll('input:checked')].map(i=>i.value);const b=budBox.querySelector('input:checked').value;const t=q.value.trim().toLowerCase();
  const so=[...srcBox.querySelectorAll('input:checked')].map(i=>i.value);
+ const norm=x=>String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[×–-]/g,' ');
+ if(t){const words=norm(t).split(/\s+/).filter(Boolean);const hay=(c,it)=>norm(it.n+' '+c.name+' '+it.f.join(' '));
+  const run=every=>cats.map(c=>({c,items:c.items.filter(it=>{const h=hay(c,it);return every?words.every(w=>h.includes(w)):words.some(w=>w.length>2&&h.includes(w))})})).filter(x=>x.items.length);
+  let r=run(true);if(!r.length)r=run(false);const n=r.reduce((a,x)=>a+x.items.length,0);document.getElementById('qn').textContent=n?n+' found':'No match';return r}
+ document.getElementById('qn').textContent='';
  return allG.filter(c=>!on.length||on.includes(c.id)).map(c=>({c,items:c.items.filter(it=>inBudget(it.v,b)&&(!so.length||(SOURCES[it.n]||['Select roster']).some(x=>so.includes(x)))&&(!t||(it.n+' '+it.f.join(' ')).toLowerCase().includes(t)))})).filter(x=>x.items.length)};
 function list(){const p=pool();
  pick.innerHTML=p.length?p.map(({c,items})=>{const all=items.every(it=>chosen.has(key(c,it)));return `<h4><span>${esc(c.name)}</span><button type="button" class="grp" data-g="${c.id}">${all?'Clear group':'Select all '+items.length}</button></h4>`+items.map(it=>`<div class="item"><label><input type="checkbox" data-k="${esc(key(c,it))}" ${chosen.has(key(c,it))?'checked':''}><span>${esc(it.n)}<br><small>${esc(it.p||'Rate on request')}${c.id==='recommended'?' · '+esc(GOF[it.n][0].name):''}</small></span></label>${acts(it)}</div>`).join('')}).join(''):'<p class="count">No artists match.</p>';
@@ -369,7 +378,7 @@ function render(){const p=cats.map(c=>({c,items:c.items.filter(it=>chosen.has(ke
  `<p class="foot">The Select – Destination Weddings · selectindia.co · @theselectevents</p>`;
  document.getElementById('pdf').disabled=!n;
  try{document.title=(title.value||'Artist report')+' · The Select'}catch(e){}}
-q.addEventListener('input',list);
+q.addEventListener('input',()=>{list();const r=pick.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)scrollTo({top:scrollY+r.top-90})});
 const CATOF={};cats.forEach(c=>c.items.forEach(it=>CATOF[it.n]=[c,it]));
 const clean=t=>String(t).replace(/&/g,'and').replace(/#/g,'No. ');
 const shareBlock=n=>{const [c,it]=CATOF[n];const l=['*'+it.n+'*',c.name,'Rate: '+(it.p||'On request')];it.f.forEach(x=>l.push('• '+x));it.l.forEach(([k,u])=>l.push(k+': '+u));return l.map(clean).join('\n')};
