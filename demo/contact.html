@@ -26,6 +26,7 @@
 .demo-flag{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:50;background:#7A5F36;color:#fff;font:500 11px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:99px;opacity:.9}
 
 .m-only{display:none}
+.lead-more summary::-webkit-details-marker{display:none}.lead-more[open] summary{color:#7A5F36!important}.lead-more[open] summary:after{content:'';}
 
 .flip{perspective:1400px;outline:none;cursor:pointer}
 .flip .fi{transition:transform 1.4s cubic-bezier(.22,.61,.36,1);transform-style:preserve-3d}
@@ -169,6 +170,15 @@ header.m-hdr.scrolled img{height:42px!important}
  .flip{height:150px!important}
  .flip .fb p{font-size:13px!important;line-height:1.55!important}
  .d-hint{font-size:0!important} .d-hint:after{content:'Tap each one to turn it';font-size:12px}
+ /* leadership on phones: stay side by side, compact */
+ .lead-grid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+ .lead{flex-direction:column!important;align-items:center!important;text-align:center;gap:10px!important;padding:18px 12px!important}
+ .lead > div:first-child{width:72px!important;height:72px!important;font-size:20px!important}
+ .lead h3{font-size:19px!important}
+ .lead p{font-size:12.5px!important;line-height:1.55!important}
+ .lead p[style*="letter-spacing: 0.2em"]{font-size:9px!important}
+ .lead details p{text-align:left}
+ .lead-more{padding:0!important} .lead-more summary{font-size:10px!important;letter-spacing:.18em!important}
  /* footer */
  footer > div{grid-template-columns:1fr 1fr!important;gap:22px 16px!important;padding:36px 18px 30px!important;font-size:13px}
  footer > div > div:first-child{grid-column:1 / -1}
