@@ -307,7 +307,7 @@ function medal(k){var c=ST[k],g='g'+k,dots='';for(var i=0;i<28;i++){var a=i*2*Ma
 var els={};function pick(k){for(var j in els)els[j].classList.toggle('on',j===k)}
 function fill(id,arr){arr.forEach(function(k){var d=M[k],a=document.createElement('div');a.className='lx-it';
  a.innerHTML='<div class="md">'+medal(k)+'</div><b>'+esc(d.name)+'</b><span>'+esc(d.places)+'</span><em><a href="#'+k+'">Explore</a></em>';
- a.onclick=function(){pick(k)};a.onmouseenter=function(){if(matchMedia('(hover:hover)').matches)pick(k)};els[k]=a;document.getElementById(id).appendChild(a)})}
+ a.onclick=function(){pick(k);location.hash=k};a.onmouseenter=function(){if(matchMedia('(hover:hover)').matches)pick(k)};els[k]=a;document.getElementById(id).appendChild(a)})}
 fill('cL',IN);fill('cR',WO);pick('hills');
 function show(){var k=location.hash.slice(1),d=D.filter(function(x){return x.k==k})[0],h=document.getElementById('home'),v=document.getElementById('dest');
  if(!d){h.classList.remove('hid');v.classList.add('hid');return}
