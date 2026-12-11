@@ -93,8 +93,12 @@ button:focus-visible,input:focus-visible{outline:2px solid #e7c57a;outline-offse
 .notes b{color:#8a5f12}
 .foot{margin-top:14px;font-size:7.5pt;color:#8a806a}
 @media(max-width:640px){.paper{padding:14px;border-radius:0}.hero{grid-template-columns:1fr}.hero img{min-height:150px;order:-1}.pr{width:auto}.lk{width:auto}.paper th:nth-child(3){display:none}.paper td.lk{display:none}.paper td.nm .mlinks{display:block!important}}
+.paper table.pw{width:100%;border-collapse:collapse;border:0;margin:0}
+.paper table.pw>*>tr>td{padding:0!important;border:0!important;background:none!important;vertical-align:top;height:0}
 @media print{
- @page{size:A4;margin:12mm}
+ @page{size:A4;margin:0}
+ .paper{padding:0 12mm!important}
+ .paper table.pw>thead>tr>td,.paper table.pw>tfoot>tr>td{height:12mm!important}
  body{background:#fff}
  .panel,.previewlabel{display:none}
  .paper{max-width:none;margin:0;padding:0;border-radius:0}
@@ -392,7 +396,9 @@ pick.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;e.tar
 pick.addEventListener('click',e=>{const b=e.target.closest('button.grp');if(!b)return;const g=pool().find(x=>x.c.id===b.dataset.g);if(!g)return;const all=g.items.every(it=>chosen.has(key(g.c,it)));g.items.forEach(it=>all?chosen.delete(key(g.c,it)):chosen.add(key(g.c,it)));list()});
 document.getElementById('all').addEventListener('click',()=>{pick.querySelectorAll('input[data-k]').forEach(i=>{i.checked=true;chosen.add(i.dataset.k)});render()});
 document.getElementById('none').addEventListener('click',()=>{pick.querySelectorAll('input[data-k]').forEach(i=>{i.checked=false});chosen.clear();render()});
-document.getElementById('pdf').addEventListener('click',()=>window.print());
+const wrapP=()=>{if(paper.querySelector(':scope>table.pw'))return;paper.innerHTML='<table class="pw"><thead><tr><td></td></tr></thead><tbody><tr><td>'+paper.innerHTML+'</td></tr></tbody><tfoot><tr><td></td></tr></tfoot></table>'};
+addEventListener('beforeprint',wrapP);addEventListener('afterprint',()=>render());
+document.getElementById('pdf').addEventListener('click',()=>{wrapP();window.print()});
 list();
 }
 </script>
