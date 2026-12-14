@@ -80,7 +80,7 @@
     var auto = [];
     if (cart.safa) { auto.push(['Groom’s safa', 2100, 'Added with safa tying']); auto.push(['Turban team travel', 4000, 'Added with safa tying']); }
     if (FX.some(function (id) { return cart[id]; })) auto.push(['Special effects travel', 4000, 'Once, for all special effects']);
-    COUNTERS.forEach(function (id) { if (cart[id] && CAT[id].price != null) auto.push(['Transport · ' + CAT[id].name, 10000, 'Per counter']); });
+    COUNTERS.forEach(function (id) { if (cart[id] && CAT[id].price != null) { var tr = {anil: [15000, 'Per day'], chdchaat: [10000, 'Per day']}[id] || [10000, 'Per counter']; auto.push(['Transport · ' + CAT[id].name, tr[0], tr[1]]); } });
     auto.forEach(function (a) {
       total += a[1];
       lines.push('<div class="cl auto"><span>' + a[0] + '<small>' + a[2] + '</small></span><b>' + inr(a[1]) + '</b></div>');

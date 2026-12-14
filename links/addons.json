@@ -180,14 +180,14 @@
   "items": [
    {
     "name": "Anil Chat, Ambala",
-    "detail": "Minimum 4 stalls",
-    "price": "₹15,000 per stall",
+    "detail": "Minimum 4 counters · transport ₹15,000 per day",
+    "price": "₹18,000 per counter",
     "img": "fhr-h/img/s07_0.jpg"
    },
    {
     "name": "Chandigarh chaat",
-    "detail": "Minimum 4 stalls",
-    "price": "₹14,000 per stall",
+    "detail": "Minimum 4 counters · transport ₹10,000 per day",
+    "price": "₹15,000 per counter",
     "img": "fhr-h/img/s07_1.jpg"
    },
    {
@@ -235,7 +235,7 @@
   ],
   "notes": [
    "All prices for 150 guests",
-   "Transport of ₹10,000 is added for each priced counter"
+   "Transport of ₹10,000 is added for each priced counter, unless shown otherwise on the counter"
   ]
  },
  {

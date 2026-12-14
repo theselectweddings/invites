@@ -138,7 +138,7 @@ def page(v):
         ('Live event painting', '2–3 hour session · single frame', '₹45,000 onwards', dict(id='lpaint', name='Live event painting (from)', price=45000, unit='frame'))], 's06') + note(TRAVEL)
 
     counters = cards([
-        ('Anil Chat, Ambala', 'Minimum 4 stalls', '₹15,000 per stall', dict(id='anil', name='Anil Chat, Ambala', price=15000, unit='stall', min=4)), ('Chandigarh chaat', 'Minimum 4 stalls', '₹14,000 per stall', dict(id='chdchaat', name='Chandigarh chaat', price=14000, unit='stall', min=4)),
+        ('Anil Chat, Ambala', 'Minimum 4 counters · transport ₹15,000 per day', '₹18,000 per counter', dict(id='anil', name='Anil Chat, Ambala', price=18000, unit='counter', min=4)), ('Chandigarh chaat', 'Minimum 4 counters · transport ₹10,000 per day', '₹15,000 per counter', dict(id='chdchaat', name='Chandigarh chaat', price=15000, unit='counter', min=4)),
         ('Sagar Ratna South Indian', 'Selection of 7 dishes', '₹50,000', dict(id='sagar', name='Sagar Ratna South Indian', price=50000, unit='counter')), ('Wadera Fruits', 'Selection of 12 fruits', 'On request', dict(id='wadera', name='Wadera Fruits', price=None, unit='counter')),
         ('Fruits by Samual', 'Selection of 12 fruits', 'On request', dict(id='samual', name='Fruits by Samual', price=None, unit='counter')), ('Shahtoot', 'Priced by set-up and serving style', 'On request', dict(id='shahtoot', name='Shahtoot', price=None, unit='counter')),
         ('Fun food', 'Popcorn, gola, cotton candy, sugarcane', '₹12,000 – ₹15,000 per stall', dict(id='fun', name='Fun food stall (from)', price=12000, unit='stall')),
