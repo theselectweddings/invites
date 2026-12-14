@@ -54,7 +54,7 @@
   document.body.appendChild(gal); document.body.appendChild(lb);
 
   var data = null, list = [], idx = 0, cur = null;
-  function load() { return data ? Promise.resolve(data) : fetch(BASE + 'gallery.json?v=4').then(function (r) { return r.json(); }).then(function (d) { data = d; var have = {}; Object.keys(d).forEach(function (sl) { d[sl].forEach(function (x) { x.photos.forEach(function (f) { have[sl + '/' + f] = 1; }); }); }); var ch = false; Object.keys(marked).forEach(function (k) { if (!have[k]) { delete marked[k]; ch = true; } }); if (ch && REVIEW) saveMarks(); return d; }); }
+  function load() { return data ? Promise.resolve(data) : fetch(BASE + 'gallery.json?v=5').then(function (r) { return r.json(); }).then(function (d) { data = d; var have = {}; Object.keys(d).forEach(function (sl) { d[sl].forEach(function (x) { x.photos.forEach(function (f) { have[sl + '/' + f] = 1; }); }); }); var ch = false; Object.keys(marked).forEach(function (k) { if (!have[k]) { delete marked[k]; ch = true; } }); if (ch && REVIEW) saveMarks(); return d; }); }
 
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { var im = e.target; im.src = im.dataset.src; io.unobserve(im); } });
