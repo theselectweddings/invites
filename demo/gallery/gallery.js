@@ -5,7 +5,10 @@
     'Arvin & Incia': 'arvin-incia', 'Kaveri & Nitin': 'kaveri-nitin', 'Pranav & Alisha': 'pranav-alisha',
     'Mehak & Ayush': 'mehak-ayush', 'Sabrina & Joshua': 'sabrina-joshua', 'Gurbir & Upinder': 'gurbir-upinder',
     'Asmir & Sandy': 'asmir-sandy', 'Raghav & Charvi': 'raghav-charvi', 'Abhishek & Parasha': 'abhishek-parasha',
-    'Shubhangana & Yatharth': 'shubhangana-yatharth', 'Divya & Madhav': 'divya-madhav'
+    'Shubhangana & Yatharth': 'shubhangana-yatharth', 'Divya & Madhav': 'divya-madhav',
+    'Manpreet & Bianca': 'manpreet-bianca', 'Nikita & Karan': 'nikita-karan', 'Rahul & Aarushi': 'rahul-aarushi',
+    'Aatish & Shveta': 'aatish-shveta', 'Kanav & Vaini': 'kanav-vaini', 'Govinda & Sukhvinder': 'govinda-sukhvinder',
+    'Chirag & Vani': 'chirag-vani', 'Mudit & Malika': 'mudit-malika', 'Abhinav & Mehak': 'abhinav-mehak'
   };
   var BASE = 'gallery/';
   var css = document.createElement('style');
@@ -37,7 +40,7 @@
   document.body.appendChild(gal); document.body.appendChild(lb);
 
   var data = null, list = [], idx = 0, cur = null;
-  function load() { return data ? Promise.resolve(data) : fetch(BASE + 'gallery.json').then(function (r) { return r.json(); }).then(function (d) { return (data = d); }); }
+  function load() { return data ? Promise.resolve(data) : fetch(BASE + 'gallery.json?v=2').then(function (r) { return r.json(); }).then(function (d) { return (data = d); }); }
 
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { var im = e.target; im.src = im.dataset.src; io.unobserve(im); } });
