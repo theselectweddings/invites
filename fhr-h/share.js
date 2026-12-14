@@ -83,7 +83,7 @@
       if (i.chap !== last) { body += '\n' + icon(i.title) + ' *' + i.title + '*\n'; last = i.chap; }
       if (i.whole && i.name === i.title) { body += '• ' + (i.price || 'Included in your package') + '\n'; return; }
       body += '• ' + i.name + (i.price ? ' – *' + i.price + '*' : '') + (i.note ? '\n   _' + i.note + '_' : '') + '\n';
-      if (i.menu) body += '   Menu: ' + i.menu + '\n';
+      if (i.menu) body += '   ' + (/Safa/i.test(i.menu) ? 'Safa collection' : 'Menu') + ': ' + i.menu + '\n';
     });
     shareText = greet() + '\n\nAs discussed, here are your selected options from *' + pkgName() + '* ✨\n' + LINE + '\n' + body +
       LINE + '\n\nWarm regards,\nMichael & Shikha\nThe Select™ – Destination Weddings';
