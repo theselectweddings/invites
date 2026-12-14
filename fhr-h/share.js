@@ -73,7 +73,12 @@
   var LINE = '──────────────';
   // Vendor Instagram pages, matched by the start of the item name. Add new vendors here.
   var INSTA = {
-    'The Rich Taste': 'https://www.instagram.com/therichtaste_/'
+    'The Rich Taste': 'https://www.instagram.com/therichtaste_/',
+    'The Chaat Nation': 'https://www.instagram.com/the_chaat_nation/',
+    'Shahtoot': 'https://www.instagram.com/shahtoot.in/',
+    'Gourmet culinary': 'https://www.instagram.com/kokobakers/',
+    'Molecular bar': 'https://www.instagram.com/thedrinksmasters/',
+    'Signature molecular bar': 'https://www.instagram.com/thedrinksmasters/'
   };
   function insta(name) { for (var k in INSTA) if (name.indexOf(k) === 0) return INSTA[k]; return ''; }
   var shareText = '', shareFile = null, renderId = 0, picked = [];
@@ -83,13 +88,13 @@
     picked = items.filter(function (i) { return i.box.checked; });
     bar.classList.toggle('show', picked.length > 0);
     document.getElementById('shcount').textContent = picked.length + (picked.length === 1 ? ' item selected' : ' items selected');
-    var body = '', last = -1;
+    var body = '', last = -1, igSeen = {};
     picked.forEach(function (i) {
       if (i.chap !== last) { body += (last === -1 ? '\n' : '') + '*' + i.title.toUpperCase() + '*\n\n'; last = i.chap; }
-      if (i.whole && i.name === i.title) { body += '• ' + (i.price || 'Included in your package') + '\n\n'; return; }
+      if (i.whole && i.name === i.title) { var wig = insta(i.name); body += '• ' + (i.price || 'Included in your package') + '\n' + (wig && !igSeen[wig] ? '   Instagram: ' + wig + '\n' : '') + '\n'; if (wig) igSeen[wig] = 1; return; }
       body += '• ' + i.name + (i.price ? ' – *' + i.price + '*' : '') + (i.note ? '\n   _' + i.note + '_' : '') + '\n';
       if (i.menu) body += '   ' + (/Safa/i.test(i.menu) ? 'Safa collection' : 'Menu') + ': ' + i.menu + '\n';
-      var ig = insta(i.name); if (ig) body += '   Instagram: ' + ig + '\n';
+      var ig = insta(i.name); if (ig && !igSeen[ig]) { body += '   Instagram: ' + ig + '\n'; igSeen[ig] = 1; }
       body += '\n';
     });
     shareText = greet() + '\n\nAs discussed, here are your selected options from *' + pkgName() + '*\n' + LINE + '\n' + body +
