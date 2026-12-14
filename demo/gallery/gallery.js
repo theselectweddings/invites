@@ -5,7 +5,7 @@
     'Arvin & Incia': 'arvin-incia', 'Kaveri & Nitin': 'kaveri-nitin', 'Pranav & Alisha': 'pranav-alisha',
     'Mehak & Ayush': 'mehak-ayush', 'Sabrina & Joshua': 'sabrina-joshua', 'Gurbir & Upinder': 'gurbir-upinder',
     'Asmir & Sandy': 'asmir-sandy', 'Raghav & Charvi': 'raghav-charvi', 'Abhishek & Parasha': 'abhishek-parasha',
-    'Shubhangana & Yatharth': 'shubhangana-yatharth', 'Divya & Madhav': 'divya-madhav',
+    'Shubhangana & Yatharth': 'shubhangana-yatharth', 'Karan V Grover & Poppy Jabbal': 'karan-poppy', 'Divya & Madhav': 'divya-madhav',
     'Manpreet & Bianca': 'manpreet-bianca', 'Nikita & Karan': 'nikita-karan', 'Rahul & Aarushi': 'rahul-aarushi',
     'Aatish & Shveta': 'aatish-shveta', 'Kanav & Vaini': 'kanav-vaini', 'Govinda & Sukhvinder': 'govinda-sukhvinder',
     'Chirag & Vani': 'chirag-vani', 'Mudit & Malika': 'mudit-malika', 'Abhinav & Mehak': 'abhinav-mehak'
@@ -33,11 +33,13 @@
     '@media(max-width:700px){#gal .gh{padding:14px 18px}#gal .gh h2{font-size:26px}#gal .gb{padding:22px 14px 60px}#gal .gg{columns:2;column-gap:8px}#gal .gg img{margin-bottom:8px}#lb .lp,#lb .ln{display:none}}';
   var REVIEW = /[?&]review\b/.test(location.search);
   var RKEY = 'selectGalleryRemove';
-  var marked = {}; try { marked = JSON.parse(localStorage.getItem(RKEY) || '{}'); } catch (e) {}
-  function saveMarks() { try { localStorage.setItem(RKEY, JSON.stringify(marked)); } catch (e) {} updBar(); }
+  var marked = {}, covers = {}; try { marked = JSON.parse(localStorage.getItem(RKEY) || '{}'); covers = JSON.parse(localStorage.getItem(RKEY + 'Cover') || '{}'); } catch (e) {}
+  function saveMarks() { try { localStorage.setItem(RKEY, JSON.stringify(marked)); localStorage.setItem(RKEY + 'Cover', JSON.stringify(covers)); } catch (e) {} updBar(); }
   if (REVIEW) css.textContent +=
     '#gal .gw{position:relative;break-inside:avoid;margin:0 0 14px}#gal .gw img{margin:0}' +
     '#gal .rx{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(31,27,24,.78);color:#fff;font:300 22px/1 Jost,sans-serif;cursor:pointer;z-index:1}' +
+    '#gal .cv{position:absolute;top:8px;left:8px;height:38px;padding:0 12px;border-radius:99px;border:0;background:rgba(31,27,24,.78);color:#E2C894;font:500 12px Jost,sans-serif;letter-spacing:.06em;cursor:pointer;z-index:1}' +
+    '#gal .gw.cov img{outline:4px solid #C9A86A;outline-offset:-4px}#gal .gw.cov .cv{background:#C9A86A;color:#1F1B18}' +
     '#gal .gw.off img{opacity:.18!important;filter:grayscale(1)}#gal .gw.off .rx{background:#B3261E}' +
     '#gal .gw.off::after{content:"Will be removed · tap ↺ to keep";position:absolute;left:0;right:0;top:50%;text-align:center;font:500 12px Jost,sans-serif;letter-spacing:.08em;color:#B3261E}' +
     '#rbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10002;background:#1F1B18;color:#F8F5F0;border-radius:99px;padding:8px 8px 8px 20px;display:flex;gap:10px;align-items:center;font:14px Jost,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);white-space:nowrap}#rbar *{white-space:nowrap}' +
@@ -52,7 +54,7 @@
   document.body.appendChild(gal); document.body.appendChild(lb);
 
   var data = null, list = [], idx = 0, cur = null;
-  function load() { return data ? Promise.resolve(data) : fetch(BASE + 'gallery.json?v=2').then(function (r) { return r.json(); }).then(function (d) { return (data = d); }); }
+  function load() { return data ? Promise.resolve(data) : fetch(BASE + 'gallery.json?v=3').then(function (r) { return r.json(); }).then(function (d) { data = d; var have = {}; Object.keys(d).forEach(function (sl) { d[sl].forEach(function (x) { x.photos.forEach(function (f) { have[sl + '/' + f] = 1; }); }); }); var ch = false; Object.keys(marked).forEach(function (k) { if (!have[k]) { delete marked[k]; ch = true; } }); if (ch && REVIEW) saveMarks(); return d; }); }
 
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { var im = e.target; im.src = im.dataset.src; io.unobserve(im); } });
@@ -80,7 +82,10 @@
             var w = document.createElement('div'); w.className = 'gw' + (marked[key] ? ' off' : ''); w.dataset.key = key;
             var x = document.createElement('button'); x.className = 'rx'; x.textContent = marked[key] ? '↺' : '×'; x.title = 'Remove this photo';
             x.onclick = function (e) { e.stopPropagation(); toggle(key); };
-            w.appendChild(im); w.appendChild(x); g.appendChild(w);
+            var cv = document.createElement('button'); cv.className = 'cv'; cv.textContent = covers[slug] === key ? '★ Cover' : '☆ Cover';
+            if (covers[slug] === key) w.classList.add('cov');
+            cv.onclick = function (e) { e.stopPropagation(); setCover(slug, key); };
+            w.appendChild(im); w.appendChild(cv); w.appendChild(x); g.appendChild(w);
           } else g.appendChild(im);
           list.push(BASE + slug + '/' + p);
         });
@@ -107,29 +112,35 @@
     var w = gal.querySelector('.gw[data-key="' + key + '"]');
     if (w) { w.classList.toggle('off', !!marked[key]); w.querySelector('.rx').textContent = marked[key] ? '↺' : '×'; }
   }
+  function setCover(slug, key) {
+    if (covers[slug] === key) delete covers[slug]; else covers[slug] = key;
+    saveMarks();
+    gal.querySelectorAll('.gw').forEach(function (w) { var on = covers[slug] === w.dataset.key; w.classList.toggle('cov', on); w.querySelector('.cv').textContent = on ? '★ Cover' : '☆ Cover'; });
+  }
   var rbar = null;
   function updBar() {
     if (!REVIEW) return;
-    var n = Object.keys(marked).length;
+    var n = Object.keys(marked).length, nc = Object.keys(covers).length;
     if (!rbar) {
       rbar = document.createElement('div'); rbar.id = 'rbar';
       rbar.innerHTML = '<span></span><button class="rs">Copy list</button><button class="rc">Clear</button>';
       document.body.appendChild(rbar);
       rbar.querySelector('.rs').onclick = function () {
-        var keys = Object.keys(marked).sort();
-        var txt = 'Please remove these ' + keys.length + ' photos from the demo website:\n' + keys.join('\n');
+        var keys = Object.keys(marked).sort(), cks = Object.keys(covers).sort(), txt = '';
+        if (keys.length) txt += 'Please remove these ' + keys.length + ' photos from the demo website:\n' + keys.join('\n');
+        if (cks.length) txt += (txt ? '\n\n' : '') + 'Please use these cover photos:\n' + cks.map(function (k) { return covers[k]; }).join('\n');
         var done = function () { rbar.querySelector('.rs').textContent = 'Copied ✓'; setTimeout(function () { rbar.querySelector('.rs').textContent = 'Copy list'; }, 4000); };
         if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, function () { prompt('Copy this list:', txt); });
         else prompt('Copy this list:', txt);
       };
-      rbar.querySelector('.rc').onclick = function () { if (confirm('Keep all photos and clear your marks?')) { marked = {}; saveMarks(); gal.querySelectorAll('.gw.off').forEach(function (w) { w.classList.remove('off'); w.querySelector('.rx').textContent = '×'; }); } };
+      rbar.querySelector('.rc').onclick = function () { if (confirm('Clear all your marks and cover choices?')) { marked = {}; covers = {}; saveMarks(); gal.querySelectorAll('.gw.cov').forEach(function (w) { w.classList.remove('cov'); w.querySelector('.cv').textContent = '☆ Cover'; }); gal.querySelectorAll('.gw.off').forEach(function (w) { w.classList.remove('off'); w.querySelector('.rx').textContent = '×'; }); } };
     }
-    rbar.style.display = n ? 'flex' : 'none';
-    rbar.querySelector('span').textContent = n + (n === 1 ? ' photo' : ' photos') + ' marked';
+    rbar.style.display = (n || nc) ? 'flex' : 'none';
+    rbar.querySelector('span').textContent = [n ? n + ' to remove' : '', nc ? nc + (nc === 1 ? ' cover' : ' covers') : ''].filter(Boolean).join(' · ');
   }
   if (REVIEW) {
     updBar();
-    var tag = document.createElement('div'); tag.textContent = 'Review mode · tap × on a photo to remove it';
+    var tag = document.createElement('div'); tag.textContent = 'Review mode · × removes a photo · ☆ makes it the cover';
     tag.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;background:#7A5F36;color:#fff;text-align:center;font:500 12px Jost,sans-serif;letter-spacing:.08em;padding:6px';
     document.body.appendChild(tag);
     lb.querySelector('.lr').onclick = function (e) {
