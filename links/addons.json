@@ -275,17 +275,17 @@
    {
     "name": "Two events, same day",
     "detail": "",
-    "price": "₹1,25,000"
+    "price": "₹1,50,000"
    },
    {
     "name": "Three events over 2 days",
     "detail": "",
-    "price": "₹1,75,000"
+    "price": "₹1,90,000"
    },
    {
     "name": "Four events over 2 days",
     "detail": "",
-    "price": "₹2,10,000"
+    "price": "₹2,20,000"
    },
    {
     "name": "Fresh coconut counter",
@@ -294,7 +294,8 @@
    }
   ],
   "notes": [
-   "Theme-based bar with 3 bartenders and 1 bar manager",
+   "Bar presentation: https://invite.selectindia.co/fhr-h/bar-presentation.pdf",
+   "Theme-based bar with 3 bartenders, 2 bar butlers and 1 bar manager",
    "Red Bull, tonic water and ginger ale charged on actuals"
   ]
  }

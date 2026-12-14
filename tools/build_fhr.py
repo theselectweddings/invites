@@ -154,10 +154,10 @@ def page(v):
                + note('All hampers curated on request · upgrades priced on actuals · customisation available'))
 
     bar = (f'<div class="barimg" style="background-image:url({IMG}s09_0.jpg)"></div>'
-           '<div class="sched"><b>₹90,000</b><span>Single event</span><b>₹1,25,000</b><span>Two events, same day</span>'
-           '<b>₹1,75,000</b><span>Three events over 2 days</span><b>₹2,10,000</b><span>Four events over 2 days</span></div>'
-           + addrow('Choose your bar package', dict(id='bar', name='Molecular bar', unit='package', max=1, opts=[['Single event',90000],['Two events, same day',125000],['Three events over 2 days',175000],['Four events over 2 days',210000]]))
-           + '<div class="grp inc"><h4>Bar set-up</h4>' + ul(['Theme-based bar', '3 male bartenders · 1 bar manager', 'Professional bar wear and bar props', 'Ice crusher machine · team uniforms', 'Bar mats · bar lamps · shots bar props']) + '</div>'
+           '<div class="sched"><b>₹90,000</b><span>Single event</span><b>₹1,50,000</b><span>Two events, same day</span>'
+           '<b>₹1,90,000</b><span>Three events over 2 days</span><b>₹2,20,000</b><span>Four events over 2 days</span></div>'
+           + addrow('Choose your bar package', dict(id='bar', name='Molecular bar', unit='package', max=1, opts=[['Single event',90000],['Two events, same day',150000],['Three events over 2 days',190000],['Four events over 2 days',220000]]))
+           + '<div class="grp inc"><h4>Bar set-up</h4>' + ul(['Theme-based bar', '3 male bartenders · 2 bar butlers · 1 bar manager', 'Professional bar wear and bar props', 'Ice crusher machine · team uniforms', 'Bar mats · bar lamps · shots bar props']) + '</div>'
            '<div class="grp inc"><h4>Cocktail ingredients</h4>' + ul(['Botanicals: rosemary, thyme, basil, lemongrass, elderflower', 'Fresh imported berries, fruits and herbs', 'Dehydrated fruits · spices', 'Homemade and imported bitters', 'Imported syrups and purées · homemade syrups', 'Dry material · fancy shots']) + '</div>'
            '<div class="grp inc"><h4>Bar specialities</h4>' + ul(['Molecular bar · cocktail house · sangrias', 'Fresh fruit cocktails and mocktails', 'Test tube shots · injection shots', 'Paan gulkand · vodka · fusion shots', 'Customised LED menu, coasters and stirrers', 'Bar garnish · Monin syrups · dry ice']) + '</div>'
            '<div class="grp ext"><h4>Add-on</h4>' + ul(['Fresh coconut counter: ₹25,000 per event <span>(including travel, accommodation and meals)</span>'])
@@ -363,8 +363,8 @@ def write_addons():
         dict(name='Jute bag hamper', detail='', price='₹650 per hamper', img='fhr-h/img/s08_1.jpg')],
         notes=['Each hamper includes 1 welcome card, 2 soft drinks, 2 fruit juices, 3 kinds of biscuits, 2 kinds of chocolates, 1 Polo mint, 1 chips and 1 nachos', 'Upgrades priced on actuals · customisation available']),
       dict(id='bar', title='Signature molecular bar', label='the molecular bar', img='fhr-h/img/s09_0.jpg', items=[
-        dict(name='Single event', detail='', price='₹90,000'), dict(name='Two events, same day', detail='', price='₹1,25,000'),
-        dict(name='Three events over 2 days', detail='', price='₹1,75,000'), dict(name='Four events over 2 days', detail='', price='₹2,10,000'),
+        dict(name='Single event', detail='', price='₹90,000'), dict(name='Two events, same day', detail='', price='₹1,50,000'),
+        dict(name='Three events over 2 days', detail='', price='₹1,90,000'), dict(name='Four events over 2 days', detail='', price='₹2,20,000'),
         dict(name='Fresh coconut counter', detail='Per event, including travel, accommodation and meals', price='₹25,000')],
         notes=['Theme-based bar with 3 bartenders and 1 bar manager', 'Red Bull, tonic water and ginger ale charged on actuals'])]
     (ROOT / 'links' / 'addons.json').write_text(_json.dumps(data, ensure_ascii=False, indent=1))
