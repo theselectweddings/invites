@@ -80,12 +80,13 @@
     document.getElementById('shcount').textContent = picked.length + (picked.length === 1 ? ' item selected' : ' items selected');
     var body = '', last = -1;
     picked.forEach(function (i) {
-      if (i.chap !== last) { body += '\n' + icon(i.title) + ' *' + i.title + '*\n'; last = i.chap; }
-      if (i.whole && i.name === i.title) { body += '• ' + (i.price || 'Included in your package') + '\n'; return; }
+      if (i.chap !== last) { body += (last === -1 ? '\n' : '') + '*' + i.title.toUpperCase() + '*\n\n'; last = i.chap; }
+      if (i.whole && i.name === i.title) { body += '• ' + (i.price || 'Included in your package') + '\n\n'; return; }
       body += '• ' + i.name + (i.price ? ' – *' + i.price + '*' : '') + (i.note ? '\n   _' + i.note + '_' : '') + '\n';
       if (i.menu) body += '   ' + (/Safa/i.test(i.menu) ? 'Safa collection' : 'Menu') + ': ' + i.menu + '\n';
+      body += '\n';
     });
-    shareText = greet() + '\n\nAs discussed, here are your selected options from *' + pkgName() + '* ✨\n' + LINE + '\n' + body +
+    shareText = greet() + '\n\nAs discussed, here are your selected options from *' + pkgName() + '*\n' + LINE + '\n' + body +
       LINE + '\n\nWarm regards,\nMichael & Shikha\nThe Select™ – Destination Weddings';
     document.getElementById('shwa').href = 'https://wa.me/?text=' + encodeURIComponent(shareText);
     shareFile = null;
