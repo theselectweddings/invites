@@ -71,7 +71,6 @@
     var picked = items.filter(function (i) { return i.box.checked; });
     bar.classList.toggle('show', picked.length > 0);
     document.getElementById('shcount').textContent = picked.length + (picked.length === 1 ? ' item selected' : ' items selected');
-    var link = location.origin + location.pathname;
     var pkg = (window.PKG || 'The Hills Edition').replace(/&amp;/g, '&');
     var body = '', last = -1;
     picked.forEach(function (i) {
@@ -81,8 +80,7 @@
       if (i.menu) body += '   Menu: ' + i.menu + '\n';
     });
     var text = greet() + '\n\nAs discussed, here are the options from ' + pkg + ':\n\n' + body +
-      '\nYou can see everything, with photos, and build your own package here:\n' + link +
-      '\n\nWarm regards,\nMichael & Shikha\nThe Select – Destination Weddings';
+      '\nWarm regards,\nMichael & Shikha\nThe Select – Destination Weddings';
     document.getElementById('shwa').href = 'https://wa.me/?text=' + encodeURIComponent(text);
   }
   document.getElementById('shwa').addEventListener('click', update);
