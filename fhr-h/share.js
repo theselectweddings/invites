@@ -71,6 +71,11 @@
   var ICON = [['effect', '🎆'], ['entertain', '🎶'], ['counter', '🍽️'], ['hamper', '🎁'], ['bar', '🍸'], ['pandit', '🪔'], ['karaj', '🙏'], ['dj', '🎧'], ['décor', '🌸'], ['decor', '🌸']];
   function icon(t) { t = t.toLowerCase(); for (var k = 0; k < ICON.length; k++) if (t.indexOf(ICON[k][0]) > -1) return ICON[k][1]; return '✨'; }
   var LINE = '──────────────';
+  // Vendor Instagram pages, matched by the start of the item name. Add new vendors here.
+  var INSTA = {
+    'The Rich Taste': 'https://www.instagram.com/therichtaste_/'
+  };
+  function insta(name) { for (var k in INSTA) if (name.indexOf(k) === 0) return INSTA[k]; return ''; }
   var shareText = '', shareFile = null, renderId = 0, picked = [];
   function pkgName() { return (window.PKG || 'The Hills Edition').replace(/&amp;/g, '&').replace(/\s*\([HS]\)\s*$/, ''); }
 
@@ -84,6 +89,7 @@
       if (i.whole && i.name === i.title) { body += '• ' + (i.price || 'Included in your package') + '\n\n'; return; }
       body += '• ' + i.name + (i.price ? ' – *' + i.price + '*' : '') + (i.note ? '\n   _' + i.note + '_' : '') + '\n';
       if (i.menu) body += '   ' + (/Safa/i.test(i.menu) ? 'Safa collection' : 'Menu') + ': ' + i.menu + '\n';
+      var ig = insta(i.name); if (ig) body += '   Instagram: ' + ig + '\n';
       body += '\n';
     });
     shareText = greet() + '\n\nAs discussed, here are your selected options from *' + pkgName() + '*\n' + LINE + '\n' + body +
