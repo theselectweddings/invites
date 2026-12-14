@@ -25,18 +25,30 @@
     '#gal .gg{columns:3 300px;column-gap:14px}' +
     '#gal .gg img{width:100%;display:block;margin:0 0 14px;border-radius:3px;cursor:zoom-in;break-inside:avoid;background:#E6DED3;opacity:0;transition:opacity .4s}' +
     '#gal .gg img.in{opacity:1}' +
-    '#lb{position:fixed;inset:0;z-index:10001;background:rgba(20,17,15,.97);display:none;align-items:center;justify-content:center;touch-action:pan-y}' +
+    '#lb{position:fixed;inset:0;z-index:10003;background:rgba(20,17,15,.97);display:none;align-items:center;justify-content:center;touch-action:pan-y}' +
     '#lb.show{display:flex}#lb img{max-width:92vw;max-height:86vh;object-fit:contain;border-radius:2px;user-select:none}' +
     '#lb button{position:absolute;background:transparent;border:0;color:#F8F5F0;cursor:pointer;font:300 40px/1 Jost,sans-serif;padding:16px}' +
     '#lb .lx{top:10px;right:14px;font-size:34px}#lb .lp{left:8px;top:50%;transform:translateY(-50%)}#lb .ln{right:8px;top:50%;transform:translateY(-50%)}' +
     '#lb .lc{position:absolute;bottom:18px;left:0;right:0;text-align:center;font:400 12px Jost,sans-serif;letter-spacing:.2em;color:#CDBFA8}' +
     '@media(max-width:700px){#gal .gh{padding:14px 18px}#gal .gh h2{font-size:26px}#gal .gb{padding:22px 14px 60px}#gal .gg{columns:2;column-gap:8px}#gal .gg img{margin-bottom:8px}#lb .lp,#lb .ln{display:none}}';
+  var REVIEW = /[?&]review\b/.test(location.search);
+  var RKEY = 'selectGalleryRemove';
+  var marked = {}; try { marked = JSON.parse(localStorage.getItem(RKEY) || '{}'); } catch (e) {}
+  function saveMarks() { try { localStorage.setItem(RKEY, JSON.stringify(marked)); } catch (e) {} updBar(); }
+  if (REVIEW) css.textContent +=
+    '#gal .gw{position:relative;break-inside:avoid;margin:0 0 14px}#gal .gw img{margin:0}' +
+    '#gal .rx{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(31,27,24,.78);color:#fff;font:300 22px/1 Jost,sans-serif;cursor:pointer;z-index:1}' +
+    '#gal .gw.off img{opacity:.18!important;filter:grayscale(1)}#gal .gw.off .rx{background:#B3261E}' +
+    '#gal .gw.off::after{content:"Will be removed · tap ↺ to keep";position:absolute;left:0;right:0;top:50%;text-align:center;font:500 12px Jost,sans-serif;letter-spacing:.08em;color:#B3261E}' +
+    '#rbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10002;background:#1F1B18;color:#F8F5F0;border-radius:99px;padding:8px 8px 8px 20px;display:flex;gap:10px;align-items:center;font:14px Jost,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);white-space:nowrap}#rbar *{white-space:nowrap}' +
+    '#rbar button{border:0;border-radius:99px;padding:10px 16px;background:#E2C894;color:#1F1B18;font:500 13px Jost,sans-serif;cursor:pointer}#rbar .rc{background:transparent;color:#CDBFA8;padding:10px 8px}' +
+    '#lb .lr{bottom:46px;left:50%;transform:translateX(-50%);font:500 13px Jost,sans-serif;letter-spacing:.1em;border:1px solid #E2C894!important;border-radius:99px;padding:10px 18px;color:#E2C894}';
   document.head.appendChild(css);
 
   var gal = document.createElement('div'); gal.id = 'gal'; gal.setAttribute('role', 'dialog'); gal.setAttribute('aria-modal', 'true');
   gal.innerHTML = '<div class="gh"><div><p></p><h2></h2></div><button class="gx" aria-label="Close">×</button></div><div class="gb"></div>';
   var lb = document.createElement('div'); lb.id = 'lb';
-  lb.innerHTML = '<img alt=""><button class="lx" aria-label="Close">×</button><button class="lp" aria-label="Previous">‹</button><button class="ln" aria-label="Next">›</button><div class="lc"></div>';
+  lb.innerHTML = '<img alt=""><button class="lx" aria-label="Close">×</button><button class="lp" aria-label="Previous">‹</button><button class="ln" aria-label="Next">›</button><div class="lc"></div>' + (REVIEW ? '<button class="lr">Remove this photo</button>' : '');
   document.body.appendChild(gal); document.body.appendChild(lb);
 
   var data = null, list = [], idx = 0, cur = null;
@@ -63,7 +75,14 @@
           im.onload = function () { im.classList.add('in'); };
           im.onclick = function () { show(n); };
           if (io) io.observe(im); else im.src = im.dataset.src;
-          g.appendChild(im); list.push(BASE + slug + '/' + p);
+          var key = slug + '/' + p;
+          if (REVIEW) {
+            var w = document.createElement('div'); w.className = 'gw' + (marked[key] ? ' off' : ''); w.dataset.key = key;
+            var x = document.createElement('button'); x.className = 'rx'; x.textContent = marked[key] ? '↺' : '×'; x.title = 'Remove this photo';
+            x.onclick = function (e) { e.stopPropagation(); toggle(key); };
+            w.appendChild(im); w.appendChild(x); g.appendChild(w);
+          } else g.appendChild(im);
+          list.push(BASE + slug + '/' + p);
         });
         body.appendChild(g);
       });
@@ -81,6 +100,43 @@
     lb.querySelector('.lc').textContent = (idx + 1) + ' / ' + list.length;
     lb.classList.add('show');
     [1, -1].forEach(function (k) { var pre = new Image(); pre.src = list[(idx + k + list.length) % list.length]; });
+  }
+  function toggle(key) {
+    if (marked[key]) delete marked[key]; else marked[key] = 1;
+    saveMarks();
+    var w = gal.querySelector('.gw[data-key="' + key + '"]');
+    if (w) { w.classList.toggle('off', !!marked[key]); w.querySelector('.rx').textContent = marked[key] ? '↺' : '×'; }
+  }
+  var rbar = null;
+  function updBar() {
+    if (!REVIEW) return;
+    var n = Object.keys(marked).length;
+    if (!rbar) {
+      rbar = document.createElement('div'); rbar.id = 'rbar';
+      rbar.innerHTML = '<span></span><button class="rs">Copy list</button><button class="rc">Clear</button>';
+      document.body.appendChild(rbar);
+      rbar.querySelector('.rs').onclick = function () {
+        var keys = Object.keys(marked).sort();
+        var txt = 'Please remove these ' + keys.length + ' photos from the demo website:\n' + keys.join('\n');
+        var done = function () { rbar.querySelector('.rs').textContent = 'Copied ✓'; setTimeout(function () { rbar.querySelector('.rs').textContent = 'Copy list'; }, 4000); };
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, function () { prompt('Copy this list:', txt); });
+        else prompt('Copy this list:', txt);
+      };
+      rbar.querySelector('.rc').onclick = function () { if (confirm('Keep all photos and clear your marks?')) { marked = {}; saveMarks(); gal.querySelectorAll('.gw.off').forEach(function (w) { w.classList.remove('off'); w.querySelector('.rx').textContent = '×'; }); } };
+    }
+    rbar.style.display = n ? 'flex' : 'none';
+    rbar.querySelector('span').textContent = n + (n === 1 ? ' photo' : ' photos') + ' marked';
+  }
+  if (REVIEW) {
+    updBar();
+    var tag = document.createElement('div'); tag.textContent = 'Review mode · tap × on a photo to remove it';
+    tag.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;background:#7A5F36;color:#fff;text-align:center;font:500 12px Jost,sans-serif;letter-spacing:.08em;padding:6px';
+    document.body.appendChild(tag);
+    lb.querySelector('.lr').onclick = function (e) {
+      e.stopPropagation(); var key = list[idx].replace(BASE, '');
+      if (!marked[key]) toggle(key);
+      if (Object.keys(marked).length && list.length > 1) show(idx + 1);
+    };
   }
   gal.querySelector('.gx').onclick = function () { close(); };
   lb.querySelector('.lx').onclick = function () { lb.classList.remove('show'); };
