@@ -22,7 +22,7 @@
     var p = unitPrice(c, line);
     return p == null ? 0 : p * line.q;
   };
-  var FX = ['pyro', 'dryice', 'cbomb', 'flower', 'sky', 'fire', 'confetti', 'carriage', 'bubbles', 'vcar'];
+  var FX = ['pyro', 'dryice', 'cbomb', 'flower', 'sky', 'fire', 'confetti', 'carriage', 'bubbles', 'vcar', 'caudi', 'cmustang', 'cporsche'];
   var COUNTERS = ['richtaste', 'chaatnation', 'anil', 'chdchaat', 'sagar', 'wadera', 'samual', 'shahtoot', 'fun', 'tea', 'gourmet'];
   var plural = function (u, n) { return n === 1 ? u : (u.slice(-1) === 'y' ? u.slice(0, -1) + 'ies' : u + 's'); };
 
