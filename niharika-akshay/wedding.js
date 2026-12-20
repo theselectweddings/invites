@@ -71,7 +71,7 @@ window.WEDDING = {
     {
       date: "8th March, 2027",
       events: [
-        { name: "Meet & Greet Dinner", time: "7 PM onwards", venue: "", dress: "", note: "", moments: [], start: "2027-03-08T19:00:00+05:30", end: "2027-03-08T23:30:00+05:30" }
+        { name: "Meet & Greet Dinner", time: "7 PM onwards", venue: "", dress: "", note: "", moments: [], art: "images/icons/04-cushions-marigold.webp", start: "2027-03-08T19:00:00+05:30", end: "2027-03-08T23:30:00+05:30" }
       ]
     },
     {
@@ -85,7 +85,7 @@ window.WEDDING = {
       date: "10th March, 2027",
       events: [
         { name: "South Indian Wedding", time: "11 AM onwards", venue: "", dress: "", note: "", moments: [], start: "2027-03-10T11:00:00+05:30", end: "2027-03-10T14:00:00+05:30" },
-        { name: "Wedding", time: "4 PM onwards", venue: "", dress: "", note: "", moments: [], start: "2027-03-10T16:00:00+05:30", end: "2027-03-10T23:30:00+05:30" }
+        { name: "Wedding", time: "4 PM onwards", venue: "", dress: "", note: "", moments: [], art: "images/icons/18-phulkari-umbrella-pots.webp", start: "2027-03-10T16:00:00+05:30", end: "2027-03-10T23:30:00+05:30" }
       ]
     }
   ],
