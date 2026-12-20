@@ -1,0 +1,29 @@
+{
+ "name": "Niharika & Akshay · Wedding",
+ "short_name": "N & A Wedding",
+ "id": "/niharika-akshay/",
+ "start_url": "./?source=homescreen",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F2E9DC",
+ "theme_color": "#F2E9DC",
+ "description": "Wedding invitation of Niharika & Akshay",
+ "icons": [
+  {
+   "src": "images/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "images/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "images/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//The Select//Wedding Invite//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Niharika & Akshay · Wedding
+BEGIN:VEVENT
+UID:niharika-akshay-1@invite.selectindia.co
+DTSTAMP:20261220T073303Z
+DTSTART:20270308T133000Z
+DTEND:20270308T180000Z
+SUMMARY:Meet & Greet Dinner · Niharika & Akshay
+LOCATION:dusitD2 Fagu\, Fagu\, Shimla\, Himachal Pradesh
+DESCRIPTION:Meet & Greet Dinner · Niharika & Akshay's wedding\nDirections
+ : https://www.google.com/maps/search/?api=1&query=dusitD2+Fagu+Shimla\nIn
+ vitation: https://invite.selectindia.co/niharika-akshay/
+URL:https://invite.selectindia.co/niharika-akshay/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Meet & Greet Dinner starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:niharika-akshay-2@invite.selectindia.co
+DTSTAMP:20261220T073303Z
+DTSTART:20270309T050000Z
+DTEND:20270309T090000Z
+SUMMARY:Haldi Brunch · Niharika & Akshay
+LOCATION:dusitD2 Fagu\, Fagu\, Shimla\, Himachal Pradesh
+DESCRIPTION:Haldi Brunch · Niharika & Akshay's wedding\nDirections: https
+ ://www.google.com/maps/search/?api=1&query=dusitD2+Fagu+Shimla\nInvitatio
+ n: https://invite.selectindia.co/niharika-akshay/
+URL:https://invite.selectindia.co/niharika-akshay/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Haldi Brunch starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:niharika-akshay-3@invite.selectindia.co
+DTSTAMP:20261220T073303Z
+DTSTART:20270309T130000Z
+DTEND:20270309T190000Z
+SUMMARY:Sangeet Night · Niharika & Akshay
+LOCATION:dusitD2 Fagu\, Fagu\, Shimla\, Himachal Pradesh
+DESCRIPTION:Sangeet Night · Niharika & Akshay's wedding\nDirections: http
+ s://www.google.com/maps/search/?api=1&query=dusitD2+Fagu+Shimla\nInvitati
+ on: https://invite.selectindia.co/niharika-akshay/
+URL:https://invite.selectindia.co/niharika-akshay/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Sangeet Night starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:niharika-akshay-4@invite.selectindia.co
+DTSTAMP:20261220T073303Z
+DTSTART:20270310T053000Z
+DTEND:20270310T083000Z
+SUMMARY:South Indian Wedding · Niharika & Akshay
+LOCATION:dusitD2 Fagu\, Fagu\, Shimla\, Himachal Pradesh
+DESCRIPTION:South Indian Wedding · Niharika & Akshay's wedding\nDirection
+ s: https://www.google.com/maps/search/?api=1&query=dusitD2+Fagu+Shimla\nI
+ nvitation: https://invite.selectindia.co/niharika-akshay/
+URL:https://invite.selectindia.co/niharika-akshay/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:South Indian Wedding starts in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:niharika-akshay-5@invite.selectindia.co
+DTSTAMP:20261220T073303Z
+DTSTART:20270310T103000Z
+DTEND:20270310T180000Z
+SUMMARY:Wedding · Niharika & Akshay
+LOCATION:dusitD2 Fagu\, Fagu\, Shimla\, Himachal Pradesh
+DESCRIPTION:Wedding · Niharika & Akshay's wedding\nDirections: https://ww
+ w.google.com/maps/search/?api=1&query=dusitD2+Fagu+Shimla\nInvitation: ht
+ tps://invite.selectindia.co/niharika-akshay/
+URL:https://invite.selectindia.co/niharika-akshay/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Wedding starts in 2 hours
+END:VALARM
+END:VEVENT
+END:VCALENDAR
