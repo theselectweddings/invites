@@ -289,6 +289,8 @@
     if (!rv.length || show.reveal === false) { $('#reveal').hidden = true; return; }
     rv.forEach(function (t, i) { dateBox.appendChild(i === 1 ? el('strong', '', t) : el('span', '', t)); });
     var ctx = cv.getContext('2d'), drawing = false, done = false, last = null;
+    var oval = art.scratch === 'oval';   // oval = upright oval in a carved floral frame
+    if (oval) { box.classList.add('scratch--oval'); var fr = el('img', 'scratch__frame'); fr.src = 'images/scratch-frame.webp'; fr.alt = ''; fr.width = 800; fr.height = 1020; box.appendChild(fr); }
     var foil = (W.theme && W.theme.foil) || ['#F3DC9A', '#C99A3E', '#E9C979', '#A87A2C'];
     function paint() {
       if (done) return;
@@ -303,11 +305,12 @@
       sh.addColorStop(.3, 'rgba(255,255,255,0)'); sh.addColorStop(.5, 'rgba(255,250,230,.45)'); sh.addColorStop(.7, 'rgba(255,255,255,0)');
       ctx.fillStyle = sh; ctx.fillRect(0, 0, w, h);
       for (var k = 0; k < 1400; k++) { ctx.fillStyle = 'rgba(255,255,255,' + (Math.random() * .16) + ')'; ctx.fillRect(Math.random() * w, Math.random() * h, 1.4, 1.4); }
-      ctx.strokeStyle = 'rgba(255,248,225,.75)'; ctx.lineWidth = 1; ctx.strokeRect(9, 9, w - 18, h - 18);
+      ctx.strokeStyle = 'rgba(255,248,225,.75)'; ctx.lineWidth = 1; if (oval) { ctx.beginPath(); ctx.ellipse(w / 2, h / 2, w / 2 - 14, h / 2 - 14, 0, 0, Math.PI * 2); ctx.stroke(); } else ctx.strokeRect(9, 9, w - 18, h - 18);
       ctx.fillStyle = 'rgba(255,252,240,.97)'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.font = '400 46px "Pinyon Script", cursive'; ctx.fillText(W.couple.monogram || '', w / 2, h / 2 - 10);
       ctx.font = '500 11px "Cormorant Garamond", serif';
-      var label = 'SCRATCH TO REVEAL'; ctx.letterSpacing = '3px'; ctx.fillText(label, w / 2, h / 2 + 34);
+      var label = 'SCRATCH TO REVEAL'; ctx.letterSpacing = '3px';
+      if (oval) { ctx.fillText('SCRATCH', w / 2 + 1.5, h / 2 + 34); ctx.fillText('TO REVEAL', w / 2 + 1.5, h / 2 + 51); } else ctx.fillText(label, w / 2, h / 2 + 34);
     }
     function pos(e) { var b = cv.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; }
     function scratch(p) {
@@ -316,7 +319,9 @@
     }
     function check() {
       var data = ctx.getImageData(0, 0, cv.width, cv.height).data, clear = 0, n = 0;
-      for (var j = 3; j < data.length; j += 64) { n++; if (data[j] < 128) clear++; }
+      for (var j = 3; j < data.length; j += 64) {
+        if (oval) { var q = (j - 3) / 4, ex = (q % cv.width) / cv.width * 2 - 1, ey = Math.floor(q / cv.width) / cv.height * 2 - 1; if (ex * ex + ey * ey > 1) continue; }   // only the visible oval counts
+        n++; if (data[j] < 128) clear++; }
       if (clear / n > .5) finish();
     }
     function finish() {

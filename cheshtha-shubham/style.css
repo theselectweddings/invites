@@ -695,3 +695,11 @@ main#invite{position:relative;z-index:1}
 .kids__dots button::before{content:"";display:block;width:8px;height:8px;margin:auto;border-radius:50%;border:1px solid var(--gold)}
 .kids__dots button[aria-current="true"]::before{background:var(--gold)}
 @media (prefers-reduced-motion:reduce){.kids__card{transition:none}}
+
+/* oval scratch card in a carved floral frame (art.scratch: "oval") */
+.scratch--oval{width:min(236px,56vw);aspect-ratio:560/780;margin:clamp(50px,14vw,62px) auto clamp(58px,16vw,70px);border:0;border-radius:50%;overflow:visible;box-shadow:none;touch-action:pan-y;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--paper) 40%,#fff) 55%,color-mix(in srgb,var(--paper) 82%,#8a6a3a) 100%)}
+.scratch--oval::before{inset:14px;border-radius:50%}
+.scratch--oval canvas{border-radius:50%;touch-action:none}
+.scratch--oval .scratch__date strong{font-size:clamp(40px,11vw,47px)}
+.scratch__frame{position:absolute;left:-21.43%;top:-15.385%;width:142.86%;height:130.77%;max-width:none;pointer-events:none;user-select:none}
