@@ -703,3 +703,10 @@ main#invite{position:relative;z-index:1}
 .scratch--oval canvas{border-radius:50%;touch-action:none}
 .scratch--oval .scratch__date strong{font-size:clamp(40px,11vw,47px)}
 .scratch__frame{position:absolute;left:-21.43%;top:-15.385%;width:142.86%;height:130.77%;max-width:none;pointer-events:none;user-select:none}
+
+/* countdown inside the carved ivory and gold plaque (art.countdown: "plaque") */
+.count--plaque{--pw:min(620px,93vw);width:var(--pw);max-width:none;aspect-ratio:1200/587;margin:6px 0 0 calc(50% - var(--pw)/2);padding:0 calc(var(--pw)*.115);align-content:center;background:url(images/countdown-plaque.webp) center/100% 100% no-repeat}
+.count--plaque div{padding:4px 2px}
+.count--plaque b{font-size:clamp(31px,calc(var(--pw)*.092),56px)}
+.count--plaque div+div{border-left-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+@media (max-width:640px){.count--plaque b{font-size:clamp(28px,9vw,40px);font-weight:400}.count--plaque span{font-size:9.5px;letter-spacing:.08em;margin-top:4px}}

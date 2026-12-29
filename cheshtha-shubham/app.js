@@ -353,6 +353,7 @@
   (function () {
     var target = new Date(W.dates.countdownTo).getTime();
     if (isNaN(target)) { $('#countdown').hidden = true; return; }
+    if (art.countdown === 'plaque') $('#count').classList.add('count--plaque');   // numbers inside the carved plaque
     var u = {}; $$('#count b').forEach(function (b) { u[b.getAttribute('data-u')] = b; });
     function pad(n) { return (n < 10 ? '0' : '') + n; }
     var iv;
