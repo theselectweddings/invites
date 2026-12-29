@@ -17,14 +17,8 @@ window.WEDDING = {
      art.florals: true shows the sage floral corners and side borders
      Each event gets a small drawn emblem chosen from its name (mandap, mehndi hand, haldi bowl, rings, dhol, cocktail, diya, dinner).
      To choose one yourself, add icon: "mandap" | "mehndi" | "haldi" | "rings" | "dhol" | "cocktail" | "diya" | "dinner" | "lotus" to the event.                                   */
-  theme: { background: "#F8F5EE", accent: "", doorColor: "", pack: "hillside", palette: "", wax: "", sealImage: "images/seal.webp", iconColor: "theme", artColor: "theme" },   // background: the colour of the whole invite — "Ivory" | "Beige" | "Champagne" | "Blush" | "Pastel Pink" | "Peach" | "Lemon" | "Mint" | "Sage" | "Powder Blue" | "Lavender" | "Lilac" | "Dove Grey" | "Terracotta" | "Maroon" | "Wine" | "Plum" | "Emerald" | "Bottle Green" | "Teal" | "Royal Blue" | "Navy" | "Chocolate" | "Charcoal" | "Black" (text adapts automatically; "" = use the palette) · accent: optional colour code for headings, script names and buttons (e.g. "#821D30" wine); "" = matched to the background · doorColor: colour of the opening card, same names ("" = same as background, or handmade ivory) · pack: the design theme — "lotus" | "palace" | "beach" | "hillside" | "arabian" (sets the graphics, patterns, petals and a matching palette) · palette: leave "" to use the theme's own · sealImage: the gold seal with the couple's initials — always "images/seal.png", made with tools/make_seal.py (the seal design never changes, only the initials) · iconColor: event emblem colour — "ink", "theme", "gold", "sage", "rose" or a colour code
-  art: { scratch: "oval", countdown: "plaque", venue: "", florals: false, decor: "", events: true, doorPrint: "plain",
-    footerBloom: "images/gold-leaves.webp", topBloom: "images/gold-leaves.webp",
-    patternImage: "images/paisley.png", patternOpacity: .06, sidesScale: .8, sidesScaleMobile: .72,
-    sides: { left: { leaves: "images/side-l-leaves.webp", base: "images/side-l-base.webp", origin: "30% 55%" },
-             right: { leaves: "images/side-r-leaves.webp", base: "images/side-r-base.webp", origin: "62% 88%" } },
-    flyers: [{ parts: [{ src: "images/bird-coral-body.webp" }, { src: "images/bird-coral-wing1.webp", anim: "flap", origin: "48% 40%", swing: -70 }], dir: "ltr", width: "100px", top: "16%", every: 26, delay: 5 },
-             { parts: [{ src: "images/bird-ruby-body.webp" }, { src: "images/bird-ruby-wing1.webp", anim: "flap", origin: "50% 44%", swing: 70 }], dir: "rtl", width: "92px", top: "42%", every: 26, delay: 18 }] },   // doorPrint: leave "" for the theme's own print, or "lotus" | "plain" | "sage" | "palace" | "beach" | "hillside" | "arabian" · decor: leave "" for the theme's growing border, or "sage" (florals: false = none) · pattern: false hides the faint background pattern
+  theme: { skin: "royal", background: "#F6EFE0", accent: "#9A7430", doorColor: "#04183E", pack: "palace", palette: "", wax: "", sealImage: "images/seal.webp", iconColor: "theme", artColor: "original" },   // skin "royal" = navy, gold and ruby palace design (royal.css + royal.js): bordered first page, blue and beige sections, one framed page per event
+  art: { eventScenes: false, eventFlip: true, scratch: "oval", countdown: "plaque", venue: "", florals: false, decor: "", events: true, doorPrint: "plain", pattern: false },
 
   /* true = shows the colour switcher (for The Select only). Set false before sharing with guests. */
   preview: false,
@@ -33,6 +27,8 @@ window.WEDDING = {
   couple: {
     first: "Cheshtha",
     second: "Shubham",
+    firstParents: ["D/o Saloni &", "Rajesh Kumar Khurana"],      // shown under each name, one line per entry
+    secondParents: ["S/o Jitendra Singh &", "Shalini Singh"],
     monogram: "CS",
     hashtag: ""
   },
@@ -83,13 +79,13 @@ window.WEDDING = {
       date: "28th February, 2027",
       events: [
         {
-          name: "Mehndi Lunch", time: "12 PM onwards", venue: "Hyatt Regency Chandigarh", dress: "", colour: "",
+          name: "Mehndi Lunch", picture: "images/royal-ev-mehndi.webp", time: "12 PM onwards", venue: "Hyatt Regency Chandigarh", dress: "", colour: "",
           note: "",
           moments: [],
           image: "", start: "2027-02-28T12:00:00+05:30", end: "2027-02-28T15:30:00+05:30"
         },
         {
-          name: "Engagement & Sangeet", time: "7 PM onwards", venue: "The Palms Banquet Resort, Zirakpur", map: "https://www.google.com/maps/search/?api=1&query=The+Palms+Banquet+Resort+Zirakpur", address: "The Palms Banquet Resort, Chandigarh–Ambala Highway, Zirakpur, Punjab 140603", dress: "", colour: "",
+          name: "Engagement & Sangeet", picture: "images/royal-ev-sangeet.webp", time: "7 PM onwards", venue: "The Palms Banquet Resort, Zirakpur", map: "https://www.google.com/maps/search/?api=1&query=The+Palms+Banquet+Resort+Zirakpur", address: "The Palms Banquet Resort, Chandigarh–Ambala Highway, Zirakpur, Punjab 140603", dress: "", colour: "",
           note: "",
           moments: [],
           image: "", start: "2027-02-28T19:00:00+05:30", end: "2027-03-01T01:00:00+05:30"
@@ -101,13 +97,13 @@ window.WEDDING = {
       date: "1st March, 2027",
       events: [
         {
-          name: "Haldi Brunch", time: "11 AM onwards", venue: "Hyatt Regency Chandigarh", dress: "", colour: "",
+          name: "Haldi Brunch", picture: "images/royal-ev-haldi.webp", time: "11 AM onwards", venue: "Hyatt Regency Chandigarh", dress: "", colour: "",
           note: "",
           moments: [],
           image: "", start: "2027-03-01T11:00:00+05:30", end: "2027-03-01T14:45:00+05:30"
         },
         {
-          name: "Wedding Ceremony", time: "5 PM onwards", venue: "Garden Escape by La Palacio, Zirakpur", map: "https://www.google.com/maps/search/?api=1&query=Garden+Escape+La+Palacio+Zirakpur", address: "La Palacio, 1 Patiala Road, Utrathiya, Zirakpur, Punjab", dress: "", colour: "",
+          name: "Wedding Ceremony", picture: "images/royal-ev-wedding.webp", time: "5 PM onwards", venue: "Garden Escape by La Palacio, Zirakpur", map: "https://www.google.com/maps/search/?api=1&query=Garden+Escape+La+Palacio+Zirakpur", address: "La Palacio, 1 Patiala Road, Utrathiya, Zirakpur, Punjab", dress: "", colour: "",
           note: "",
           moments: [],
           image: "", start: "2027-03-01T17:00:00+05:30", end: "2027-03-02T01:00:00+05:30"
@@ -162,6 +158,8 @@ window.WEDDING = {
   /* ---------- Optional extra contacts (WhatsApp) ---------- */
   contacts: [],
 
+  petals: { colors: [["#F3C9CF", "#A8182E", "#5E0A18"], ["#FFF9EE", "#F4E6CC", "#D9C196"], ["#D8485A", "#8F1226", "#4A0712"]] },   // ruby and ivory petals when the invite opens
+
   music: "default",   // "default" = Na Tum Jano Na Hum · or your own MP3, e.g. "images/our-song.mp3" · or "none" for no music
 
   /* NEED HELP? · button during the wedding week (from daysBefore days before the first event until the end).
@@ -182,6 +180,6 @@ window.WEDDING = {
 
   show: {
     weather: true, addAll: true, happening: true, help: true, concierge: true, photos: true, hindi: false, homescreen: true, welcome: true, reveal: true, families: true, countdown: true,
-    events: true, wardrobe: true, venue: true, gallery: true, rsvp: true, contacts: true
+    events: true, wardrobe: false, venue: true, gallery: true, rsvp: true, contacts: true
   }
 };

@@ -266,7 +266,7 @@
   $('#seal').addEventListener('click', function () {
     if (opening.classList.contains('open')) return;
     setTimeout(function () { afterOpen.forEach(function (f) { f(); }); }, reduce ? 0 : 1500);
-    if (FX && W.petals !== false) setTimeout(function () { FX.petalShower(TH ? TH.petals(packName) : {}); }, reduce ? 0 : 1100);
+    if (FX && W.petals !== false) setTimeout(function () { FX.petalShower(W.petals && W.petals.colors ? W.petals : TH ? TH.petals(packName) : {}); }, reduce ? 0 : 1100);
     var gdn = document.querySelector('.garden'); if (gdn) setTimeout(function () { gdn.classList.add('grow'); }, reduce ? 0 : 1600);
     opening.classList.add('open');
     document.body.classList.remove('locked');

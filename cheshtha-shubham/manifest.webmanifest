@@ -5,8 +5,8 @@
  "start_url": "./?source=homescreen",
  "scope": "./",
  "display": "standalone",
- "background_color": "#F2E9DC",
- "theme_color": "#F2E9DC",
+ "background_color": "#04183E",
+ "theme_color": "#04183E",
  "description": "Wedding invitation of Cheshtha & Shubham",
  "icons": [
   {
