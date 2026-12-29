@@ -666,6 +666,39 @@
     tr.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
   }
 
+  /* ---------- childhood photo carousel (W.childhood) ---------- */
+  (function () {
+    var list = (W.childhood || {}).photos || [], sec = $('#childhood');
+    if (!sec || !list.length || show.childhood === false) return;
+    sec.hidden = false;
+    var tr = $('#kidsTrack'), dots = $('#kidsDots'), cur = 0, timer, seen = false, stopped = false;
+    list.forEach(function (src, k) {
+      var f = el('figure', 'kids__card'), im = el('img');
+      im.src = src; im.width = 960; im.height = 1200; im.loading = 'lazy'; im.alt = 'Childhood photo ' + (k + 1) + ' of ' + list.length;
+      f.appendChild(im); tr.appendChild(f);
+      var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Show photo ' + (k + 1));
+      b.addEventListener('click', function () { stop(); go(k); }); dots.appendChild(b);
+    });
+    var cards = $$('#kidsTrack .kids__card');
+    function mark(k) { cur = k; cards.forEach(function (c, i) { c.classList.toggle('on', i === k); }); $$('#kidsDots button').forEach(function (b, i) { b.setAttribute('aria-current', String(i === k)); }); }
+    function go(k) { k = (k + list.length) % list.length; var c = cards[k]; tr.scrollTo({ left: c.offsetLeft - (tr.clientWidth - c.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); }
+    tr.addEventListener('scroll', function () {
+      var mid = tr.scrollLeft + tr.clientWidth / 2, best = 0, d = 1e9;
+      cards.forEach(function (c, i) { var x = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (x < d) { d = x; best = i; } });
+      if (best !== cur) mark(best);
+    }, { passive: true });
+    function stop() { stopped = true; clearInterval(timer); }   // the guest takes over: no more moving by itself
+    ['pointerdown', 'wheel', 'touchstart', 'focusin'].forEach(function (e) { tr.addEventListener(e, stop, { passive: true }); });
+    $('#kidsPrev').addEventListener('click', function () { stop(); go(cur - 1); });
+    $('#kidsNext').addEventListener('click', function () { stop(); go(cur + 1); });
+    tr.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); stop(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(cur - 1); } });
+    mark(0);
+    if (!reduce && 'IntersectionObserver' in window) new IntersectionObserver(function (en) {
+      seen = en[0].isIntersecting; clearInterval(timer);
+      if (seen && !stopped) timer = setInterval(function () { go(cur + 1); }, 4000);
+    }, { threshold: .4 }).observe(tr);
+  })();
+
   /* ---------- RSVP on WhatsApp ---------- */
   (function () {
     var R = W.rsvp || {}, num = String(R.number || '').replace(/\D/g, ''), btn = $('#waBtn'), alt = $('#waAlt');

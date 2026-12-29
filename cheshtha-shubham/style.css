@@ -681,3 +681,17 @@ main#invite{position:relative;z-index:1}
 @media print{.rv{opacity:1;transform:none}}
 
 .ev__art[src*="images/icons/"]{width:min(230px,80%);max-height:220px;object-fit:contain;filter:none}
+
+/* childhood photo carousel: equal 4:5 prints, the middle one in focus */
+.kids{position:relative;max-width:752px;margin:1.4rem auto 0;--card:min(236px,66vw)}
+.kids__track{position:relative;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:14px calc(50% - var(--card) / 2) 22px}
+.kids__track::-webkit-scrollbar{display:none}
+.kids__card{flex:0 0 var(--card);margin:0;padding:9px;background:#fffdf8;border:1px solid var(--line);box-shadow:0 8px 20px rgba(60,45,25,.13);scroll-snap-align:center;opacity:.55;transform:scale(.92);transition:opacity .6s ease,transform .6s ease}
+.kids__card.on{opacity:1;transform:none}
+.kids__card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.kids .gal__arrow{z-index:2}
+.kids__dots{display:flex;justify-content:center;gap:2px}
+.kids__dots button{width:26px;height:26px;padding:0;border:0;background:none;cursor:pointer}
+.kids__dots button::before{content:"";display:block;width:8px;height:8px;margin:auto;border-radius:50%;border:1px solid var(--gold)}
+.kids__dots button[aria-current="true"]::before{background:var(--gold)}
+@media (prefers-reduced-motion:reduce){.kids__card{transition:none}}

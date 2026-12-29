@@ -68,6 +68,14 @@ window.WEDDING = {
     ]
   },
 
+  /* ---------- Childhood photo carousel ----------
+     photos: portrait 4:5 pictures (960 × 1200) in the images folder. An empty list hides the section.   */
+  childhood: {
+    title: "Once upon a time",
+    intro: "Before the big day, a little look back at Cheshtha and Shubham as children.",
+    photos: ["images/childhood-1.webp", "images/childhood-2.webp", "images/childhood-3.webp", "images/childhood-4.webp", "images/childhood-5.webp", "images/childhood-6.webp"]
+  },
+
   /* ---------- Events (from the wedding tracker's Event Flow) ---------- */
   days: [
     {
