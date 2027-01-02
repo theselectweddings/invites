@@ -43,7 +43,7 @@
     ['pf__mid', 'pf__top', 'pf__c pf__c--l', 'pf__c pf__c--r'].forEach(function (c) { f.appendChild(el('i', c)); }); return f;
   }
   /* the card turns over slowly: event in front, that event's wardrobe on the back (art.eventFlip: false switches it off).
-     It turns once by itself when a guest reaches it, then back again; a tap turns it at any time. */
+     It keeps turning by itself while on screen; a tap turns it at any time. */
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function wardrobeFor(ev) {
     var nm = (ev.name || '').toLowerCase();
@@ -63,12 +63,13 @@
     var on = false, timer, done = still;
     function turn(v) { on = v; card.classList.toggle('on', v); front.inert = v; back.inert = !v; }
     turn(false);
-    card.addEventListener('click', function (e) { if (e.target.closest('a')) { done = true; clearTimeout(timer); return; } done = true; clearTimeout(timer); turn(!on); });
+    card.addEventListener('click', function (e) { if (e.target.closest('a')) return; turn(!on); });
+    /* keeps turning by itself while the card is on screen: event 6 s, wardrobe 6 s (Michael, 2 Jan 2027) */
     if ('IntersectionObserver' in window && !still) new IntersectionObserver(function (en) {
-      clearTimeout(timer); if (done) return;
-      if (en[en.length - 1].isIntersecting) timer = setTimeout(function () { turn(true); timer = setTimeout(function () { done = true; turn(false); }, 7500); }, 3600 + (k % 2 ? 0 : 1200));
-      else if (on) { done = true; turn(false); }
-    }, { threshold: .7 }).observe(card);
+      clearTimeout(timer); clearInterval(timer);
+      if (en[en.length - 1].isIntersecting) timer = setTimeout(function () { turn(!on); timer = setInterval(function () { turn(!on); }, 6000); }, 2500 + (k % 2 ? 0 : 1500));
+      else if (on) turn(false);
+    }, { threshold: .6 }).observe(card);
     return card;
   }
   /* one framed page per event · art.eventScenes: true brings back the palace scene and the event icons */
