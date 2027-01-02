@@ -57,10 +57,18 @@ window.WEDDING = {
 
   /* ---------- Families (empty lists hide the section) ---------- */
   families: {
-    title: "With love from our families",
+    title: "With Best Compliments From",
     sides: [
-      { heading: "The bride's family", lines: [] },
-      { heading: "The groom's family", lines: [] }
+      { heading: "", lines: [
+        "Late Sh. Parkash Kumari & Sh. Ruldu Ram Khurana",
+        "Mrs. Rosy & Mr. Newton Khurana",
+        "Mrs. Seema & Mr. Raj Grover",
+        "Mrs. Sonia & Mr. Lucky Galhotra",
+        "Mrs. Mamta & Mr. Prem Valecha",
+        "Late Mrs. Payal & Mr. Vijay Valecha",
+        "Mrs. Chetna & Mr. Pawan Valecha",
+        "Dearest cousins: Aayush, Ashwarya & Ashnoor"
+      ] }
     ]
   },
 
@@ -148,7 +156,7 @@ window.WEDDING = {
   /* ---------- RSVP on WhatsApp ----------
      number: country code + number, no + or spaces, e.g. "919876543210"           */
   rsvp: {
-    number: "919888278120",
+    number: "917889241951",
     name: "the RSVP team",
     deadline: "31 January 2027",
     intro: "Please confirm your presence on WhatsApp by 31 January 2027, so we can plan your stay with care.",
