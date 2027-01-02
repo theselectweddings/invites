@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" fill="none" stroke="#E2BE72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Lord Ganesha, gold line art (The Select) -->
+  <!-- halo -->
+  <circle cx="100" cy="92" r="84" stroke-width="1.4" opacity=".55"/>
+  <circle cx="100" cy="92" r="77" stroke-width=".9" stroke-dasharray="2 5" opacity=".6"/>
+  <!-- crown (mukut) -->
+  <path d="M72 62 C74 46 84 34 100 24 C116 34 126 46 128 62 Z" fill="#E2BE72" fill-opacity=".12"/>
+  <path d="M100 24 L100 14" /><circle cx="100" cy="11" r="3" fill="#E2BE72"/>
+  <path d="M80 56 Q100 46 120 56" stroke-width="2"/>
+  <circle cx="100" cy="41" r="3.2" fill="#E2BE72" stroke="none"/>
+  <path d="M68 66 Q100 56 132 66" stroke-width="3.2"/>
+  <!-- ears -->
+  <path d="M70 70 C44 58 24 72 26 98 C28 122 46 136 66 126 C70 112 70 90 70 70 Z" fill="#E2BE72" fill-opacity=".12"/>
+  <path d="M130 70 C156 58 176 72 174 98 C172 122 154 136 134 126 C130 112 130 90 130 70 Z" fill="#E2BE72" fill-opacity=".12"/>
+  <path d="M40 90 C44 104 52 114 62 118" stroke-width="1.6" opacity=".8"/>
+  <path d="M160 90 C156 104 148 114 138 118" stroke-width="1.6" opacity=".8"/>
+  <!-- head -->
+  <path d="M70 68 C70 98 74 118 86 130 M130 68 C130 98 126 118 114 130"/>
+  <!-- tilak -->
+  <path d="M93 76 Q100 71 107 76" stroke-width="2.2"/><path d="M100 78 L100 88" stroke-width="2.6"/>
+  <!-- eyes -->
+  <path d="M82 96 Q88 91 94 96" stroke-width="2.4"/><path d="M106 96 Q112 91 118 96" stroke-width="2.4"/>
+  <circle cx="88" cy="98" r="1.6" fill="#E2BE72" stroke="none"/><circle cx="112" cy="98" r="1.6" fill="#E2BE72" stroke="none"/>
+  <!-- trunk, curling to the left -->
+  <path d="M90 104 C90 128 88 148 96 166 C102 180 118 184 124 172 C128 164 122 156 114 160"/>
+  <path d="M110 104 C110 124 108 140 112 152"/>
+  <path d="M93 132 Q101 130 109 132 M94 146 Q102 144 110 146" stroke-width="1.5" opacity=".8"/>
+  <!-- tusk -->
+  <path d="M116 128 C124 134 128 142 126 150" stroke-width="2.6"/>
+  <!-- modak -->
+  <path d="M60 178 C60 166 70 158 76 152 C82 158 92 166 92 178 Z" fill="#E2BE72" fill-opacity=".12"/>
+  <path d="M68 170 L76 156 L84 170" stroke-width="1.3" opacity=".8"/>
+  <!-- lotus base -->
+  <path d="M46 200 C60 186 80 186 100 196 C120 186 140 186 154 200" stroke-width="2"/>
+  <path d="M70 200 C80 188 92 188 100 196 C108 188 120 188 130 200" stroke-width="1.6" opacity=".8"/>
+  <path d="M40 204 H160" stroke-width="1.4" opacity=".7"/>
+</svg>

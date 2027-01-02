@@ -710,3 +710,4 @@ main#invite{position:relative;z-index:1}
 .count--plaque b{font-size:clamp(31px,calc(var(--pw)*.092),56px)}
 .count--plaque div+div{border-left-color:color-mix(in srgb,var(--gold) 45%,transparent)}
 @media (max-width:640px){.count--plaque b{font-size:clamp(28px,9vw,40px);font-weight:400}.count--plaque span{font-size:9.5px;letter-spacing:.08em;margin-top:4px}}
+.blessing__ganesh{display:block;width:96px;height:auto;margin:0 auto 8px;opacity:.95}

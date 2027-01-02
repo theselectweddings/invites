@@ -33,7 +33,7 @@ window.WEDDING = {
     hashtag: ""
   },
 
-  blessing: "|| Shree Ganeshaya Namah ||",
+  blessing: "|| Om Namah Shivaya ||",
 
   /* ---------- Dates ---------- */
   dates: {
