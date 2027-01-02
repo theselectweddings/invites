@@ -169,7 +169,7 @@ window.WEDDING = {
 
   petals: { colors: [["#F3C9CF", "#A8182E", "#5E0A18"], ["#FFF9EE", "#F4E6CC", "#D9C196"], ["#D8485A", "#8F1226", "#4A0712"]] },   // ruby and ivory petals when the invite opens
 
-  music: "default",   // "default" = Na Tum Jano Na Hum · or your own MP3, e.g. "images/our-song.mp3" · or "none" for no music
+  music: "images/sunehra.mp3",   // "default" = Na Tum Jano Na Hum · or your own MP3, e.g. "images/our-song.mp3" · or "none" for no music
 
   /* NEED HELP? · button during the wedding week (from daysBefore days before the first event until the end).
      number: The Select's on-site WhatsApp (blank = the RSVP number) · emergency: local emergency number */
